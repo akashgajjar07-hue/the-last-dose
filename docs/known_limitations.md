@@ -1,0 +1,13 @@
+# Known limitations
+- The whole network, its SKUs, suppliers, demand and transactions are **fictional**. Nothing here describes real UAE performance.
+- No international dataset calibrates shortage frequency or duration. Scenarios are evidence-anchored stress tests.
+  - openFDA is a current-status snapshot.
+  - Canada's API schema and licence are unresolved.
+  - TGA reproduction is restricted.
+- Each run contains one scenario event plus background agent outages; the model does not run a full stochastic shortage process.
+- Quality holds miss batches already in transit.
+- Replay traces show one representative presentation. The aggregates cover the full catalogue.
+- Unresolved regulatory interpretations are scenario switches, not legal conclusions: warehouse floor, hospital floor, near-expiry transfers.
+- Allocation never uses clinical criticality. That decision belongs to clinicians and P&T committees.
+- No professional validation, no patient-harm estimates and no Tatmeen integration.
+- The browser QA (Playwright) and the GitHub Pages deployment have to be run by the owner. The portfolio and research profiles were not executed in the build environment.

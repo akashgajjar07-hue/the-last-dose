@@ -1,0 +1,9 @@
+# Policies P0-P4 (specification section 12). All share FEFO, expiry rejection, import rule,
+# receipt quarantine, shelf-life cap, MOQ/pack/capacity, forecast, notice timing.
+P0: {name: Competent baseline, buffer: false, redistribution: false, sourcing: single, allocation: proportional}
+P1: {name: Resilient buffers, buffer: true, redistribution: false, sourcing: single, allocation: proportional}
+P2: {name: Network redistribution, buffer: true, redistribution: true, sourcing: single, allocation: cover_equalisation}
+P3: {name: Agent diversification, buffer: true, redistribution: true, sourcing: dual_agent, allocation: cover_equalisation}
+P4: {name: Independent sourcing, buffer: true, redistribution: true, sourcing: independent, allocation: cover_equalisation}
+# P1 extra-cover budget (AED of extra stock value at target). null = unconstrained.
+p1_budget_aed: null

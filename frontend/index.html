@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Last Dose — Pharmaceutical supply chain resilience (educational simulation)</title>
+  <meta name="description" content="Batch-level pharmaceutical inventory simulation of a fictional Abu Dhabi hospital network: availability, expiry, working capital and supplier dependency." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%237A2140'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="disclosure" role="note" id="disclosure">
+    Educational pharmaceutical supply chain simulation. Fictional network and simulated operational data. Not clinical, procurement or regulatory advice. Not professionally validated.
+  </div>
+  <header class="masthead">
+    <a class="brand" href="#top">The Last Dose <span>· The Intelligent Chain 05</span></a>
+    <nav aria-label="Chapters">
+      <a href="#ch1">I · Anatomy</a><a href="#ch2">II · Inventory Ward</a><a href="#ch3">III · Shock Lab</a><a href="#ch4">IV · Availability Desk</a><a href="#method">Method</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="kicker">The Intelligent Chain · Project 05</p>
+        <h1>The Last Dose</h1>
+        <p class="hook">Behind every dose is a supply chain.</p>
+        <p class="tagline">Availability is more than an inventory metric.</p>
+        <p class="lede">A batch-level simulation of a fictional Abu Dhabi hospital network: one central warehouse, its hospitals, and the authorised agents upstream. It asks when extra stock protects medicine availability, and when it only ages on the shelf; when moving stock between hospitals beats buying more; and how much a second supplier helps when both depend on the same factory.</p>
+        <a class="cta" href="#ch1">Enter the research</a>
+        <p class="runlabel" id="runlabel"></p>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <section class="chapter" id="ch1">
+      <header class="ch-head"><p class="ch-num">Chapter I</p><h2>The Anatomy of a Shortage</h2>
+        <p class="ch-intro">Published evidence about the real world, kept separate from the fictional network. Every item carries its evidence label.</p></header>
+      <div class="grid2">
+        <figure class="panel"><figcaption>Active US drug shortages — selected observations <span class="tag real">REAL</span></figcaption><div id="us-chart"></div><p class="note" id="us-note"></p></figure>
+        <div class="panel"><h3>Case library <span class="tag real">REAL</span></h3><div id="cases" class="cases" role="list"></div><div id="case-detail" class="detail" aria-live="polite"></div></div>
+      </div>
+      <div class="panel"><h3>Three echelons, three owners</h3><div id="echelons"></div></div>
+      <div class="panel"><h3>UAE and Abu Dhabi rules encoded in the model</h3><div id="regtable" class="tablewrap"></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Industry context</h3><div id="industry"></div></div>
+        <div class="panel"><h3>Essentiality ≠ criticality ≠ vulnerability</h3><div id="segmentation"></div></div>
+      </div>
+      <div class="panel"><h3>Data provenance</h3><div id="provenance"></div></div>
+    </section>
+
+    <div class="controls" id="controls" role="region" aria-label="Simulation selection">
+      <label>Scenario <select id="sel-scn"></select></label>
+      <label>Policy <select id="sel-pol"></select></label>
+      <label>Site <select id="sel-site"></select></label>
+      <label class="slider">Day <input type="range" id="sel-day" min="0" max="0" step="1" /> <output id="day-out">0</output></label>
+      <button id="btn-reset" type="button">Reset</button>
+    </div>
+
+    <section class="chapter" id="ch2">
+      <header class="ch-head"><p class="ch-num">Chapter II</p><h2>The Inventory Ward</h2>
+        <p class="ch-intro">Batch-level state of the fictional network on the selected day. Batch replay is recorded for one representative medicine presentation (<span id="trace-sku-name"></span>); catalogue and dependency views cover every presentation.</p></header>
+      <div class="panel"><h3>Physical versus usable inventory</h3><div id="usable-gap"></div></div>
+      <div class="panel"><h3>The Expiry Clock</h3><p class="sub">Each mark is a batch, placed by expiry date. Select one to see why it is or is not at risk.</p><div id="expiry-clock"></div><div id="batch-detail" class="detail" aria-live="polite"></div></div>
+      <div class="panel"><h3>The Hidden Dependency Atlas</h3>
+        <div class="row"><label>Medicine <select id="sel-sku"></select></label>
+          <div class="seg" role="radiogroup" aria-label="Sourcing mode"><button data-mode="single" aria-pressed="true">One agent</button><button data-mode="dual_agent" aria-pressed="false">Two agents, shared upstream</button><button data-mode="independent" aria-pressed="false">Independent source</button></div></div>
+        <div id="atlas"></div><div id="atlas-metrics" class="tablewrap"></div><div id="atlas-detail" class="detail" aria-live="polite"></div></div>
+      <div class="panel"><h3>The Resilience Paradox</h3>
+        <p class="sub">How the upstream six-month floor, arrival freshness and shelf life interact. Screening margins are approximations; simulated cells are executed runs. 0 and 90 days are analytical counterfactuals, not compliant alternatives.</p>
+        <div class="row" id="paradox-controls"></div><div id="paradox"></div><div id="paradox-gains" class="tablewrap"></div></div>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <header class="ch-head"><p class="ch-num">Chapter III</p><h2>The Shock Lab</h2>
+        <p class="ch-intro">Replay a disruption, then compare policies on the same demand and the same events (common random numbers).</p></header>
+      <div class="panel"><h3>Timeline replay</h3><div id="replay"></div><p class="note" id="replay-note"></p></div>
+      <div class="grid2">
+        <div class="panel"><h3>The Last Dose Countdown</h3><div id="countdown"></div></div>
+        <div class="panel"><h3>Policy comparison</h3><div id="matrix" class="tablewrap"></div></div>
+      </div>
+      <div class="panel"><h3>Availability–Expiry–Capital frontier</h3><div class="row" id="frontier-filters"></div><div id="frontier"></div><div id="frontier-table" class="tablewrap"></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Paired policy effects versus P0</h3><div class="row"><label>Metric <select id="sel-metric"><option value="uncovered_dde">Uncovered demand-day equivalents</option><option value="expiry_aed">Expiry write-off (AED)</option><option value="avg_inventory_aed">Average inventory (AED)</option><option value="worst_site_fill">Worst-site fill rate</option><option value="operating_cost_aed">Operating cost (AED)</option></select></label></div><div id="paired"></div></div>
+        <div class="panel"><h3>Worst-site availability</h3><div id="sites"></div></div>
+      </div>
+      <div class="panel"><h3>Recovery oversupply: purchase orders after the disruption</h3><div id="recovery-variants" class="tablewrap"></div><div id="po-timeline"></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Sensitivity</h3><div id="sensitivity"></div></div>
+        <div class="panel"><h3>Negative and conditional findings</h3><div id="negative"></div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <header class="ch-head"><p class="ch-num">Chapter IV</p><h2>The Availability Desk</h2>
+        <p class="ch-intro">What a planner would see on the selected day, using only information available that day. Allocation and substitution are never decided by the model.</p></header>
+      <div class="grid2">
+        <div class="panel"><h3>Prioritised exceptions</h3><div id="exceptions"></div></div>
+        <div class="panel"><h3>Decision Window</h3><div id="window"></div></div>
+      </div>
+      <div class="panel"><h3>Decision history (simulated)</h3><div id="history" class="tablewrap"></div></div>
+    </section>
+
+    <section class="chapter method" id="method">
+      <header class="ch-head"><p class="ch-num">Methodology &amp; evidence</p><h2>How this was built</h2></header>
+      <div id="method-body"></div>
+      <div class="panel"><h3>Export</h3><button id="btn-export" type="button">Download policy summary (CSV, simulated results)</button></div>
+    </section>
+  </main>
+  <footer class="foot"><p id="foot-text"></p></footer>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

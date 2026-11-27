@@ -1,0 +1,46 @@
+# Scenario families S0-S7 (specification section 11). Durations are DERIVED ranges
+# anchored to published cases; frequencies are NOT estimated (one event per run, onset
+# randomised within the evaluation window).
+S0:
+  name: Normal operations
+  anchor: "Background agent logistics outages only (ASSUMED rate)."
+  events: []
+  limitations: "No major event; background outage rate is an assumption, not an estimate."
+S1:
+  name: Manufacturing outage
+  anchor: "Baxter North Cove, Sept 2024 (single plant ~60% of US IV solutions)."
+  events: [{type: facility, target: largest_facility, duration: [90, 180], capacity: 0.0}]
+  limitations: "Single facility; production restarts with a linear ramp."
+S2:
+  name: Quality hold
+  anchor: "Intas cisplatin/carboplatin, FDA inspection Nov 2022."
+  events: [{type: quality, target: largest_facility, duration: [180, 365], capacity: 0.0, lookback_days: 365}]
+  limitations: "All batches from the facility made within the look-back window are quarantined; destroy probability is ASSUMED."
+S3:
+  name: Import-corridor disruption
+  anchor: "Gulf logistics shock from 28 Feb 2026 (Hormuz traffic ~-90%, Gulf air cargo -79% initially; logistics figures, not shortage rates)."
+  events: [{type: route, target: Hormuz-sea, duration: [60, 120], lead_time_mult: [2.0, 4.0], cold_capacity: [0.2, 0.5]}]
+  limitations: "One corridor; alternative routing represented only through lead-time multipliers."
+S4:
+  name: Demand surge
+  anchor: "European antibiotic shortages 2022-23 (79% of 29 pharmacist organisations reported anti-infective shortages)."
+  events: [{type: demand, target: class_anti_infective, duration: [30, 90], multiplier: 1.5, hospitals: [0, 1]}]
+  limitations: "Surge applies to one therapeutic class at selected hospitals."
+S5:
+  name: Short-dated deliveries
+  anchor: "Regulatory two-thirds minimum combined with FEFO ageing at E0 (Resilience Paradox)."
+  events: [{type: freshness, target: all, duration: [365, 365], arrival_fraction: [0.6667, 0.70]}]
+  limitations: "Arrivals at the legal minimum for one year; upstream ageing produced by the E0 floor."
+S6:
+  name: Recovery oversupply
+  anchor: "Behavioural; follows a manufacturing outage."
+  events: [{type: facility, target: largest_facility, duration: [60, 120], capacity: 0.0, surge: 1.2}]
+  behaviour: {hospital_inflation: true, writedown: true}
+  limitations: "Oversupply mechanisms are rules, not observed behaviour."
+S7:
+  name: Compound disruption
+  anchor: "Plausible 2026 overlap of corridor and manufacturing disruptions."
+  events:
+    - {type: route, target: Hormuz-sea, duration: [60, 120], lead_time_mult: [2.0, 4.0], cold_capacity: [0.2, 0.5]}
+    - {type: facility, target: largest_facility, duration: [90, 180], capacity: 0.0, offset: [20, 60]}
+  limitations: "Two events; second starts 20-60 days after the first."

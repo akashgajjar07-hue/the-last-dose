@@ -1,0 +1,13 @@
+[project]
+name = "lastdose"
+version = "1.0.0"
+description = "The Last Dose: educational three-echelon pharmaceutical supply chain simulation (fictional network)."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

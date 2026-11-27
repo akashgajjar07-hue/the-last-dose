@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "The Last Dose: an educational three-echelon pharmaceutical supply chain simulation"
+version: 1.0.0
+authors:
+  - family-names: Gajjar
+    given-names: Akash
+license: MIT
+message: "Educational simulation. Fictional network and simulated data. Not professionally validated."

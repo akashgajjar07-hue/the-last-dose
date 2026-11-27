@@ -1,0 +1,57 @@
+{
+  "sources": [
+    {
+      "title": "DoH Abu Dhabi medicines standard DoH/ST/HLS/ECDSSDTG/V2/2025",
+      "url": "https://www.doh.gov.ae/-/media/A48AF139A647407FA5BAE018A1D81E46.ashx"
+    },
+    {
+      "title": "DoH Circular 58/2026",
+      "url": "https://www.doh.gov.ae/-/media/Feature/Resources/Circulars/2026/58--2026.ashx"
+    },
+    {
+      "title": "MoHAP import permit (two-thirds shelf life)",
+      "url": "https://mohap.gov.ae/en/services/issue-of-permit-to-import-medicines-from-a-local-agent"
+    },
+    {
+      "title": "openFDA Drug Shortages API",
+      "url": "https://open.fda.gov/apis/drug/drugshortages"
+    },
+    {
+      "title": "Health Canada DEL Bulletin 193 (platform transition 18 Jan 2026)",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/drug-establishment-licensing-bulletin/new-website-health-product-shortages.html"
+    },
+    {
+      "title": "TGA Medicine Shortage Reports Database",
+      "url": "https://www.tga.gov.au/node/282887"
+    },
+    {
+      "title": "EMA Union list of critical medicines",
+      "url": "https://www.ema.europa.eu/sk/node/253189"
+    },
+    {
+      "title": "WHO Model Lists of Essential Medicines",
+      "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+    },
+    {
+      "title": "DSV newsroom - Abu Dhabi pharmaceutical hub",
+      "url": "https://www.dsv.com/en-ae/about-dsv/press/news/dsv-msd-pharmaceutical-logistics-hub-abu-dhabi-2946174"
+    },
+    {
+      "title": "Abu Dhabi Media Office - GSK hub first shipments",
+      "url": "https://www.mediaoffice.abudhabi/en/health/gsk-regional-vaccine-distribution-hub-in-abu-dhabi-receives-first-shipments/"
+    },
+    {
+      "title": "Alanazi et al. 2024 - zero-waste strategy incl. ABC-VEN",
+      "url": "https://www.dovepress.com/reducing-pharmaceutical-and-non-pharmaceutical-inventory-waste-in-tert-peer-reviewed-fulltext-article-RMHP"
+    },
+    {
+      "title": "Lateral transshipment between hospital pharmacies (IISE THSE 2023)",
+      "url": "https://informahealthcare.com/doi/abs/10.1080/24725579.2023.2264867"
+    }
+  ],
+  "datasets": {
+    "openFDA": "optional snapshot, descriptive only",
+    "Health Canada": "UNAVAILABLE (schema/licence unresolved)",
+    "TGA": "not used (reproduction restricted)"
+  }
+}

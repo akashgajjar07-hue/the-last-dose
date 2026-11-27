@@ -1,0 +1,1 @@
+{"command":"python -m pytest -q --junitxml results/validation/junit.xml tests","exit_code":0,"seconds":8.6,"tests":69,"failures":0,"errors":0,"skipped":0,"passed":69}

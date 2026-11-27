@@ -1,0 +1,38 @@
+# Regulatory rules encoded in the model, with scope and evidence status.
+import_shelf_life_fraction:
+  value: 0.6666667
+  applies_to: E0 receipt (import)
+  status: FACT (MoHAP import-permit service page; EDE authority under Federal Decree-Law 38/2024)
+  exceptions: "None modelled. Exceptions UNCONFIRMED (LD-U015)."
+near_expiry_days:
+  value: 90
+  applies_to: all echelons (flag only, never treated as expired)
+  status: FACT (DoH standard 2.16 - three months; 90 days is a simulation approximation)
+fefo:
+  value: true
+  status: FACT (DoH standard 3.2.1.5)
+e0_inventory_floor:
+  value_days: 180
+  applies_to: E0 authorised agents/suppliers/distributors
+  basis: average Abu Dhabi market demand (network demand / share_of_abu_dhabi_market)
+  status: FACT (DoH Circular 58/2026, 1 April 2026) - 180 days approximates 'six months'
+  counterfactuals: "0 and 90 days are ANALYTICAL COUNTERFACTUALS, not compliant alternatives."
+e1_floor_applies:
+  default: false
+  status: UNRESOLVED (LD-U009)
+hospital_floor_hmin:
+  default: false
+  value_days: 90
+  proxy: PP-1 SKUs
+  status: UNRESOLVED interpretation of DoH KPI 5.3.1.1 (LD-U016)
+supplier_notice:
+  foreseeable_days: 90
+  emergent_hours: 48
+  monthly_status: true
+  status: FACT (DoH standard 4.4.3.1-4.4.3.3). Notice to DoH != planner knowledge (internal lag ASSUMED).
+controlled_transfers:
+  allowed: false
+  status: FACT for Dubai (DHA policy); Abu Dhabi rule not found - conservative assumption.
+traceability:
+  level: batch (GS1-style fields)
+  tatmeen_integration: false

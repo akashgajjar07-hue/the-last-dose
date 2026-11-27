@@ -1,0 +1,47 @@
+# Execution profiles. 'quick' = smoke test. 'portfolio' = deployed experience
+# (reduced replications, disclosed). 'research' = specification-level experiment.
+quick:
+  label: "SMOKE TEST - not analytical results"
+  n_hospitals: 3
+  n_skus: 24
+  warmup_days: 180
+  eval_days: 365
+  replications: 2
+  scenarios: [S0, S1, S6]
+  policies: [P0, P1, P2]
+  factorial: {enabled: false}
+  paradox: {enabled: true, reps: 1, grid: small}
+  recovery: {enabled: true, reps: 1}
+  sensitivity: {enabled: false}
+  workers: 2
+portfolio:
+  label: "Portfolio profile - reduced replications (not the full research experiment)"
+  n_hospitals: 6
+  n_skus: 150
+  warmup_days: 180
+  eval_days: 730
+  replications: 6
+  scenarios: [S0, S1, S2, S3, S4, S5, S6, S7]
+  policies: [P0, P1, P2, P3, P4]
+  factorial: {enabled: true, n_skus: 40, reps: 3}
+  paradox: {enabled: true, reps: 2, grid: full}
+  recovery: {enabled: true, reps: 6}
+  sensitivity: {enabled: true, n_skus: 30, reps: 3}
+  budget_matched: {enabled: true, n_skus: 40, reps: 3}
+  workers: 0          # 0 = use all CPU cores
+research:
+  label: "Research profile - adaptive replications"
+  n_hospitals: 6
+  n_skus: 150
+  warmup_days: 180
+  eval_days: 730
+  replications: 200
+  adaptive: {min_reps: 30, max_reps: 400, rel_halfwidth: 0.10, abs_tolerance: 0.25, batch: 10}
+  scenarios: [S0, S1, S2, S3, S4, S5, S6, S7]
+  policies: [P0, P1, P2, P3, P4]
+  factorial: {enabled: true, n_skus: 150, reps: 50}
+  paradox: {enabled: true, reps: 20, grid: full}
+  recovery: {enabled: true, reps: 50}
+  sensitivity: {enabled: true, n_skus: 150, reps: 20, lhs_samples: 64}
+  budget_matched: {enabled: true, n_skus: 150, reps: 50}
+  workers: 0

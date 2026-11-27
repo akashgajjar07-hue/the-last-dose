@@ -1,0 +1,43 @@
+# The Last Dose
+
+> Educational pharmaceutical supply chain simulation. Fictional network and simulated operational data. Not clinical, procurement or regulatory advice. Not professionally validated.
+
+A batch-level, daily simulation of a fictional Abu Dhabi hospital network with three echelons:
+- **E0:** authorised agents, which hold a 6-month floor;
+- **E1:** central warehouse;
+- **E2:** hospitals.
+
+It tests five policies (P0–P4) against eight disruption scenarios (S0–S7). It also runs a Resilience Paradox grid and a recovery-oversupply experiment. The results are published as an interactive four-chapter website.
+
+## Run it
+```bash
+bash setup_and_run.sh                      # venv + deps + quick profile (~2 min)
+source .venv/bin/activate
+python run_project.py --profile portfolio  # full results (~30–40 min on 8 cores, ~1h45 on 2)
+python run_project.py --serve              # open http://localhost:8000
+gh auth login                              # once, in your own terminal
+bash deploy.sh                             # push to YOUR GitHub + enable Pages
+```
+Profiles: `quick` (smoke test), `portfolio` (website results) and `research` (adaptive replications plus a Latin-hypercube design; takes hours).
+Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--acquire` (tries an openFDA snapshot).
+
+## Layout
+| Path | What |
+|---|---|
+| `configs/` | All assumptions (A1–A23), profiles, scenarios, policies, regulatory rules |
+| `src/lastdose/` | Simulation engine: inventory (FEFO batches), procurement, allocation, suppliers, scenarios, forecast, experiments, exports |
+| `tests/` | 69 unit and integration tests (conservation, CRN, no leakage, manual cases) |
+| `sql/` | DuckDB summary queries |
+| `frontend/` | Vite + D3 site (Countdown, Dependency Atlas, Expiry Clock, Decision Window, Frontier) |
+| `docs/` | Engineering decisions, limitations, walkthrough, interview prep |
+
+## Read first
+1. `docs/beginner_walkthrough.md`
+2. `docs/engineering_decisions.md`
+3. `src/lastdose/simulation.py`
+
+## Honesty
+- All operational data are simulated; no real organisation supplied data or endorsed the project.
+- Units are inventory units, never patient doses, and the project makes no patient-harm estimates.
+- There is no Tatmeen integration.
+- Results depend on declared assumptions. See `docs/known_limitations.md`.
