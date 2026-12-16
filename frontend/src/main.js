@@ -1,12 +1,15 @@
 import * as d3 from "d3";
 import "./style.css";
+import { renderStory } from "./story.js";
 
 // ---------------------------------------------------------------- utilities
 const $ = (s) => document.querySelector(s);
 const fmt = { n0: d3.format(",.0f"), n1: d3.format(",.1f"), p1: d3.format(".1%"), p2: d3.format(".2%"), aed: (v) => "AED " + d3.format(",.0f")(v) };
 const safe = (f, v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : f(v));
-const C = { burgundy: "#7A2140", ivory: "#FFF8FA", rose: "#F1DCE3", muted: "#B65D78", plum: "#3D2931", berry: "#8C3552", ok: "#2F6B4F", warn: "#8A5A00" };
-const POL_COL = { P0: "#3D2931", P1: "#8A5A00", P2: "#7A2140", P3: "#B65D78", P4: "#2F6B4F" };
+// Clinical Modern palette. "burgundy" etc. are legacy role names kept so the research views did not need rewriting:
+// burgundy = primary data series (teal), muted = secondary series, rose = light fill, plum = ink, berry = risk/notice (wine).
+const C = { burgundy: "#167D83", ivory: "#F5F7F8", rose: "#DCE6E9", muted: "#8A9AA1", plum: "#24333B", berry: "#7A2546", ok: "#0F676C", warn: "#8A6A1F", wine: "#7A2546" };
+const POL_COL = { P0: "#24333B", P1: "#5B6B73", P2: "#6FB3B7", P3: "#167D83", P4: "#7A2546" };
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tip = $("#tooltip");
 function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = e.clientY + 14 + "px"; }
@@ -36,37 +39,26 @@ const S = { scn: null, pol: "P0", site: 0, day: 0, sku: null, mode: "single", tr
 let D = {};
 
 async function init() {
-  const names = ["meta", "catalog", "dependency", "evidence", "config", "main", "paired", "pareto", "factorial", "recovery", "paradox", "sensitivity", "budget", "site_fill", "traces_index", "validation", "openfda_snapshot"];
+  const names = ["meta", "catalog", "dependency", "evidence", "config", "main", "paired", "pareto", "factorial", "recovery", "paradox", "sensitivity", "budget", "site_fill", "traces_index", "validation", "openfda_snapshot", "story"];
   const vals = await Promise.all(names.map((n) => load(n + ".json")));
   names.forEach((n, i) => (D[n] = vals[i]));
   if (!D.meta || !D.catalog) { document.body.insertAdjacentHTML("beforeend", `<p class="empty" style="padding:2rem">Simulation assets not found. Run <code>python run_project.py --profile quick</code> first.</p>`); return; }
   $("#runlabel").textContent = `${D.meta.profile_label} · ${D.meta.n_hospitals} hospitals · ${D.meta.n_skus} presentations · ${D.meta.eval_days} evaluation days · generated ${D.meta.generated_at}`;
   $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. Version ${D.meta.version}.`;
-  heroArt(); chapter1();
+  renderStory(D);
+  chapter1();
   setupControls();
   await refresh();
+  // Charts size themselves to their container, so the Evidence Room drawers redraw when opened.
+  document.querySelectorAll("details.drawer").forEach((d) => d.addEventListener("toggle", () => { if (d.open && d.querySelector("#us-chart, #replay")) { chapter1(); refresh(false); } }));
   window.addEventListener("resize", debounce(() => refresh(false), 250));
 }
 function debounce(f, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; }
 
-// ---------------------------------------------------------------- hero (original blister artwork)
-function heroArt() {
-  const w = 520, h = 420, svg = d3.select("#hero-art").append("svg").attr("viewBox", `0 0 ${w} ${h}`);
-  svg.append("rect").attr("x", 40).attr("y", 30).attr("width", 440).attr("height", 360).attr("rx", 18).attr("fill", "#fff").attr("stroke", C.plum).attr("stroke-width", 1);
-  for (let i = 0; i < 6; i++) svg.append("line").attr("x1", 40).attr("x2", 480).attr("y1", 30 + i * 60 + 30).attr("y2", 30 + i * 60 + 30).attr("stroke", C.rose).attr("stroke-width", .6);
-  const cols = 5, rows = 5;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const x = 85 + c * 82, y = 70 + r * 64, k = r * cols + c, filled = k < 17;
-    svg.append("rect").attr("x", x - 28).attr("y", y - 17).attr("width", 56).attr("height", 34).attr("rx", 17).attr("fill", C.ivory).attr("stroke", C.muted).attr("stroke-width", .8);
-    if (filled) svg.append("rect").attr("x", x - 22).attr("y", y - 11).attr("width", 44).attr("height", 22).attr("rx", 11).attr("fill", k > 13 ? C.muted : C.burgundy);
-    else svg.append("path").attr("d", `M${x - 20},${y + 8} L${x - 6},${y - 6} L${x + 4},${y + 4} L${x + 20},${y - 9}`).attr("fill", "none").attr("stroke", C.muted).attr("stroke-width", .8);
-  }
-  svg.append("text").attr("x", 40).attr("y", 412).attr("font-family", "IBM Plex Mono").attr("font-size", 10).text("ILLUSTRATIVE · each cavity = a declared number of inventory units, never a patient dose");
-}
-
 // ---------------------------------------------------------------- Chapter I
 function chapter1() {
   const ev = D.evidence; if (!ev) return;
+  d3.select("#us-chart").html(""); d3.select("#echelons").html("");
   // US shortages (categorical, gaps acknowledged)
   const el = $("#us-chart"), w = width(el), h = 240, m = { t: 20, r: 10, b: 30, l: 40 };
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Bar chart of selected US active shortage counts");
@@ -111,7 +103,7 @@ function echelonDiagram() {
   boxes.forEach((b, i) => {
     const g = svg.append("g").attr("transform", `translate(${b.x * w},30)`);
     g.append("rect").attr("width", bw).attr("height", 110).attr("fill", i === 0 ? C.ivory : "#fff").attr("stroke", C.plum).attr("stroke-dasharray", i === 0 ? "4 3" : null);
-    g.append("text").attr("x", 12).attr("y", 28).attr("font-family", "Cormorant Garamond").attr("font-size", 19).attr("font-weight", 600).text(b.t);
+    g.append("text").attr("x", 12).attr("y", 28).attr("font-size", 15).attr("font-weight", 600).text(b.t);
     g.append("text").attr("x", 12).attr("y", 58).attr("font-size", 11).text(b.s);
     g.append("text").attr("x", 12).attr("y", 80).attr("font-size", 11).attr("fill", C.berry).text(b.s2);
     if (i < 2) svg.append("path").attr("d", `M${b.x * w + bw + 6},85 L${boxes[i + 1].x * w - 6},85`).attr("stroke", C.burgundy).attr("marker-end", "url(#arr)");
@@ -142,7 +134,7 @@ function setupControls() {
   $("#sel-sku").innerHTML = D.catalog.skus.map((s) => `<option value="${s.sku}">${esc(s.code)} · ${esc(s.therapeutic_class)} · PP-${s.planning_priority}</option>`).join("");
   S.sku = D.meta.trace_sku; $("#sel-sku").value = S.sku;
   $("#sel-sku").onchange = (e) => { S.sku = +e.target.value; atlas(); };
-  document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); S.mode = b.dataset.mode; atlas(); }));
+  document.querySelectorAll("#atlas-seg button").forEach((b) => (b.onclick = () => { document.querySelectorAll("#atlas-seg button").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); S.mode = b.dataset.mode; atlas(); }));
   $("#sel-metric").onchange = () => paired();
   $("#btn-export").onclick = exportCsv;
 }
@@ -184,18 +176,20 @@ function usableGap() {
     L.batches.forEach((b) => { if (b.hold !== "released") quar += b.qty; else { exposed += Math.min(b.qty, b.hard_exposure); usable += b.qty - Math.min(b.qty, b.hard_exposure); } });
     return { site: L.site, name: D.catalog.sites[L.site]?.name, usable, exposed, quar, total: usable + exposed + quar };
   });
-  const w = width(el), bh = 22, h = rows.length * (bh + 10) + 50, m = { l: 140, r: 20 };
+  const w = width(el), narrow = w < 560, bh = 22, h = rows.length * (bh + 10) + (narrow ? 84 : 50), m = { l: narrow ? 104 : 140, r: narrow ? 74 : 20 };
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).range([m.l, w - m.r]);
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Physical versus usable inventory by site");
-  const keys = [["usable", C.burgundy, "Projected usable locally"], ["exposed", C.muted, "Projected hard-expiry exposure"], ["quar", C.rose, "Quarantined"]];
+  const pd = svg.append("defs").append("pattern").attr("id", "ug-exp").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
+  pd.append("rect").attr("width", 6).attr("height", 6).attr("fill", C.wine); pd.append("line").attr("y2", 6).attr("stroke", "#fff").attr("stroke-width", 2);
+  const keys = [["usable", C.burgundy, "Projected usable locally (solid)"], ["exposed", "url(#ug-exp)", "Projected hard-expiry exposure (striped)"], ["quar", C.rose, "Quarantined (pale)"]];
   rows.forEach((r, i) => {
     const y = 10 + i * (bh + 10); let x0 = m.l;
-    svg.append("text").attr("x", 0).attr("y", y + 15).attr("font-size", 12).attr("font-weight", r.site === S.site ? 700 : 400).text(r.name);
+    svg.append("text").attr("x", 0).attr("y", y + 15).attr("font-size", narrow ? 11 : 12).attr("font-weight", r.site === S.site ? 700 : 400).text(narrow && r.name && r.name.length > 16 ? r.name.slice(0, 15) + "…" : r.name);
     keys.forEach(([k, col, lab]) => { const wv = x(r[k]) - x(0); svg.append("rect").attr("x", x0).attr("y", y).attr("width", Math.max(0, wv)).attr("height", bh).attr("fill", col).on("mousemove", (e) => showTip(e, `${r.name}<br>${lab}: ${fmt.n0(r[k])} units`)).on("mouseleave", hideTip); x0 += wv; });
-    svg.append("text").attr("x", x0 + 6).attr("y", y + 15).attr("font-size", 11).attr("font-family", "IBM Plex Mono").text(`${fmt.n0(r.total)} physical`);
+    svg.append("text").attr("x", x0 + 6).attr("y", y + 15).attr("font-size", 11).text(`${fmt.n0(r.total)} physical`);
   });
-  const lg = svg.append("g").attr("transform", `translate(${m.l},${h - 18})`);
-  keys.forEach(([k, col, lab], i) => { lg.append("rect").attr("x", i * 210).attr("width", 12).attr("height", 12).attr("fill", col); lg.append("text").attr("x", i * 210 + 16).attr("y", 10).attr("font-size", 11).text(lab); });
+  const lg = svg.append("g").attr("transform", narrow ? `translate(0,${h - 64})` : `translate(${m.l},${h - 18})`);
+  keys.forEach(([k, col, lab], i) => { const lx = narrow ? 0 : i * 250, ly = narrow ? i * 20 : 0; lg.append("rect").attr("x", lx).attr("y", ly).attr("width", 12).attr("height", 12).attr("fill", col).attr("stroke", "#5B6B73").attr("stroke-width", .5); lg.append("text").attr("x", lx + 16).attr("y", ly + 10).attr("font-size", 11).text(lab); });
 }
 
 function expiryClock() {
@@ -214,7 +208,7 @@ function expiryClock() {
   svg.append("text").attr("x", x(t + 90) + 4).attr("y", m.t + 8).attr("font-size", 10).attr("fill", C.berry).text("near-expiry threshold (90 days)");
   sites.forEach((s) => svg.append("text").attr("x", 0).attr("y", y(s) + y.bandwidth() / 2 + 4).attr("font-size", 12).attr("font-weight", s === S.site ? 700 : 400).text(D.catalog.sites[s]?.name));
   svg.selectAll("circle").data(batches).join("circle").attr("cx", (b) => x(b.exp)).attr("cy", (b) => y(b.site) + y.bandwidth() / 2).attr("r", (b) => r(b.qty))
-    .attr("fill", (b) => (b.hold !== "released" ? C.rose : b.hard_exposure > 0 ? C.muted : C.burgundy)).attr("stroke", C.plum).attr("stroke-width", .5).attr("tabindex", 0).attr("role", "button")
+    .attr("fill", (b) => (b.hold !== "released" ? C.rose : b.hard_exposure > 0 ? C.wine : C.burgundy)).attr("stroke", C.plum).attr("stroke-width", .5).attr("tabindex", 0).attr("role", "button")
     .attr("aria-label", (b) => `Batch ${b.bid}, ${b.qty} units, expires day ${b.exp}`)
     .on("mousemove", (e, b) => showTip(e, `Batch ${b.bid} · ${b.qty} units<br>${b.remaining} days left · ${b.hold}`)).on("mouseleave", hideTip)
     .on("click", (e, b) => batchDetail(b, snap)).on("keydown", (e, b) => { if (e.key === "Enter") batchDetail(b, snap); });
@@ -256,7 +250,7 @@ function atlas() {
     const [x, y] = pos[levels[i] + n];
     const g = svg.append("g").attr("tabindex", 0).attr("role", "button").attr("aria-label", `${labels[i]} ${n}`).style("cursor", "pointer");
     g.append("circle").attr("cx", x).attr("cy", y).attr("r", 11).attr("fill", "#fff").attr("stroke", C.burgundy).attr("stroke-width", 1.5);
-    g.append("text").attr("x", x).attr("y", y + 26).attr("text-anchor", "middle").attr("font-size", 10).attr("font-family", "IBM Plex Mono").text(n);
+    g.append("text").attr("x", x).attr("y", y + 26).attr("text-anchor", "middle").attr("font-size", 10).text(n);
     const pick = () => {
       svg.selectAll("line.edge").attr("stroke", function () { return JSON.parse(this.dataset.n).includes(levels[i] + n) ? C.burgundy : C.rose; });
       const exposed = Object.entries(D.dependency.skus).filter(([, v]) => v[S.mode].paths.some((p) => p[levels[i]] === n)).map(([k]) => D.catalog.skus[+k]);
@@ -297,7 +291,7 @@ function paradox() {
   g.e0.forEach((e0) => g.sl.forEach((sl) => {
     const c = cells.find((q) => q.e0 === e0 && q.sl === sl); const val = c && !invalidF ? c[metric] : null;
     svg.append("rect").attr("x", x(e0)).attr("y", y(sl)).attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("fill", val === null ? "#eee" : div ? (val < 0 ? C.muted : C.rose) : col(val)).attr("stroke", "#fff");
-    svg.append("text").attr("x", x(e0) + x.bandwidth() / 2).attr("y", y(sl) + y.bandwidth() / 2 + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-family", "IBM Plex Mono")
+    svg.append("text").attr("x", x(e0) + x.bandwidth() / 2).attr("y", y(sl) + y.bandwidth() / 2 + 4).attr("text-anchor", "middle").attr("font-size", 12)
       .text(val === null ? (c && invalidF ? "invalid" : "not run") : metric.includes("rate") || metric === "fill_rate" ? fmt.p1(val) : fmt.n0(val));
   }));
   const gains = invalidF ? [] : (P.gains || []).filter((q) => String(q.f) === v("#px-f") && String(q.d) === v("#px-d") && String(q.hmin) === v("#px-h") && String(q.e1) === v("#px-e1"));
@@ -356,7 +350,7 @@ function countdown() {
     svg.append("text").attr("x", px).attr("y", y0).attr("font-size", 11).text(`P(depleted within ${d} days)`);
     svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(1)).attr("height", 10).attr("fill", C.rose);
     svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(p)).attr("height", 10).attr("fill", C.burgundy);
-    svg.append("text").attr("x", px + 6 + bx(1)).attr("y", y0 + 15).attr("font-size", 11).attr("font-family", "IBM Plex Mono").text(fmt.p1(p)); });
+    svg.append("text").attr("x", px + 6 + bx(1)).attr("y", y0 + 15).attr("font-size", 11).text(fmt.p1(p)); });
   const q = fc.depletion_day_quantiles, tw = (narrow ? w : w - 330) - 20;
   let ty = wrapText(svg, q.p50 !== null ? `If depletion occurs: 10–90% range day +${q.p10} to +${q.p90} (median +${q.p50})` : "Too few depleting paths to state a range.", px, py + 200, tw, 11);
   wrapText(svg, `Known arrivals in horizon: ${fc.arrivals.length ? fc.arrivals.slice(0, 4).map((a) => `+${a[0]}d: ${a[1]}`).join(", ") : "none"}`, px, ty + 4, tw, 11);
@@ -448,7 +442,7 @@ function poTimeline() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(6));
   svg.append("line").attr("x1", x(snap.t)).attr("x2", x(snap.t)).attr("y1", 0).attr("y2", h - 22).attr("stroke", C.plum).attr("stroke-dasharray", "2 2");
   pos.forEach((p, i) => { const y = 14 + i * 22;
-    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 10).attr("font-family", "IBM Plex Mono").text(`PO${p.po} ${p.kind} ${p.qty}`);
+    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 10).text(`PO${p.po} ${p.kind} ${p.qty}`);
     const hs = p.history.concat([[Math.max(snap.t, p.history[p.history.length - 1][0]), null]]);
     for (let j = 0; j < hs.length - 1; j++) { const st = hs[j][1];
       svg.append("line").attr("x1", x(hs[j][0])).attr("x2", Math.max(x(hs[j][0]) + 2, x(hs[j + 1][0]))).attr("y1", y).attr("y2", y).attr("stroke", col[st] || C.plum).attr("stroke-width", 6).attr("stroke-dasharray", st === "written_down" ? "4 2" : null)

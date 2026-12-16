@@ -1,0 +1,2641 @@
+{
+ "method": {
+  "source": "results/summaries/main_rows.json (portfolio profile, 6 replications per scenario and policy)",
+  "interval": "paired percentile bootstrap, 2000 resamples, seed 7 (analytics.paired_bootstrap); approximate with 6 runs",
+  "holding_rate_per_year": 0.1,
+  "eval_days": 730,
+  "notes": [
+   "expiry_aed and premium_aed are totals over the 730 evaluated days; *_per_year divides by 2.",
+   "annual_carrying_cost_aed = avg_inventory_aed x holding_rate_per_year (an assumed opportunity cost).",
+   "premium_aed includes the notice-driven emergency (spot) order, which every policy places identically, plus the independent-source price premium for P4."
+  ]
+ },
+ "levels": {
+  "S0": {
+   "P0": {
+    "uncovered_dde": 8644.982596980008,
+    "fill_rate": 0.9831491947528109,
+    "worst_site_fill": 0.9801522884789948,
+    "avg_inventory_aed": 8219460.749410926,
+    "expiry_aed": 174.89999999999998,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 821946.0749410926,
+    "expiry_per_year_aed": 87.44999999999999,
+    "premium_per_year_aed": 0.0
+   },
+   "P1": {
+    "uncovered_dde": 4449.548135782477,
+    "fill_rate": 0.9925486632696162,
+    "worst_site_fill": 0.9917659513267455,
+    "avg_inventory_aed": 15055242.034312755,
+    "expiry_aed": 107864.54666666665,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1505524.2034312757,
+    "expiry_per_year_aed": 53932.27333333332,
+    "premium_per_year_aed": 0.0
+   },
+   "P2": {
+    "uncovered_dde": 4403.579672845414,
+    "fill_rate": 0.9926179970332961,
+    "worst_site_fill": 0.9918538050197955,
+    "avg_inventory_aed": 15054610.590095893,
+    "expiry_aed": 107864.54666666665,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1505461.0590095893,
+    "expiry_per_year_aed": 53932.27333333332,
+    "premium_per_year_aed": 0.0
+   },
+   "P3": {
+    "uncovered_dde": 3372.1105615502915,
+    "fill_rate": 0.9947551429317106,
+    "worst_site_fill": 0.9940107339491434,
+    "avg_inventory_aed": 15127631.063595911,
+    "expiry_aed": 71609.27,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1512763.1063595912,
+    "expiry_per_year_aed": 35804.635,
+    "premium_per_year_aed": 0.0
+   },
+   "P4": {
+    "uncovered_dde": 4001.1215897377574,
+    "fill_rate": 0.9934513841634337,
+    "worst_site_fill": 0.9925669398437957,
+    "avg_inventory_aed": 15077543.420700977,
+    "expiry_aed": 97144.53333333333,
+    "premium_aed": 5195823.74266665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1507754.3420700978,
+    "expiry_per_year_aed": 48572.26666666666,
+    "premium_per_year_aed": 2597911.871333325
+   }
+  },
+  "S1": {
+   "P0": {
+    "uncovered_dde": 8605.823954444882,
+    "fill_rate": 0.9830239976230349,
+    "worst_site_fill": 0.9801998376798194,
+    "avg_inventory_aed": 8307842.634125552,
+    "expiry_aed": 155.54666666666665,
+    "premium_aed": 551144.4759999999,
+    "n": 6,
+    "annual_carrying_cost_aed": 830784.2634125552,
+    "expiry_per_year_aed": 77.77333333333333,
+    "premium_per_year_aed": 275572.23799999995
+   },
+   "P1": {
+    "uncovered_dde": 4456.333998683101,
+    "fill_rate": 0.9925461848773911,
+    "worst_site_fill": 0.9913890699786929,
+    "avg_inventory_aed": 15164702.922808073,
+    "expiry_aed": 130205.37333333335,
+    "premium_aed": 551144.4759999999,
+    "n": 6,
+    "annual_carrying_cost_aed": 1516470.2922808074,
+    "expiry_per_year_aed": 65102.686666666676,
+    "premium_per_year_aed": 275572.23799999995
+   },
+   "P2": {
+    "uncovered_dde": 4416.473827595024,
+    "fill_rate": 0.9926051552240143,
+    "worst_site_fill": 0.9914867423944668,
+    "avg_inventory_aed": 15164566.022563761,
+    "expiry_aed": 130205.37333333335,
+    "premium_aed": 551144.4759999999,
+    "n": 6,
+    "annual_carrying_cost_aed": 1516456.6022563763,
+    "expiry_per_year_aed": 65102.686666666676,
+    "premium_per_year_aed": 275572.23799999995
+   },
+   "P3": {
+    "uncovered_dde": 3399.522059052632,
+    "fill_rate": 0.9947538497610338,
+    "worst_site_fill": 0.9938018051554179,
+    "avg_inventory_aed": 15232852.240901709,
+    "expiry_aed": 79225.22500000003,
+    "premium_aed": 551144.4759999999,
+    "n": 6,
+    "annual_carrying_cost_aed": 1523285.224090171,
+    "expiry_per_year_aed": 39612.61250000002,
+    "premium_per_year_aed": 275572.23799999995
+   },
+   "P4": {
+    "uncovered_dde": 4021.0308785241955,
+    "fill_rate": 0.993361745829438,
+    "worst_site_fill": 0.9924453600973027,
+    "avg_inventory_aed": 15187594.16689024,
+    "expiry_aed": 126719.82166666664,
+    "premium_aed": 5725875.274399963,
+    "n": 6,
+    "annual_carrying_cost_aed": 1518759.416689024,
+    "expiry_per_year_aed": 63359.91083333332,
+    "premium_per_year_aed": 2862937.6371999816
+   }
+  },
+  "S2": {
+   "P0": {
+    "uncovered_dde": 14343.284329312082,
+    "fill_rate": 0.9684722809939671,
+    "worst_site_fill": 0.9624028887477326,
+    "avg_inventory_aed": 8258782.404273885,
+    "expiry_aed": 2742.2783333333336,
+    "premium_aed": 532703.8986666666,
+    "n": 6,
+    "annual_carrying_cost_aed": 825878.2404273886,
+    "expiry_per_year_aed": 1371.1391666666668,
+    "premium_per_year_aed": 266351.9493333333
+   },
+   "P1": {
+    "uncovered_dde": 9487.566222234143,
+    "fill_rate": 0.9801449263662776,
+    "worst_site_fill": 0.9754143323832817,
+    "avg_inventory_aed": 15057078.189525127,
+    "expiry_aed": 126709.17833333334,
+    "premium_aed": 532703.8986666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1505707.818952513,
+    "expiry_per_year_aed": 63354.58916666667,
+    "premium_per_year_aed": 266351.94933333324
+   },
+   "P2": {
+    "uncovered_dde": 9512.876395824596,
+    "fill_rate": 0.9798546095252548,
+    "worst_site_fill": 0.9748543552393166,
+    "avg_inventory_aed": 15058482.126495436,
+    "expiry_aed": 124962.29666666668,
+    "premium_aed": 532703.8986666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1505848.2126495438,
+    "expiry_per_year_aed": 62481.14833333334,
+    "premium_per_year_aed": 266351.94933333324
+   },
+   "P3": {
+    "uncovered_dde": 8626.690976623337,
+    "fill_rate": 0.982099399739587,
+    "worst_site_fill": 0.9773040795587922,
+    "avg_inventory_aed": 15124384.125381248,
+    "expiry_aed": 89812.94333333336,
+    "premium_aed": 532703.8986666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1512438.412538125,
+    "expiry_per_year_aed": 44906.47166666668,
+    "premium_per_year_aed": 266351.94933333324
+   },
+   "P4": {
+    "uncovered_dde": 8405.218428260107,
+    "fill_rate": 0.9829120101232228,
+    "worst_site_fill": 0.9790940081164553,
+    "avg_inventory_aed": 15089681.763634669,
+    "expiry_aed": 120121.61,
+    "premium_aed": 5668362.901733297,
+    "n": 6,
+    "annual_carrying_cost_aed": 1508968.176363467,
+    "expiry_per_year_aed": 60060.805,
+    "premium_per_year_aed": 2834181.4508666485
+   }
+  },
+  "S3": {
+   "P0": {
+    "uncovered_dde": 8562.824538929797,
+    "fill_rate": 0.9832661125603391,
+    "worst_site_fill": 0.9807345819026952,
+    "avg_inventory_aed": 8509587.51495204,
+    "expiry_aed": 45.61666666666667,
+    "premium_aed": 1939429.3379999995,
+    "n": 6,
+    "annual_carrying_cost_aed": 850958.7514952039,
+    "expiry_per_year_aed": 22.808333333333334,
+    "premium_per_year_aed": 969714.6689999998
+   },
+   "P1": {
+    "uncovered_dde": 4454.7007129060075,
+    "fill_rate": 0.9923585734645058,
+    "worst_site_fill": 0.9915065525871246,
+    "avg_inventory_aed": 15358701.55985847,
+    "expiry_aed": 140735.18166666667,
+    "premium_aed": 1939429.3379999995,
+    "n": 6,
+    "annual_carrying_cost_aed": 1535870.155985847,
+    "expiry_per_year_aed": 70367.59083333334,
+    "premium_per_year_aed": 969714.6689999998
+   },
+   "P2": {
+    "uncovered_dde": 4419.972499860643,
+    "fill_rate": 0.9924095588315772,
+    "worst_site_fill": 0.9916126020000907,
+    "avg_inventory_aed": 15358212.661522834,
+    "expiry_aed": 140735.18166666667,
+    "premium_aed": 1939429.3379999995,
+    "n": 6,
+    "annual_carrying_cost_aed": 1535821.2661522834,
+    "expiry_per_year_aed": 70367.59083333334,
+    "premium_per_year_aed": 969714.6689999998
+   },
+   "P3": {
+    "uncovered_dde": 3384.8062810751785,
+    "fill_rate": 0.9947108926906805,
+    "worst_site_fill": 0.9938796566647348,
+    "avg_inventory_aed": 15429798.826678088,
+    "expiry_aed": 88173.16500000002,
+    "premium_aed": 1939429.3379999995,
+    "n": 6,
+    "annual_carrying_cost_aed": 1542979.8826678088,
+    "expiry_per_year_aed": 44086.58250000001,
+    "premium_per_year_aed": 969714.6689999998
+   },
+   "P4": {
+    "uncovered_dde": 4032.915574931741,
+    "fill_rate": 0.9932183725229313,
+    "worst_site_fill": 0.9924671303471113,
+    "avg_inventory_aed": 15378892.95094745,
+    "expiry_aed": 149013.785,
+    "premium_aed": 7107474.3403999405,
+    "n": 6,
+    "annual_carrying_cost_aed": 1537889.2950947452,
+    "expiry_per_year_aed": 74506.8925,
+    "premium_per_year_aed": 3553737.1701999702
+   }
+  },
+  "S4": {
+   "P0": {
+    "uncovered_dde": 8835.867742757624,
+    "fill_rate": 0.9823858479417461,
+    "worst_site_fill": 0.979460395076674,
+    "avg_inventory_aed": 8272087.425675741,
+    "expiry_aed": 0.0,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 827208.7425675741,
+    "expiry_per_year_aed": 0.0,
+    "premium_per_year_aed": 0.0
+   },
+   "P1": {
+    "uncovered_dde": 4522.385568284458,
+    "fill_rate": 0.992226622571632,
+    "worst_site_fill": 0.9913869690199628,
+    "avg_inventory_aed": 15125382.700381272,
+    "expiry_aed": 109278.66666666667,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1512538.2700381272,
+    "expiry_per_year_aed": 54639.333333333336,
+    "premium_per_year_aed": 0.0
+   },
+   "P2": {
+    "uncovered_dde": 4482.128267749563,
+    "fill_rate": 0.9922895989975208,
+    "worst_site_fill": 0.9914890977757919,
+    "avg_inventory_aed": 15124833.867426932,
+    "expiry_aed": 109278.66666666667,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1512483.3867426934,
+    "expiry_per_year_aed": 54639.333333333336,
+    "premium_per_year_aed": 0.0
+   },
+   "P3": {
+    "uncovered_dde": 3441.6586855632054,
+    "fill_rate": 0.9945839036127001,
+    "worst_site_fill": 0.9939486979755889,
+    "avg_inventory_aed": 15201276.72924205,
+    "expiry_aed": 68794.29666666668,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1520127.672924205,
+    "expiry_per_year_aed": 34397.14833333334,
+    "premium_per_year_aed": 0.0
+   },
+   "P4": {
+    "uncovered_dde": 4075.4028797587193,
+    "fill_rate": 0.9932056105506136,
+    "worst_site_fill": 0.9923402719916244,
+    "avg_inventory_aed": 15151282.720461188,
+    "expiry_aed": 106882.39333333333,
+    "premium_aed": 5237866.624799966,
+    "n": 6,
+    "annual_carrying_cost_aed": 1515128.272046119,
+    "expiry_per_year_aed": 53441.19666666666,
+    "premium_per_year_aed": 2618933.312399983
+   }
+  },
+  "S5": {
+   "P0": {
+    "uncovered_dde": 15848.771938964557,
+    "fill_rate": 0.9735446322931157,
+    "worst_site_fill": 0.9700641066656234,
+    "avg_inventory_aed": 8111329.366559369,
+    "expiry_aed": 55529.99,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 811132.9366559369,
+    "expiry_per_year_aed": 27764.995,
+    "premium_per_year_aed": 0.0
+   },
+   "P1": {
+    "uncovered_dde": 15354.576271163882,
+    "fill_rate": 0.9769449185090199,
+    "worst_site_fill": 0.9715169509973776,
+    "avg_inventory_aed": 14647628.95983561,
+    "expiry_aed": 155674.47166666665,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1464762.895983561,
+    "expiry_per_year_aed": 77837.23583333332,
+    "premium_per_year_aed": 0.0
+   },
+   "P2": {
+    "uncovered_dde": 15259.2513598145,
+    "fill_rate": 0.9770881714338926,
+    "worst_site_fill": 0.9716899050993985,
+    "avg_inventory_aed": 14648319.98095206,
+    "expiry_aed": 152030.00999999998,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1464831.998095206,
+    "expiry_per_year_aed": 76015.00499999999,
+    "premium_per_year_aed": 0.0
+   },
+   "P3": {
+    "uncovered_dde": 12540.201674031865,
+    "fill_rate": 0.9829202335262717,
+    "worst_site_fill": 0.9778654022759171,
+    "avg_inventory_aed": 14741512.66328313,
+    "expiry_aed": 110072.23499999999,
+    "premium_aed": 0.0,
+    "n": 6,
+    "annual_carrying_cost_aed": 1474151.2663283132,
+    "expiry_per_year_aed": 55036.11749999999,
+    "premium_per_year_aed": 0.0
+   },
+   "P4": {
+    "uncovered_dde": 13622.677827587404,
+    "fill_rate": 0.98154545092404,
+    "worst_site_fill": 0.977404356688519,
+    "avg_inventory_aed": 14685242.56357763,
+    "expiry_aed": 155744.69999999998,
+    "premium_aed": 5155939.783066634,
+    "n": 6,
+    "annual_carrying_cost_aed": 1468524.256357763,
+    "expiry_per_year_aed": 77872.34999999999,
+    "premium_per_year_aed": 2577969.891533317
+   }
+  },
+  "S6": {
+   "P0": {
+    "uncovered_dde": 8629.999445519234,
+    "fill_rate": 0.983313373543974,
+    "worst_site_fill": 0.9807376794986208,
+    "avg_inventory_aed": 8317782.404796843,
+    "expiry_aed": 160.89,
+    "premium_aed": 565204.7386666666,
+    "n": 6,
+    "annual_carrying_cost_aed": 831778.2404796844,
+    "expiry_per_year_aed": 80.445,
+    "premium_per_year_aed": 282602.3693333333
+   },
+   "P1": {
+    "uncovered_dde": 4412.145817559456,
+    "fill_rate": 0.992609797807735,
+    "worst_site_fill": 0.9918922656024255,
+    "avg_inventory_aed": 15175408.293185005,
+    "expiry_aed": 124063.48333333334,
+    "premium_aed": 565204.7386666666,
+    "n": 6,
+    "annual_carrying_cost_aed": 1517540.8293185006,
+    "expiry_per_year_aed": 62031.74166666667,
+    "premium_per_year_aed": 282602.3693333333
+   },
+   "P2": {
+    "uncovered_dde": 4359.85311663043,
+    "fill_rate": 0.9926731256252689,
+    "worst_site_fill": 0.9919673108971242,
+    "avg_inventory_aed": 15174841.06827634,
+    "expiry_aed": 124063.48333333334,
+    "premium_aed": 565204.7386666666,
+    "n": 6,
+    "annual_carrying_cost_aed": 1517484.1068276342,
+    "expiry_per_year_aed": 62031.74166666667,
+    "premium_per_year_aed": 282602.3693333333
+   },
+   "P3": {
+    "uncovered_dde": 3357.0056061097225,
+    "fill_rate": 0.9947656453270614,
+    "worst_site_fill": 0.9941612405039111,
+    "avg_inventory_aed": 15247291.319876753,
+    "expiry_aed": 72490.625,
+    "premium_aed": 565204.7386666666,
+    "n": 6,
+    "annual_carrying_cost_aed": 1524729.1319876753,
+    "expiry_per_year_aed": 36245.3125,
+    "premium_per_year_aed": 282602.3693333333
+   },
+   "P4": {
+    "uncovered_dde": 3978.509630977504,
+    "fill_rate": 0.993444064104933,
+    "worst_site_fill": 0.9927490101107003,
+    "avg_inventory_aed": 15194490.451771742,
+    "expiry_aed": 125196.995,
+    "premium_aed": 5744981.695599958,
+    "n": 6,
+    "annual_carrying_cost_aed": 1519449.0451771743,
+    "expiry_per_year_aed": 62598.4975,
+    "premium_per_year_aed": 2872490.847799979
+   }
+  },
+  "S7": {
+   "P0": {
+    "uncovered_dde": 8126.2546093963765,
+    "fill_rate": 0.9843981194301179,
+    "worst_site_fill": 0.9815369554819912,
+    "avg_inventory_aed": 8993558.461200967,
+    "expiry_aed": 4822.16,
+    "premium_aed": 4843396.576666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 899355.8461200967,
+    "expiry_per_year_aed": 2411.08,
+    "premium_per_year_aed": 2421698.2883333326
+   },
+   "P1": {
+    "uncovered_dde": 4395.714855051102,
+    "fill_rate": 0.9927109698990754,
+    "worst_site_fill": 0.9917509680449892,
+    "avg_inventory_aed": 15829752.129143804,
+    "expiry_aed": 159430.63000000003,
+    "premium_aed": 4843396.576666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1582975.2129143805,
+    "expiry_per_year_aed": 79715.31500000002,
+    "premium_per_year_aed": 2421698.2883333326
+   },
+   "P2": {
+    "uncovered_dde": 4352.651986165933,
+    "fill_rate": 0.9927752002945093,
+    "worst_site_fill": 0.9918273291838605,
+    "avg_inventory_aed": 15829204.959620953,
+    "expiry_aed": 159430.63000000003,
+    "premium_aed": 4843396.576666665,
+    "n": 6,
+    "annual_carrying_cost_aed": 1582920.4959620954,
+    "expiry_per_year_aed": 79715.31500000002,
+    "premium_per_year_aed": 2421698.2883333326
+   },
+   "P3": {
+    "uncovered_dde": 3366.9421810319327,
+    "fill_rate": 0.9947920017006253,
+    "worst_site_fill": 0.9942773190066619,
+    "avg_inventory_aed": 15897777.65067575,
+    "expiry_aed": 132480.52166666664,
+    "premium_aed": 4843396.576666667,
+    "n": 6,
+    "annual_carrying_cost_aed": 1589777.765067575,
+    "expiry_per_year_aed": 66240.26083333332,
+    "premium_per_year_aed": 2421698.2883333336
+   },
+   "P4": {
+    "uncovered_dde": 3976.674484721327,
+    "fill_rate": 0.9935336709317829,
+    "worst_site_fill": 0.9927918837164769,
+    "avg_inventory_aed": 15852415.761353841,
+    "expiry_aed": 179282.57166666668,
+    "premium_aed": 9896747.315599974,
+    "n": 6,
+    "annual_carrying_cost_aed": 1585241.5761353842,
+    "expiry_per_year_aed": 89641.28583333334,
+    "premium_per_year_aed": 4948373.657799987
+   }
+  }
+ },
+ "steps": {
+  "S0": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4195.434461197531,
+     "lo": -4657.2856777289835,
+     "hi": -3766.277230188094,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.009399468516805213,
+     "lo": 0.008102159112499951,
+     "hi": 0.010719059374148373,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.011613662847750728,
+     "lo": 0.009887173334006885,
+     "hi": 0.013310414454402225,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6835781.28490183,
+     "lo": 6813248.021912693,
+     "hi": 6856282.214563937,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 107689.64666666665,
+     "lo": 81622.602625,
+     "hi": 136425.70166666663,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -45.96846293706373,
+     "lo": -51.51895416439038,
+     "hi": -39.80904889569263,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 6.933376368008688e-05,
+     "lo": 6.111189956209406e-05,
+     "hi": 7.98929308027015e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 8.785369304986634e-05,
+     "lo": 4.973462450256575e-05,
+     "hi": 0.00012787467373131243,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -631.4442168623209,
+     "lo": -754.7035544599252,
+     "hi": -521.2316643508772,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -1031.469111295122,
+     "lo": -1369.3352409183526,
+     "hi": -795.9942898067519,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.002137145898414461,
+     "lo": 0.0015202226579194937,
+     "hi": 0.0030530611275630948,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0021569289293480267,
+     "lo": 0.001319350395499463,
+     "hi": 0.0032766375185941813,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 73020.47350001863,
+     "lo": 46471.4417283476,
+     "hi": 109992.3144382678,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -36255.276666666636,
+     "lo": -64162.989999999954,
+     "hi": -5692.466666666648,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -402.4580831076562,
+     "lo": -531.334772491521,
+     "hi": -283.8603258625076,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0008333871301374381,
+     "lo": 0.0006106217903102581,
+     "hi": 0.0011053739625580168,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0007131348240002796,
+     "lo": 0.00047673865665159854,
+     "hi": 0.0010427618096410611,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 22932.8306050847,
+     "lo": -1795.2326369298,
+     "hi": 50788.76046810703,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": -10720.013333333314,
+     "lo": -39791.47024999995,
+     "hi": 15950.8769583332,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5195823.74266665,
+     "lo": 5176904.368266647,
+     "hi": 5208904.165599988,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 629.0110281874657,
+     "lo": 498.05891846927415,
+     "hi": 844.7993808976132,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.0013037587682770229,
+     "lo": -0.001978678618471884,
+     "hi": -0.0008705741270773245,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.0014437941053477472,
+     "lo": -0.0022490538748797116,
+     "hi": -0.000811869587696356,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -50087.64289493393,
+     "lo": -69027.79522117367,
+     "hi": -30856.427732822485,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 25535.26333333332,
+     "lo": -7318.081666666677,
+     "hi": 51742.86499999998,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5195823.74266665,
+     "lo": 5176904.368266647,
+     "hi": 5208904.165599988,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1077.4375742321856,
+     "lo": -1409.081474041575,
+     "hi": -845.4226281091351,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.002206479662094548,
+     "lo": 0.001593001833282796,
+     "hi": 0.003120912511628604,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.002244782622397893,
+     "lo": 0.001409744199589878,
+     "hi": 0.0034020796596408863,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 72389.02928315631,
+     "lo": 45898.31894297805,
+     "hi": 109227.37858767768,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -36255.276666666636,
+     "lo": -64162.989999999954,
+     "hi": -5692.466666666648,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S1": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4149.489955761782,
+     "lo": -4594.168278986072,
+     "hi": -3703.994992511304,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.009522187254356163,
+     "lo": 0.008177773787150289,
+     "hi": 0.010812276149704026,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.011189232298873511,
+     "lo": 0.010051825381225251,
+     "hi": 0.012478920305200888,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6856860.288682521,
+     "lo": 6816696.150045699,
+     "hi": 6888933.468588695,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 130049.8266666667,
+     "lo": 97471.2616666667,
+     "hi": 166488.67666666672,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -39.86017108807611,
+     "lo": -49.86639757284146,
+     "hi": -30.891338159863153,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 5.897034662320314e-05,
+     "lo": 4.591675600212897e-05,
+     "hi": 7.183970382118599e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 9.767241577381587e-05,
+     "lo": 6.303432869919402e-05,
+     "hi": 0.00013694571683183407,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -136.90024431236088,
+     "lo": -570.2086895434186,
+     "hi": 561.2045867657289,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -1016.9517685423921,
+     "lo": -1363.8488189061952,
+     "hi": -787.7023603518105,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0021486945370195465,
+     "lo": 0.0014880767796317626,
+     "hi": 0.0031325857074827337,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0023150627609512067,
+     "lo": 0.0014798640089132935,
+     "hi": 0.0036760372463141024,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 68286.2183379475,
+     "lo": 39088.98034939946,
+     "hi": 105881.93689044814,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -50980.148333333316,
+     "lo": -96500.75666666671,
+     "hi": -5225.321666666588,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -3.8805107275644936e-11,
+     "lo": -7.761021455128987e-11,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -395.44294907082894,
+     "lo": -538.2275277916227,
+     "hi": -276.36211650375526,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0007565906054237866,
+     "lo": 0.00047922734202121564,
+     "hi": 0.0011107483131507212,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0009586177028359325,
+     "lo": 0.0005104544427634305,
+     "hi": 0.001429836382258369,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 23028.14432647669,
+     "lo": -3299.0424406426027,
+     "hi": 53726.531456565484,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": -3485.551666666715,
+     "lo": -37400.36500000008,
+     "hi": 27732.71166666661,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5174730.798399963,
+     "lo": 5152878.993333297,
+     "hi": 5194452.969466615,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 621.5088194715631,
+     "lo": 464.54263559632955,
+     "hi": 850.8079557155751,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.00139210393159576,
+     "lo": -0.0020794366767114716,
+     "hi": -0.0009427758767169281,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.0013564450581152743,
+     "lo": -0.002287824393564508,
+     "hi": -0.0007809488251191432,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -45258.07401147081,
+     "lo": -63483.51297724961,
+     "hi": -24577.96557535666,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 47494.5966666666,
+     "lo": 10083.99458333328,
+     "hi": 81282.82666666662,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5174730.798399963,
+     "lo": 5152878.993333297,
+     "hi": 5194452.969466615,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1056.811939630468,
+     "lo": -1405.0476811643066,
+     "hi": -827.7936764327156,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0022076648836427495,
+     "lo": 0.001540143122748805,
+     "hi": 0.0031840103996891777,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0024127351767250227,
+     "lo": 0.0015739724403418347,
+     "hi": 0.003778356616051591,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 68149.31809363514,
+     "lo": 38567.582392729506,
+     "hi": 106080.12089726888,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -50980.148333333316,
+     "lo": -96500.75666666671,
+     "hi": -5225.321666666588,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -3.8805107275644936e-11,
+     "lo": -7.761021455128987e-11,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S2": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4855.718107077937,
+     "lo": -5219.541666064112,
+     "hi": -4475.93196380396,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.011672645372310553,
+     "lo": 0.01050365947350614,
+     "hi": 0.01276160554177519,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0130114436355492,
+     "lo": 0.011951908450512453,
+     "hi": 0.014033205397415002,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6798295.785251244,
+     "lo": 6765930.106413341,
+     "hi": 6827110.873612908,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 123966.90000000001,
+     "lo": 104551.89833333333,
+     "hi": 148444.89833333337,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -3.8805107275644936e-11,
+     "lo": -7.761021455128987e-11,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": 25.31017359045245,
+     "lo": -93.12492803360733,
+     "hi": 109.34438773269085,
+     "n": 6,
+     "clear": false
+    },
+    "fill_rate": {
+     "mean": -0.00029031684102280114,
+     "lo": -0.0008070041975393553,
+     "hi": 0.00025935622502718897,
+     "n": 6,
+     "clear": false
+    },
+    "worst_site_fill": {
+     "mean": -0.0005599771439651069,
+     "lo": -0.0013894163193309272,
+     "hi": 0.00022422691102454614,
+     "n": 6,
+     "clear": false
+    },
+    "avg_inventory_aed": {
+     "mean": 1403.9369703071814,
+     "lo": -2812.0318607129157,
+     "hi": 5383.836116414207,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": -1746.8816666666705,
+     "lo": -10408.14333333335,
+     "hi": 4398.812833333327,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -886.1854192012597,
+     "lo": -1191.36060388076,
+     "hi": -584.0279851686649,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0022447902143321783,
+     "lo": 0.0011616857625228235,
+     "hi": 0.0035778672694522138,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0024497243194755436,
+     "lo": 0.0008063755310085038,
+     "hi": 0.004506072888550039,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 65901.9988858144,
+     "lo": 38679.46049082776,
+     "hi": 101964.51532870345,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -35149.35333333331,
+     "lo": -61481.98000000004,
+     "hi": -9769.826666666622,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -1.2611659864584604e-10,
+     "lo": -3.104408582051595e-10,
+     "hi": -9.701276818911234e-12,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -1107.6579675644907,
+     "lo": -1297.974911863088,
+     "hi": -911.7576994789632,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.003057400597967941,
+     "lo": 0.002291701512702027,
+     "hi": 0.003821439948213915,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.004239652877138715,
+     "lo": 0.002901868558721802,
+     "hi": 0.005460641157957971,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 31199.637139235,
+     "lo": 5994.227575294363,
+     "hi": 61141.02905583935,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -4840.686666666666,
+     "lo": -23203.065000000013,
+     "hi": 13892.081666666667,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5135659.00306663,
+     "lo": 5113943.60919996,
+     "hi": 5160161.273066637,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": -221.472548363231,
+     "lo": -351.1135497721713,
+     "hi": -93.5169330459903,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0008126103836357627,
+     "lo": -6.17721596385216e-05,
+     "hi": 0.0017306957315586329,
+     "n": 6,
+     "clear": false
+    },
+    "worst_site_fill": {
+     "mean": 0.0017899285576631712,
+     "lo": 0.00046047309468562797,
+     "hi": 0.003282283131766909,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -34702.36174657941,
+     "lo": -48520.13509595953,
+     "hi": -20810.22227845217,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 30308.666666666646,
+     "lo": 4864.891666666619,
+     "hi": 53131.25666666666,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5135659.003066631,
+     "lo": 5113943.60919996,
+     "hi": 5160161.273066637,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -860.8752456108073,
+     "lo": -1153.2804502197155,
+     "hi": -606.9948304785231,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.001954473373309377,
+     "lo": 0.0009593660426218509,
+     "hi": 0.003079300532155845,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0018897471755104367,
+     "lo": 0.00043527128827910945,
+     "hi": 0.0034784062917972056,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 67305.93585612159,
+     "lo": 37387.51247027809,
+     "hi": 107149.68395649579,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -36896.234999999986,
+     "lo": -66995.49833333337,
+     "hi": -7193.909999999953,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -1.2611659864584604e-10,
+     "lo": -3.104408582051595e-10,
+     "hi": -9.701276818911234e-12,
+     "n": 6,
+     "clear": true
+    }
+   }
+  },
+  "S3": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4108.123826023789,
+     "lo": -4511.801632538059,
+     "hi": -3705.7069088878757,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.009092460904166636,
+     "lo": 0.00810044923577948,
+     "hi": 0.010122695741812163,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.010771970684429422,
+     "lo": 0.009842293646705502,
+     "hi": 0.011770958967813747,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6849114.04490643,
+     "lo": 6824668.7742539765,
+     "hi": 6870933.121561647,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 140689.565,
+     "lo": 108659.17333333335,
+     "hi": 174128.18333333332,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -34.728213045364555,
+     "lo": -47.59270004287464,
+     "hi": -22.305037390145873,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 5.09853670714507e-05,
+     "lo": 3.703025618795319e-05,
+     "hi": 6.580324262728254e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.00010604941296619523,
+     "lo": 7.513758730613256e-05,
+     "hi": 0.00014073471389934125,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -488.89833563473076,
+     "lo": -675.9376279007023,
+     "hi": -320.4834405436725,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -1035.1662187854643,
+     "lo": -1419.7473613555162,
+     "hi": -772.6343919531315,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.002301333859103342,
+     "lo": 0.001578727193827012,
+     "hi": 0.003424214541540608,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0022670546646440526,
+     "lo": 0.0013755303236432186,
+     "hi": 0.003543219454537357,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 71586.16515525307,
+     "lo": 45532.62800465338,
+     "hi": 106832.10580827482,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -52562.01666666667,
+     "lo": -84529.86333333334,
+     "hi": -24217.443041666666,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -7.761021455128987e-11,
+     "lo": -3.4924596548080444e-10,
+     "hi": 1.940255363782247e-10,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -387.05692492890256,
+     "lo": -571.9896239769164,
+     "hi": -252.28427383674673,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0008088136913541414,
+     "lo": 0.0005027531403539361,
+     "hi": 0.0012175861230124664,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0008545283470204704,
+     "lo": 0.0004646938268724014,
+     "hi": 0.0014677087084275734,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 20680.289424617153,
+     "lo": -6030.429833385162,
+     "hi": 48054.594346995465,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": 8278.60333333332,
+     "lo": -4318.6956249999985,
+     "hi": 18867.25166666666,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5168045.002399942,
+     "lo": 5153294.242799941,
+     "hi": 5183829.976533282,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 648.1092938565619,
+     "lo": 516.4420276134877,
+     "hi": 849.1409859477222,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.0014925201677492006,
+     "lo": -0.0021951854833752995,
+     "hi": -0.0010608371173826958,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.001412526317623582,
+     "lo": -0.0020784340110872233,
+     "hi": -0.000908817763720482,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -50905.87573063591,
+     "lo": -70502.35070317984,
+     "hi": -31432.48002292961,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 60840.61999999999,
+     "lo": 31446.467166666647,
+     "hi": 92923.82499999997,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5168045.002399942,
+     "lo": 5153294.242799941,
+     "hi": 5183829.976533282,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1069.894431830829,
+     "lo": -1443.706397141101,
+     "hi": -810.3219772254832,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0023523192261747927,
+     "lo": 0.0016409379225619063,
+     "hi": 0.0034589764387007635,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0023731040776102477,
+     "lo": 0.0014998925436869846,
+     "hi": 0.0036220261929575392,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 71097.26681961834,
+     "lo": 45039.22020550445,
+     "hi": 106223.98876712502,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -52562.01666666667,
+     "lo": -84529.86333333334,
+     "hi": -24217.443041666666,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": -7.761021455128987e-11,
+     "lo": -3.4924596548080444e-10,
+     "hi": 1.940255363782247e-10,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S4": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4313.482174473168,
+     "lo": -4780.172708677086,
+     "hi": -3883.828539128031,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.009840774629885788,
+     "lo": 0.008414266750764602,
+     "hi": 0.011358501699258191,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.011926573943288757,
+     "lo": 0.010573566919311309,
+     "hi": 0.013443820923365971,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6853295.274705532,
+     "lo": 6825438.640728847,
+     "hi": 6877627.8662421,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 109278.66666666664,
+     "lo": 82713.49999999999,
+     "hi": 135995.69849999994,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -40.25730053489406,
+     "lo": -53.20344018732036,
+     "hi": -28.83340452131911,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 6.29764258889091e-05,
+     "lo": 5.00551347388245e-05,
+     "hi": 8.086453117867551e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.00010212875582898961,
+     "lo": 5.618529109660079e-05,
+     "hi": 0.0001477998298831292,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -548.8329543393726,
+     "lo": -737.2154977166405,
+     "hi": -333.48122603973997,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -1040.469582186358,
+     "lo": -1290.427989854379,
+     "hi": -857.4395685609661,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.002294304615179247,
+     "lo": 0.0017030169297856206,
+     "hi": 0.0031144175061208292,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0024596001997972037,
+     "lo": 0.0019155862837476056,
+     "hi": 0.003190150576179921,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 76442.8618151176,
+     "lo": 46147.96301831895,
+     "hi": 113089.66035850749,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -40484.37,
+     "lo": -69514.62166666667,
+     "hi": -8616.80500000001,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -406.72538799084424,
+     "lo": -543.4416527904353,
+     "hi": -295.0830900669885,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0009160115530928251,
+     "lo": 0.0006386238779117667,
+     "hi": 0.0012346993095528076,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0008511742158327507,
+     "lo": 0.0005117758728960345,
+     "hi": 0.0012251539182999704,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 26448.853034255095,
+     "lo": -2733.7349589029327,
+     "hi": 55711.63708449217,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": -2396.273333333326,
+     "lo": -17471.479999999996,
+     "hi": 16543.733333333348,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5237866.624799966,
+     "lo": 5231840.734666628,
+     "hi": 5243625.985539968,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 633.7441941955137,
+     "lo": 556.2437935593777,
+     "hi": 751.1821507425376,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.001378293062086422,
+     "lo": -0.001870648058207868,
+     "hi": -0.001010481393980689,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.0016084259839644528,
+     "lo": -0.001955766179951616,
+     "hi": -0.0013285979164703793,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -49994.00878086252,
+     "lo": -73117.11753240875,
+     "hi": -25418.1794566301,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 38088.09666666667,
+     "lo": 1565.0934583333305,
+     "hi": 70037.76000000002,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5237866.624799966,
+     "lo": 5231840.734666628,
+     "hi": 5243625.985539968,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1080.726882721252,
+     "lo": -1323.399071172554,
+     "hi": -896.4845632985058,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0023572810410681564,
+     "lo": 0.0017606538122832787,
+     "hi": 0.0031797393653692683,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0025617289556261933,
+     "lo": 0.0020408296715994103,
+     "hi": 0.003260699475403491,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 75894.02886077824,
+     "lo": 45657.02076490565,
+     "hi": 112458.0039338423,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -40484.37,
+     "lo": -69514.62166666667,
+     "hi": -8616.80500000001,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S5": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -494.1956678006736,
+     "lo": -948.6631925567096,
+     "hi": -74.60083198326723,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.003400286215904084,
+     "lo": 0.0014421622744855884,
+     "hi": 0.005603874607567505,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0014528443317542068,
+     "lo": -0.0024588007507622502,
+     "hi": 0.005364489414270664,
+     "n": 6,
+     "clear": false
+    },
+    "avg_inventory_aed": {
+     "mean": 6536299.593276239,
+     "lo": 6505009.558073013,
+     "hi": 6563111.54312092,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 100144.48166666664,
+     "lo": 66529.47833333333,
+     "hi": 128988.74287499998,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -95.32491134938361,
+     "lo": -202.17207701621706,
+     "hi": -30.988304912526473,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.00014325292487273508,
+     "lo": 6.405067896505939e-05,
+     "hi": 0.00028180680840896494,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.00017295410202085767,
+     "lo": 1.2147185866105693e-05,
+     "hi": 0.00041867449301078813,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 691.0211164513603,
+     "lo": -912.4145547898331,
+     "hi": 2917.3690114223086,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": -3644.461666666672,
+     "lo": -8401.488333333356,
+     "hi": -602.9183333333325,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -2719.0496857826347,
+     "lo": -5814.037303233567,
+     "hi": 900.7848323514521,
+     "n": 6,
+     "clear": false
+    },
+    "fill_rate": {
+     "mean": 0.005832062092379113,
+     "lo": 0.0004281129645191302,
+     "hi": 0.011273574914404486,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0061754971765187365,
+     "lo": 0.0007091759130775643,
+     "hi": 0.011345751153661451,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 93192.68233106968,
+     "lo": 47972.825648387276,
+     "hi": 150462.6807647984,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -41957.774999999994,
+     "lo": -78535.22333333331,
+     "hi": -5382.295000000027,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -1636.573532227095,
+     "lo": -2438.56783923182,
+     "hi": -924.6880093065969,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.004457279490147496,
+     "lo": 0.0023686371626629086,
+     "hi": 0.007098436970561656,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.005714451589120484,
+     "lo": 0.003263425841692147,
+     "hi": 0.008264504448031637,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 36922.582625569776,
+     "lo": 5652.267605003591,
+     "hi": 79465.77951599658,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 3714.68999999999,
+     "lo": -38193.466666666645,
+     "hi": 72319.76499999993,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5155939.783066634,
+     "lo": 5127124.574133303,
+     "hi": 5183815.05618664,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 1082.4761535555397,
+     "lo": -2437.6981352794824,
+     "hi": 3716.7791465977316,
+     "n": 6,
+     "clear": false
+    },
+    "fill_rate": {
+     "mean": -0.0013747826022316167,
+     "lo": -0.004684256038355687,
+     "hi": 0.002372859628134679,
+     "n": 6,
+     "clear": false
+    },
+    "worst_site_fill": {
+     "mean": -0.0004610455873982529,
+     "lo": -0.0038552247512008884,
+     "hi": 0.002812505974142491,
+     "n": 6,
+     "clear": false
+    },
+    "avg_inventory_aed": {
+     "mean": -56270.09970549991,
+     "lo": -85912.76350889677,
+     "hi": -25651.690888115827,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 45672.46499999999,
+     "lo": -10001.896666666658,
+     "hi": 119957.75499999996,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5155939.783066634,
+     "lo": 5127124.574133303,
+     "hi": 5183815.05618664,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -2814.374597132018,
+     "lo": -5869.5804169342555,
+     "hi": 808.2985044824649,
+     "n": 6,
+     "clear": false
+    },
+    "fill_rate": {
+     "mean": 0.005975315017251848,
+     "lo": 0.0005555430581666113,
+     "hi": 0.011420357769132194,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.006348451278539595,
+     "lo": 0.0008836513278031403,
+     "hi": 0.011535323433960333,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 93883.70344752104,
+     "lo": 47918.52701089513,
+     "hi": 151381.4222282994,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -45602.23666666667,
+     "lo": -80136.5283333333,
+     "hi": -12060.273333333338,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S6": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -4217.853627959778,
+     "lo": -4565.375193126366,
+     "hi": -3888.778153604766,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.009296424263761094,
+     "lo": 0.008341450895173833,
+     "hi": 0.010366469509981201,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.011154586103804801,
+     "lo": 0.010168837407098211,
+     "hi": 0.012110078364647928,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6857625.888388162,
+     "lo": 6832098.329408809,
+     "hi": 6881459.582300163,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 123902.59333333334,
+     "lo": 88193.37999999999,
+     "hi": 163424.86691666668,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -52.292700929026374,
+     "lo": -59.92780222696547,
+     "hi": -44.34129059503266,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 6.332781753389434e-05,
+     "lo": 5.576671138159591e-05,
+     "hi": 7.221421922861311e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 7.504529469855765e-05,
+     "lo": 2.3508695367306192e-05,
+     "hi": 0.00012983919057822182,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -567.2249086648226,
+     "lo": -674.0686256097009,
+     "hi": -421.74978996192414,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -1002.847510520707,
+     "lo": -1323.9967167171922,
+     "hi": -776.5904540162811,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0020925197017925092,
+     "lo": 0.0014650424101639303,
+     "hi": 0.0029759513772761315,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0021939296067869187,
+     "lo": 0.0015637970305757416,
+     "hi": 0.003213364543046055,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 72450.25160041265,
+     "lo": 48189.43938765894,
+     "hi": 104085.24447942774,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -51572.85833333334,
+     "lo": -79511.61500000003,
+     "hi": -24264.794458333352,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 2.9103830456733704e-11,
+     "lo": -2.9103830456733704e-11,
+     "hi": 1.1641532182693481e-10,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -381.34348565292544,
+     "lo": -558.2481287459441,
+     "hi": -243.73672967379602,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0007709384796641036,
+     "lo": 0.00046941897229024754,
+     "hi": 0.00117316720304651,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0007816992135761628,
+     "lo": 0.00041554502423903533,
+     "hi": 0.0012854288001431554,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 19649.38349540066,
+     "lo": -4162.23846349027,
+     "hi": 47839.13332186701,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": 1133.5116666666654,
+     "lo": -17440.468999999994,
+     "hi": 23078.559291666563,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5179776.956933291,
+     "lo": 5161789.391999952,
+     "hi": 5199107.500133294,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 621.5040248677815,
+     "lo": 532.3680109434241,
+     "hi": 767.0557266191676,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.0013215812221284058,
+     "lo": -0.001840346872856206,
+     "hi": -0.0009661511973575639,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.001412230393210756,
+     "lo": -0.0019513891492773567,
+     "hi": -0.0010738163433109517,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -52800.86810501199,
+     "lo": -64767.33702281397,
+     "hi": -40640.22534474606,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 52706.37,
+     "lo": 19249.263333333332,
+     "hi": 83852.04945833333,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5179776.956933292,
+     "lo": 5161789.3919999525,
+     "hi": 5199107.500133294,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1055.1402114497332,
+     "lo": -1373.2835038042758,
+     "hi": -832.6536892842287,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0021558475193264037,
+     "lo": 0.001524391218690117,
+     "hi": 0.0030466700562431503,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0022689749014854765,
+     "lo": 0.0016398143197032071,
+     "hi": 0.0032620177271961487,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 71883.02669174783,
+     "lo": 47559.248195991495,
+     "hi": 103466.50052513399,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -51572.85833333334,
+     "lo": -79511.61500000003,
+     "hi": -24264.794458333352,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 2.9103830456733704e-11,
+     "lo": -2.9103830456733704e-11,
+     "hi": 1.1641532182693481e-10,
+     "n": 6,
+     "clear": false
+    }
+   }
+  },
+  "S7": {
+   "P1-P0": {
+    "uncovered_dde": {
+     "mean": -3730.5397543452746,
+     "lo": -3969.8980466017397,
+     "hi": -3487.443251593772,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.008312850468957541,
+     "lo": 0.0075956629568032,
+     "hi": 0.009081818655127891,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.01021401256299792,
+     "lo": 0.009268695992187213,
+     "hi": 0.011236306164361167,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 6836193.667942837,
+     "lo": 6801700.573314893,
+     "hi": 6867847.072285369,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 154608.47,
+     "lo": 109763.10333333335,
+     "hi": 201787.24612500003,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P2-P1": {
+    "uncovered_dde": {
+     "mean": -43.06286888516911,
+     "lo": -51.760877662044095,
+     "hi": -34.20866386783299,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 6.42303954339248e-05,
+     "lo": 5.513697478415347e-05,
+     "hi": 7.193188323014373e-05,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 7.636113887138363e-05,
+     "lo": 2.5015477414180864e-05,
+     "hi": 0.0001357999868004852,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -547.1695228498429,
+     "lo": -642.9205788474142,
+     "hi": -448.5740365583297,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P3-P2": {
+    "uncovered_dde": {
+     "mean": -985.7098051340002,
+     "lo": -1328.6938309064678,
+     "hi": -757.9837570872422,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0020168014061159867,
+     "lo": 0.0014138626045648306,
+     "hi": 0.0028775057536758303,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0024499898228013683,
+     "lo": 0.0016340913705018372,
+     "hi": 0.003539161079051778,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 68572.69105479617,
+     "lo": 46728.29223516397,
+     "hi": 96591.87831400377,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -26950.108333333377,
+     "lo": -56706.90333333334,
+     "hi": 2779.8149999999755,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 1.862645149230957e-09,
+     "lo": -6.20881716410319e-10,
+     "hi": 3.4148494402567544e-09,
+     "n": 6,
+     "clear": false
+    }
+   },
+   "P4-P2": {
+    "uncovered_dde": {
+     "mean": -375.97750144460565,
+     "lo": -532.8274918203939,
+     "hi": -255.18060505987515,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0007584706372736338,
+     "lo": 0.0005057950664548357,
+     "hi": 0.0010675184987400004,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.0009645545326163648,
+     "lo": 0.0005653952517229258,
+     "hi": 0.001394505932522346,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 23210.801732887514,
+     "lo": -2906.2364977591983,
+     "hi": 52130.89340445699,
+     "n": 6,
+     "clear": false
+    },
+    "expiry_aed": {
+     "mean": 19851.941666666655,
+     "lo": -5574.023208333303,
+     "hi": 41936.37999999998,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 5053350.738933309,
+     "lo": 5034472.963263322,
+     "hi": 5072606.014666629,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P4-P3": {
+    "uncovered_dde": {
+     "mean": 609.7323036893945,
+     "lo": 493.92391859390347,
+     "hi": 799.9635886160019,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": -0.0012583307688423528,
+     "lo": -0.0018138103855202166,
+     "hi": -0.0009068005573043917,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": -0.0014854352901850036,
+     "lo": -0.002182047633639869,
+     "hi": -0.0010164103518303103,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": -45361.88932190867,
+     "lo": -64336.45188333663,
+     "hi": -23593.861194469893,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": 46802.050000000025,
+     "lo": 17978.87166666668,
+     "hi": 77022.64166666674,
+     "n": 6,
+     "clear": true
+    },
+    "premium_aed": {
+     "mean": 5053350.738933308,
+     "lo": 5034472.963263318,
+     "hi": 5072606.014666629,
+     "n": 6,
+     "clear": true
+    }
+   },
+   "P3-P1": {
+    "uncovered_dde": {
+     "mean": -1028.7726740191692,
+     "lo": -1373.6171947444038,
+     "hi": -797.5381087541879,
+     "n": 6,
+     "clear": true
+    },
+    "fill_rate": {
+     "mean": 0.0020810318015499116,
+     "lo": 0.0014736048818484366,
+     "hi": 0.0029533459975035906,
+     "n": 6,
+     "clear": true
+    },
+    "worst_site_fill": {
+     "mean": 0.002526350961672752,
+     "lo": 0.0017250286667272834,
+     "hi": 0.0035716311059889962,
+     "n": 6,
+     "clear": true
+    },
+    "avg_inventory_aed": {
+     "mean": 68025.52153194633,
+     "lo": 46224.99460039722,
+     "hi": 95981.43336732303,
+     "n": 6,
+     "clear": true
+    },
+    "expiry_aed": {
+     "mean": -26950.108333333377,
+     "lo": -56706.90333333334,
+     "hi": 2779.8149999999755,
+     "n": 6,
+     "clear": false
+    },
+    "premium_aed": {
+     "mean": 1.862645149230957e-09,
+     "lo": -6.20881716410319e-10,
+     "hi": 3.4148494402567544e-09,
+     "n": 6,
+     "clear": false
+    }
+   }
+  }
+ }
+}
