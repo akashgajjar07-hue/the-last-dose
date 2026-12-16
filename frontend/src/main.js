@@ -14,6 +14,17 @@ function hideTip() { tip.hidden = true; }
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const empty = (el, msg) => { d3.select(el).html(`<p class="empty">${esc(msg)}</p>`); };
 const width = (el) => Math.max(320, (typeof el === "string" ? $(el) : el).clientWidth || 600);
+// Writes text as wrapped lines inside maxW (approximate glyph width); returns the baseline y of the next line.
+function wrapText(svg, str, x, y, maxW, fs = 11, fill) {
+  const per = Math.max(10, Math.floor(maxW / (fs * 0.56))), words = String(str).split(" "), lines = [];
+  let cur = "";
+  words.forEach((wd) => { if ((cur + " " + wd).trim().length > per && cur) { lines.push(cur); cur = wd; } else cur = (cur + " " + wd).trim(); });
+  if (cur) lines.push(cur);
+  const t = svg.append("text").attr("x", x).attr("y", y).attr("font-size", fs);
+  if (fill) t.attr("fill", fill);
+  lines.forEach((ln, i) => t.append("tspan").attr("x", x).attr("dy", i ? fs * 1.35 : 0).text(ln));
+  return y + lines.length * fs * 1.35;
+}
 
 async function load(name, optional = true) {
   try { const r = await fetch(`./data/${name}`); if (!r.ok) throw new Error(r.status); return await r.json(); }
@@ -299,11 +310,15 @@ function replay() {
   const x = d3.scaleLinear().domain(d3.extent(tr.days)).range([m.l, w - m.r]); replayX = x;
   const y = d3.scaleLinear().domain([0, d3.max([...usable, ...tr.w_ip, ...tr.w_s]) * 1.05 || 1]).range([h - m.b, m.t]);
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Inventory replay over the evaluation window");
-  (tr.events || []).filter((e) => e.type !== "freshness").forEach((e) => {
+  const narrow = w < 640;
+  (tr.events || []).filter((e) => e.type !== "freshness").forEach((e, ei) => {
     svg.append("rect").attr("x", x(e.onset)).attr("width", Math.max(1, x(e.end) - x(e.onset))).attr("y", m.t).attr("height", h - m.t - m.b).attr("fill", C.rose).attr("opacity", .6);
     svg.append("line").attr("x1", x(e.planner_knows)).attr("x2", x(e.planner_knows)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.berry).attr("stroke-dasharray", "2 3");
-    svg.append("text").attr("x", x(e.onset) + 3).attr("y", m.t + 12).attr("font-size", 10).text(`${e.type} disruption (onset day ${e.onset})`);
-    svg.append("text").attr("x", x(e.planner_knows) + 3).attr("y", m.t + 26).attr("font-size", 10).attr("fill", C.berry).text(`planner notice day ${e.planner_knows} (${e.notice_type})`);
+    // Labels: staggered per event so they do not overlap; flipped left near the right edge; shortened on narrow screens.
+    const ly = m.t + 12 + ei * 28, anchorAt = (px) => (px > w * 0.62 ? ["end", px - 3] : ["start", px + 3]);
+    const [a1, x1] = anchorAt(x(e.onset)), [a2, x2] = anchorAt(x(e.planner_knows));
+    svg.append("text").attr("x", x1).attr("y", ly).attr("text-anchor", a1).attr("font-size", 10).text(narrow ? `${e.type} · day ${e.onset}` : `${e.type} disruption (onset day ${e.onset})`);
+    svg.append("text").attr("x", x2).attr("y", ly + 13).attr("text-anchor", a2).attr("font-size", 10).attr("fill", C.berry).text(narrow ? `notice · day ${e.planner_knows}` : `planner notice day ${e.planner_knows} (${e.notice_type})`);
   });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(8));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
@@ -325,24 +340,25 @@ function countdown() {
   if (!fc || !fc.available) return empty(el, `Forecast unavailable for day ${S.day}${fc?.reason ? " (" + fc.reason + ")" : ""}.`);
   const perCav = Math.max(5, Math.round(fc.mu / 5) * 5 || 5);
   const cav = 40, filled = Math.min(cav, Math.round(fc.usable / perCav));
-  const w = width(el), h = 330, svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", `Usable inventory ${fc.usable} units; probability of depletion within 30 days ${fmt.p1(fc.p_deplete["30"])}`);
+  const w = width(el), narrow = w < 640, px = narrow ? 10 : 330, py = narrow ? 290 : 0, h = narrow ? 600 : 330, svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", `Usable inventory ${fc.usable} units; probability of depletion within 30 days ${fmt.p1(fc.p_deplete["30"])}`);
   svg.append("rect").attr("x", 10).attr("y", 10).attr("width", 300).attr("height", 200).attr("rx", 14).attr("fill", "#fff").attr("stroke", C.plum);
   for (let i = 0; i < cav; i++) { const cx = 38 + (i % 8) * 35, cy = 36 + Math.floor(i / 8) * 37;
     svg.append("rect").attr("x", cx - 14).attr("y", cy - 9).attr("width", 28).attr("height", 18).attr("rx", 9).attr("fill", C.ivory).attr("stroke", C.muted).attr("stroke-width", .7);
     if (i < filled) svg.append("rect").attr("x", cx - 11).attr("y", cy - 6).attr("width", 22).attr("height", 12).attr("rx", 6).attr("fill", C.burgundy).attr("opacity", 0).transition().duration(reduced ? 0 : 300).delay(reduced ? 0 : i * 8).attr("opacity", 1); }
-  svg.append("text").attr("x", 10).attr("y", 228).attr("font-size", 11).text(`Each cavity = ${perCav} inventory units (≈ one day of forecast demand). Not patient doses.`);
-  svg.append("text").attr("x", 10).attr("y", 246).attr("font-size", 11).text(`Usable now: ${fmt.n0(fc.usable)} units${fc.usable / perCav > cav ? " (more than shown)" : ""} · forecast demand ${fmt.n1(fc.mu)}/day`);
-  const ps = Object.entries(fc.p_deplete); const bx = d3.scaleLinear([0, 1], [0, Math.max(120, w - 470)]);
-  ps.forEach(([d, p], i) => { const y0 = 30 + i * 40;
-    svg.append("text").attr("x", 330).attr("y", y0).attr("font-size", 11).text(`P(depleted within ${d} days)`);
-    svg.append("rect").attr("x", 330).attr("y", y0 + 6).attr("width", bx(1)).attr("height", 10).attr("fill", C.rose);
-    svg.append("rect").attr("x", 330).attr("y", y0 + 6).attr("width", bx(p)).attr("height", 10).attr("fill", C.burgundy);
-    svg.append("text").attr("x", 336 + bx(1)).attr("y", y0 + 15).attr("font-size", 11).attr("font-family", "IBM Plex Mono").text(fmt.p1(p)); });
-  const q = fc.depletion_day_quantiles;
-  svg.append("text").attr("x", 330).attr("y", 200).attr("font-size", 11).text(q.p50 !== null ? `If depletion occurs: 10–90% range day +${q.p10} to +${q.p90} (median +${q.p50})` : "Too few depleting paths to state a range.");
-  svg.append("text").attr("x", 330).attr("y", 218).attr("font-size", 11).text(`Known arrivals in horizon: ${fc.arrivals.length ? fc.arrivals.slice(0, 4).map((a) => `+${a[0]}d: ${a[1]}`).join(", ") : "none"}`);
-  svg.append("text").attr("x", 10).attr("y", 272).attr("font-size", 11).attr("fill", C.berry).text(fc.planner_knows_disruption ? "Planner knows of a disruption: arrivals delayed to the estimated recovery date." : "No disruption known to the planner on this day.");
-  svg.append("text").attr("x", 10).attr("y", 292).attr("font-size", 10).attr("fill", C.plum).text(`Conditional forecast made on day ${k} with information available that day (300 simulated demand paths). Never a precise depletion date.`);
+  let cy0 = wrapText(svg, `Each cavity = ${perCav} inventory units (≈ one day of forecast demand). Not patient doses.`, 10, 228, narrow ? w - 20 : 310, 11);
+  wrapText(svg, `Usable now: ${fmt.n0(fc.usable)} units${fc.usable / perCav > cav ? " (more than shown)" : ""} · forecast demand ${fmt.n1(fc.mu)}/day`, 10, cy0 + 4, narrow ? w - 20 : 310, 11);
+  const ps = Object.entries(fc.p_deplete); const bx = d3.scaleLinear([0, 1], [0, Math.max(120, narrow ? w - 80 : w - 470)]);
+  ps.forEach(([d, p], i) => { const y0 = py + 30 + i * 40;
+    svg.append("text").attr("x", px).attr("y", y0).attr("font-size", 11).text(`P(depleted within ${d} days)`);
+    svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(1)).attr("height", 10).attr("fill", C.rose);
+    svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(p)).attr("height", 10).attr("fill", C.burgundy);
+    svg.append("text").attr("x", px + 6 + bx(1)).attr("y", y0 + 15).attr("font-size", 11).attr("font-family", "IBM Plex Mono").text(fmt.p1(p)); });
+  const q = fc.depletion_day_quantiles, tw = (narrow ? w : w - 330) - 20;
+  let ty = wrapText(svg, q.p50 !== null ? `If depletion occurs: 10–90% range day +${q.p10} to +${q.p90} (median +${q.p50})` : "Too few depleting paths to state a range.", px, py + 200, tw, 11);
+  wrapText(svg, `Known arrivals in horizon: ${fc.arrivals.length ? fc.arrivals.slice(0, 4).map((a) => `+${a[0]}d: ${a[1]}`).join(", ") : "none"}`, px, ty + 4, tw, 11);
+  ty = narrow ? h - 48 : 272;
+  ty = wrapText(svg, fc.planner_knows_disruption ? "Planner knows of a disruption: arrivals delayed to the estimated recovery date." : "No disruption known to the planner on this day.", 10, ty, w - 20, 11, C.berry);
+  wrapText(svg, `Conditional forecast made on day ${k} with information available that day (300 simulated demand paths). Never a precise depletion date.`, 10, ty + 4, w - 20, 10, C.plum);
 }
 
 function matrix() {
@@ -413,7 +429,8 @@ function sites() {
 function recovery() {
   const R = D.recovery, el = "#recovery-variants";
   if (!R) return empty(el, "Recovery variants not run in this profile.");
-  const lab = (v) => `${v.includes("WD1") ? "write-down after 30 d" : "stuck orders kept in IP"} · ${v.includes("C1") ? "cancel allowed" : "no cancel"} · ${v.includes("D1") ? "defer allowed" : "no defer"}`;
+  // Parse "WD1-C0-D1" by part: a substring test for "D1" also matched "WD1", mislabelling WD1-*-D0 rows.
+  const lab = (v) => { const [wd, c, d] = String(v).split("-"); return `${wd === "WD1" ? "write-down after 30 d" : "stuck orders kept in IP"} · ${c === "C1" ? "cancel allowed" : "no cancel"} · ${d === "D1" ? "defer allowed" : "no defer"}`; };
   d3.select(el).html(`<table><thead><tr><th>Variant (S6, P0)</th><th class="num">Peak IP/S</th><th class="num">Excess cover (days/SKU)</th><th class="num">Expiry (AED, realised)</th><th class="num">Premium (AED)</th><th class="num">Fees (AED)</th><th class="num">Fill</th><th class="num">Inventory recovered</th></tr></thead><tbody>${R.map((r) => `<tr><td>${esc(lab(r.variant))}</td><td class="num">${safe(fmt.n1, r.peak_ip_over_s)}</td><td class="num">${safe(fmt.n1, r.excess_cover_days)}</td><td class="num">${safe(fmt.n0, r.expiry_aed)}</td><td class="num">${safe(fmt.n0, r.premium_aed)}</td><td class="num">${safe(fmt.n0, r.fees_aed)}</td><td class="num">${safe(fmt.p2, r.fill_rate)}</td><td class="num">${safe(fmt.p1, r.inventory_recovered_share)}</td></tr>`).join("")}</tbody></table><p class="note">Unrecovered runs are kept (share recovered shown), never dropped. Expiry here is realised write-off from the batch ledger.</p>`);
 }
 

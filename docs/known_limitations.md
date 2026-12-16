@@ -10,4 +10,6 @@
 - Unresolved regulatory interpretations are scenario switches, not legal conclusions: warehouse floor, hospital floor, near-expiry transfers.
 - Allocation never uses clinical criticality. That decision belongs to clinicians and P&T committees.
 - No professional validation, no patient-harm estimates and no Tatmeen integration.
-- The browser QA (Playwright) and the GitHub Pages deployment have to be run by the owner. The portfolio and research profiles were not executed in the build environment.
+- The site shows the portfolio profile (6 replications). The research profile (adaptive, 30 to 400 replications) has not been run. The main effects already have tight 95% ranges at 6 replications; smaller effects (for example expiry differences between buffered policies) do not, and should be described as uncertain.
+- The openFDA shortage snapshot has never been downloaded (`--acquire` was not run), so the site marks it as unavailable. It is context only: no simulation input uses it.
+- Lateral transfers made to avoid expiry almost never happen under the specified rules (see research_notes_v1.0.1.md), so P2 differs from P1 only through stock-out transfers.

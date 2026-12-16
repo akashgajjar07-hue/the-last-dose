@@ -39,6 +39,8 @@ h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 8vw
 .cta:hover { background: var(--burgundy); color: var(--clinical-ivory); }
 .runlabel { font-family: var(--mono); font-size: .72rem; color: var(--ink-soft); margin-top: 1.4rem; }
 .hero-art svg { width: 100%; height: auto; }
+svg { max-width: 100%; }
+.hero > *, .grid2 > *, .method .mgrid > *, .ch-head, figure, .panel { min-width: 0; }  /* stop wide tables/SVGs widening the page */
 .chapter { padding: 4rem 0 2rem; border-bottom: 1px solid var(--rule); }
 .ch-head { max-width: 46rem; margin-bottom: 2rem; }
 h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 4.5vw, 3.3rem); margin: 0 0 .6rem; line-height: 1.05; }
@@ -98,4 +100,15 @@ svg .axis path, svg .axis line { stroke: var(--rule); }
   nav a { margin-left: .6rem; }
   .controls { position: static; }
   html { scroll-padding-top: 5rem; }
+}
+@media (max-width: 640px) {
+  /* Only the one-line disclosure stays pinned; the wrapped nav no longer covers chapter titles. */
+  .masthead { position: static; }
+  html { scroll-padding-top: 2.6rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .2rem .8rem; } nav a { margin-left: 0; }
+  main { padding: 0 1rem; }
+  .chapter { padding-top: 2.5rem; }
+  .controls { gap: .6rem; }
+  .controls .slider { flex-basis: 100%; }
+  body { overflow-wrap: anywhere; }
 }
