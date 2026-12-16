@@ -7,7 +7,7 @@ A batch-level, daily simulation of a fictional Abu Dhabi hospital network with t
 - **E1:** central warehouse;
 - **E2:** hospitals.
 
-It tests five policies (P0–P4) against eight disruption scenarios (S0–S7). It also runs a Resilience Paradox grid and a recovery-oversupply experiment. The results are published as an interactive four-chapter website.
+It tests five policies (P0–P4) against eight disruption scenarios (S0–S7). It also runs a Resilience Paradox grid and a recovery-oversupply experiment. The results are published as an interactive website in six parts: Behind every dose, Medicine journey, Planning laboratory, What we discovered, Evidence room and Conclusion.
 
 ## Run it
 ```bash
@@ -26,10 +26,17 @@ Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--ac
 |---|---|
 | `configs/` | All assumptions (A1–A23), profiles, scenarios, policies, regulatory rules |
 | `src/lastdose/` | Simulation engine: inventory (FEFO batches), procurement, allocation, suppliers, scenarios, forecast, experiments, exports |
-| `tests/` | 69 unit and integration tests (conservation, CRN, no leakage, manual cases) |
+| `tests/` | 75 unit and integration tests (conservation, CRN, no leakage, manual cases, v1.0.2 checks) |
 | `sql/` | DuckDB summary queries |
-| `frontend/` | Vite + D3 site (Countdown, Dependency Atlas, Expiry Clock, Decision Window, Frontier) |
+| `frontend/` | Vite + D3 site (story, planning laboratory, evidence room); `npm test` checks the data contract |
 | `docs/` | Engineering decisions, limitations, walkthrough, interview prep |
+
+## Version 1.0.2 (site and checks)
+The simulation results are unchanged from 1.0.0. Version 1.0.2 adds checks and corrections, all recorded:
+- `docs/research_corrections_v1.0.2.md`: what was re-checked and what changed in the wording.
+- `docs/verification_register.md`: every headline number traced to its result file (`python scripts/verify_claims.py`).
+- `docs/requirements_traceability_v1.0.2.md`, `docs/release_and_rollback.md`, `docs/asset_manifest.md`, `docs/interview_handover_v1.0.2.md`.
+- `scripts/diagnostics_v102.py`: the targeted reruns (reproduction, outages, paradox cells, market share).
 
 ## Read first
 1. `docs/beginner_walkthrough.md`

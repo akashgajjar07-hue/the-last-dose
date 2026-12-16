@@ -17,7 +17,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="4" fill="#fff" stroke="#24333B" stroke-width="2"/><rect x="9" y="4" width="14" height="5" fill="#167D83"/><rect x="9" y="15" width="14" height="8" fill="#167D83" opacity=".35"/></svg>The Last Dose <small>Intelligent Chain · 05</small></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#top">Behind every dose</a><a href="#journey">Medicine journey</a><a href="#lab">Planning laboratory</a><a href="#findings">What we discovered</a><a href="#evidence">Evidence room</a>
+        <a href="#top">Behind every dose</a><a href="#journey">Medicine journey</a><a href="#lab">Planning laboratory</a><a href="#findings">What we discovered</a><a href="#evidence">Evidence room</a><a href="#conclusion">Conclusion</a>
       </nav>
     </div>
   </header>
@@ -35,6 +35,7 @@
           <h1 id="h-hero">Behind every dose is a <em>supply chain.</em></h1>
           <p class="lede">How do hospitals keep the right medicine in the right place at the right time, <b>without tying up money in stock that may expire?</b></p>
           <p class="lede-2">A two-year, day-by-day simulation of a fictional Abu Dhabi hospital network.</p>
+          <p class="hero-key" id="hero-key"></p>
           <div class="ctas">
             <a class="btn" href="#lab">Try the planning laboratory</a>
             <a class="btn ghost" href="#journey">Follow a medicine</a>
@@ -97,6 +98,10 @@
         </div>
         <div class="batches" id="batches" role="group" aria-label="Batches to inspect"></div>
         <div class="inspect-detail" id="inspect-detail" aria-live="polite"></div>
+
+        <h3 class="sub-h">Ageing stock: what the simulation recorded</h3>
+        <p class="note" style="margin:0 0 14px">The examples above are illustrations. This one is recorded: every batch of one medicine at the central warehouse, as it aged over two years.</p>
+        <figure class="shelf-x" id="shelf-x" aria-label="Recorded batches at the central warehouse"></figure>
       </div>
     </section>
 
@@ -110,6 +115,7 @@
         </header>
         <div class="lab">
           <div class="controls-col">
+            <div class="ctl"><h3>Which experiment</h3><div class="lab-mode" id="lab-mode" role="group" aria-label="Which experiment"></div></div>
             <div class="ctl"><h3>Situation</h3><div class="chips" id="lab-scn" role="group" aria-label="Situation"></div></div>
             <div class="ctl"><h3><span class="step">1</span>Extra warehouse stock</h3><div class="opts" id="lab-buffer" role="radiogroup" aria-label="Extra warehouse stock"></div></div>
             <div class="ctl"><h3><span class="step">2</span>Hospitals share stock</h3><div class="opts" id="lab-share" role="radiogroup" aria-label="Hospitals share stock"></div></div>
@@ -145,8 +151,8 @@
       <div class="wrap">
         <header>
           <p class="kicker">What we discovered</p>
-          <h2 id="h-find">Extra stock works. It is also expensive, and most other fixes add less than they appear to.</h2>
-          <p class="intro">Each finding below is computed from the simulation results on this page and says how sure we can be. Some results were unexpected, and two analyses are not shown because they need a corrected rerun.</p>
+          <h2 id="h-find">Stock held upstream absorbed most disruptions. Extra stock helps further, at a price, and most other fixes add less than they appear to.</h2>
+          <p class="intro">Each finding is computed from the simulation results and says how sure we can be. They run from the strongest result to the conditional ones, and end with what did not happen, what is not explained, and what was corrected.</p>
         </header>
         <ol class="findings" id="find-list"></ol>
       </div>
@@ -205,7 +211,7 @@
                 <div class="seg" id="atlas-seg" role="group" aria-label="Sourcing mode"><button type="button" data-mode="single" aria-pressed="true">One distributor</button><button type="button" data-mode="dual_agent" aria-pressed="false">Two distributors, same factories</button><button type="button" data-mode="independent" aria-pressed="false">Independent manufacturer</button></div></div>
               <div id="atlas"></div><div id="atlas-metrics" class="tablewrap"></div><div id="atlas-detail" class="detail" aria-live="polite"></div></div>
             <div class="panel"><h3>Resilience paradox grid</h3>
-              <p class="sub">How the distributors' six-month stock, arrival freshness and shelf life interact. Cells at the two-thirds freshness level are invalid in this run (see finding 07). 0 and 90 days are analytical counterfactuals, not compliant alternatives.</p>
+              <p class="sub">How the distributors' six-month stock, arrival freshness and shelf life interact, for one synthetic medicine (2 runs per cell, exploratory). At the two-thirds freshness level the original cells were invalid; v1.0.2 shows the corrected rerun of those cells, labelled. 0 and 90 days are analytical counterfactuals, not compliant alternatives.</p>
               <div class="row" id="paradox-controls"></div><div id="paradox"></div><div id="paradox-gains" class="tablewrap"></div></div>
             <div class="panel"><h3>Timeline replay</h3><div id="replay"></div><p class="note" id="replay-note"></p></div>
             <div class="grid2">
@@ -217,7 +223,7 @@
               <div class="panel"><h3>Paired differences versus P0</h3><div class="row"><label>Measure <select id="sel-metric"><option value="uncovered_dde">Unmet demand (demand-day equivalents)</option><option value="expiry_aed">Expiry write-off (AED, 2 years)</option><option value="avg_inventory_aed">Average stock value (AED)</option><option value="worst_site_fill">Worst-hospital fill rate</option><option value="operating_cost_aed">Operating cost (AED, 2 years, excludes holding)</option></select></label></div><div id="paired"></div></div>
               <div class="panel"><h3>Worst-hospital availability</h3><div id="sites"></div></div>
             </div>
-            <div class="panel"><h3>Recovery oversupply: purchase orders after the disruption</h3><div id="recovery-variants" class="tablewrap"></div><div id="po-timeline"></div></div>
+            <div class="panel"><h3>Recovery situation: purchase orders after a shutdown (no material oversupply found)</h3><div id="recovery-variants" class="tablewrap"></div><div id="po-timeline"></div></div>
             <div class="grid2">
               <div class="panel"><h3>Sensitivity</h3><div id="sensitivity"></div></div>
               <div class="panel"><h3>Negative and conditional findings</h3><div id="negative"></div></div>
@@ -236,6 +242,16 @@
             <div class="panel"><h3>Export</h3><button id="btn-export" type="button">Download plan summary (CSV, simulated results)</button></div>
           </div>
         </details>
+      </div>
+    </section>
+    <!-- F · Executive conclusion -->
+    <section class="section conclusion" id="conclusion" aria-labelledby="h-concl">
+      <div class="wrap">
+        <header>
+          <p class="kicker">Conclusion</p>
+          <h2 id="h-concl">What a planner should take from this.</h2>
+        </header>
+        <div id="concl-body"></div>
       </div>
     </section>
   </main>

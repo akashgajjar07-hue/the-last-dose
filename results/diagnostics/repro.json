@@ -1,0 +1,34 @@
+{
+ "rows": [
+  {
+   "scenario": "S0",
+   "policy": "P0",
+   "rep": 0,
+   "seconds": 35.1,
+   "fill_rate_rerun": 0.9857832134622352,
+   "uncovered_dde_rerun": 7628.020752191484,
+   "avg_inventory_aed_rerun": 8241097.566082216,
+   "expiry_aed_rerun": 1049.3999999999999,
+   "fill_rate_saved": 0.9857832134622352,
+   "uncovered_dde_saved": 7628.020752191484,
+   "avg_inventory_aed_saved": 8241097.566082216,
+   "expiry_aed_saved": 1049.3999999999999
+  },
+  {
+   "scenario": "S1",
+   "policy": "P0",
+   "rep": 0,
+   "seconds": 38.7,
+   "fill_rate_rerun": 0.9860845235926003,
+   "uncovered_dde_rerun": 7310.848394889219,
+   "avg_inventory_aed_rerun": 8326486.053315056,
+   "expiry_aed_rerun": 933.28,
+   "fill_rate_saved": 0.9860845235926003,
+   "uncovered_dde_saved": 7310.848394889219,
+   "avg_inventory_aed_saved": 8326486.053315056,
+   "expiry_aed_saved": 933.28
+  }
+ ],
+ "generated_at": "2026-12-16T11:48:05Z",
+ "script": "scripts/diagnostics_v102.py repro"
+}

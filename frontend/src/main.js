@@ -18,7 +18,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const empty = (el, msg) => { d3.select(el).html(`<p class="empty">${esc(msg)}</p>`); };
 const width = (el) => Math.max(320, (typeof el === "string" ? $(el) : el).clientWidth || 600);
 // Writes text as wrapped lines inside maxW (approximate glyph width); returns the baseline y of the next line.
-function wrapText(svg, str, x, y, maxW, fs = 11, fill) {
+function wrapText(svg, str, x, y, maxW, fs = 12, fill) {
   const per = Math.max(10, Math.floor(maxW / (fs * 0.56))), words = String(str).split(" "), lines = [];
   let cur = "";
   words.forEach((wd) => { if ((cur + " " + wd).trim().length > per && cur) { lines.push(cur); cur = wd; } else cur = (cur + " " + wd).trim(); });
@@ -39,12 +39,12 @@ const S = { scn: null, pol: "P0", site: 0, day: 0, sku: null, mode: "single", tr
 let D = {};
 
 async function init() {
-  const names = ["meta", "catalog", "dependency", "evidence", "config", "main", "paired", "pareto", "factorial", "recovery", "paradox", "sensitivity", "budget", "site_fill", "traces_index", "validation", "openfda_snapshot", "story"];
+  const names = ["meta", "catalog", "dependency", "evidence", "config", "main", "paired", "pareto", "factorial", "recovery", "paradox", "sensitivity", "budget", "site_fill", "traces_index", "validation", "openfda_snapshot", "story", "diagnostics"];
   const vals = await Promise.all(names.map((n) => load(n + ".json")));
   names.forEach((n, i) => (D[n] = vals[i]));
   if (!D.meta || !D.catalog) { document.body.insertAdjacentHTML("beforeend", `<p class="empty" style="padding:2rem">Simulation assets not found. Run <code>python run_project.py --profile quick</code> first.</p>`); return; }
   $("#runlabel").textContent = `Results: ${D.meta.profile_label.replace(" - ", ", ")}. ${D.meta.n_hospitals} hospitals, ${D.meta.n_skus} medicines, ${D.meta.eval_days} evaluated days. Run on ${new Date(D.meta.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.`;
-  $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. Version ${D.meta.version}.`;
+  $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. Simulation results version ${D.meta.version}${D.diagnostics?.version ? `; site and checks version ${D.diagnostics.version}` : ""}.`;
   renderStory(D);
   chapter1();
   setupControls();
@@ -68,7 +68,7 @@ function chapter1() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4));
   svg.selectAll("rect.b").data(ev.us_shortages.points).join("rect").attr("x", (d) => x(d.period)).attr("width", x.bandwidth()).attr("y", (d) => y(d.value)).attr("height", (d) => y(0) - y(d.value)).attr("fill", (d, i) => (i === 4 ? C.muted : C.burgundy))
     .on("mousemove", (e, d) => showTip(e, `${d.period}: ${d.value}${d.note ? " — " + d.note : ""}`)).on("mouseleave", hideTip);
-  svg.selectAll("text.v").data(ev.us_shortages.points).join("text").attr("x", (d) => x(d.period) + x.bandwidth() / 2).attr("y", (d) => y(d.value) - 4).attr("text-anchor", "middle").attr("font-size", 11).text((d) => d.value);
+  svg.selectAll("text.v").data(ev.us_shortages.points).join("text").attr("x", (d) => x(d.period) + x.bandwidth() / 2).attr("y", (d) => y(d.value) - 4).attr("text-anchor", "middle").attr("font-size", 12).text((d) => d.value);
   $("#us-note").innerHTML = `${esc(ev.us_shortages.note)} <a href="${ev.us_shortages.source}" target="_blank" rel="noopener">Source</a>`;
   // cases
   const cases = d3.select("#cases").selectAll("button").data(ev.cases).join("button").attr("class", "case").attr("role", "listitem").attr("aria-pressed", "false")
@@ -104,12 +104,12 @@ function echelonDiagram() {
     const g = svg.append("g").attr("transform", `translate(${b.x * w},30)`);
     g.append("rect").attr("width", bw).attr("height", 110).attr("fill", i === 0 ? C.ivory : "#fff").attr("stroke", C.plum).attr("stroke-dasharray", i === 0 ? "4 3" : null);
     g.append("text").attr("x", 12).attr("y", 28).attr("font-size", 15).attr("font-weight", 600).text(b.t);
-    g.append("text").attr("x", 12).attr("y", 58).attr("font-size", 11).text(b.s);
-    g.append("text").attr("x", 12).attr("y", 80).attr("font-size", 11).attr("fill", C.berry).text(b.s2);
+    g.append("text").attr("x", 12).attr("y", 58).attr("font-size", 12).text(b.s);
+    g.append("text").attr("x", 12).attr("y", 80).attr("font-size", 12).attr("fill", C.berry).text(b.s2);
     if (i < 2) svg.append("path").attr("d", `M${b.x * w + bw + 6},85 L${boxes[i + 1].x * w - 6},85`).attr("stroke", C.burgundy).attr("marker-end", "url(#arr)");
   });
   svg.append("defs").append("marker").attr("id", "arr").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0L10,5L0,10z").attr("fill", C.burgundy);
-  svg.append("text").attr("x", 10).attr("y", 178).attr("font-size", 11).attr("fill", C.plum).text("Inventory value metrics count E1 + E2 only. E0 stock and expiry are the agents' and are reported separately.");
+  svg.append("text").attr("x", 10).attr("y", 178).attr("font-size", 12).attr("fill", C.plum).text("Inventory value metrics count E1 + E2 only. E0 stock and expiry are the agents' and are reported separately.");
 }
 
 // ---------------------------------------------------------------- controls
@@ -185,12 +185,12 @@ function usableGap() {
   const keys = [["usable", C.burgundy, "Projected usable locally (solid)"], ["exposed", "url(#ug-exp)", "Projected hard-expiry exposure (striped)"], ["quar", C.rose, "Quarantined (pale)"]];
   rows.forEach((r, i) => {
     const y = 10 + i * (bh + 10); let x0 = m.l;
-    svg.append("text").attr("x", 0).attr("y", y + 15).attr("font-size", narrow ? 11 : 12).attr("font-weight", r.site === S.site ? 700 : 400).text(narrow && r.name && r.name.length > 16 ? r.name.slice(0, 15) + "…" : r.name);
+    svg.append("text").attr("x", 0).attr("y", y + 15).attr("font-size", 12).attr("font-weight", r.site === S.site ? 700 : 400).text(narrow && r.name && r.name.length > 16 ? r.name.slice(0, 15) + "…" : r.name);
     keys.forEach(([k, col, lab]) => { const wv = x(r[k]) - x(0); svg.append("rect").attr("x", x0).attr("y", y).attr("width", Math.max(0, wv)).attr("height", bh).attr("fill", col).on("mousemove", (e) => showTip(e, `${r.name}<br>${lab}: ${fmt.n0(r[k])} units`)).on("mouseleave", hideTip); x0 += wv; });
-    svg.append("text").attr("x", x0 + 6).attr("y", y + 15).attr("font-size", 11).text(`${fmt.n0(r.total)} physical`);
+    svg.append("text").attr("x", x0 + 6).attr("y", y + 15).attr("font-size", 12).text(`${fmt.n0(r.total)} physical`);
   });
   const lg = svg.append("g").attr("transform", narrow ? `translate(0,${h - 64})` : `translate(${m.l},${h - 18})`);
-  keys.forEach(([k, col, lab], i) => { const lx = narrow ? 0 : i * 250, ly = narrow ? i * 20 : 0; lg.append("rect").attr("x", lx).attr("y", ly).attr("width", 12).attr("height", 12).attr("fill", col).attr("stroke", "#5B6B73").attr("stroke-width", .5); lg.append("text").attr("x", lx + 16).attr("y", ly + 10).attr("font-size", 11).text(lab); });
+  keys.forEach(([k, col, lab], i) => { const lx = narrow ? 0 : i * 250, ly = narrow ? i * 20 : 0; lg.append("rect").attr("x", lx).attr("y", ly).attr("width", 12).attr("height", 12).attr("fill", col).attr("stroke", "#5B6B73").attr("stroke-width", .5); lg.append("text").attr("x", lx + 16).attr("y", ly + 10).attr("font-size", 12).text(lab); });
 }
 
 function expiryClock() {
@@ -206,7 +206,7 @@ function expiryClock() {
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Batches by expiry date and site");
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(8).tickFormat((d) => `day ${d}`));
   svg.append("line").attr("x1", x(t + 90)).attr("x2", x(t + 90)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
-  svg.append("text").attr("x", x(t + 90) + 4).attr("y", m.t + 8).attr("font-size", 10).attr("fill", C.berry).text("near-expiry threshold (90 days)");
+  svg.append("text").attr("x", x(t + 90) + 4).attr("y", m.t + 8).attr("font-size", 12).attr("fill", C.berry).text("near-expiry threshold (90 days)");
   sites.forEach((s) => svg.append("text").attr("x", 0).attr("y", y(s) + y.bandwidth() / 2 + 4).attr("font-size", 12).attr("font-weight", s === S.site ? 700 : 400).text(D.catalog.sites[s]?.name));
   svg.selectAll("circle").data(batches).join("circle").attr("cx", (b) => x(b.exp)).attr("cy", (b) => y(b.site) + y.bandwidth() / 2).attr("r", (b) => r(b.qty))
     .attr("fill", (b) => (b.hold !== "released" ? C.rose : b.hard_exposure > 0 ? C.wine : C.burgundy)).attr("stroke", C.plum).attr("stroke-width", .5).attr("tabindex", 0).attr("role", "button")
@@ -245,13 +245,13 @@ function atlas() {
   const nodes = levels.map((l) => [...new Set(dep.paths.map((p) => p[l]))]);
   const pos = {}; nodes.forEach((ns, i) => ns.forEach((n, j) => (pos[levels[i] + n] = [colX(i), 60 + (j + 1) * ((h - 80) / (ns.length + 1))])));
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Supply dependency graph");
-  labels.forEach((l, i) => svg.append("text").attr("x", colX(i)).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 11).attr("font-weight", 600).text(l));
+  labels.forEach((l, i) => svg.append("text").attr("x", colX(i)).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).text(l));
   dep.paths.forEach((p) => { for (let i = 0; i < levels.length - 1; i++) { const a = pos[levels[i] + p[levels[i]]], b = pos[levels[i + 1] + p[levels[i + 1]]]; svg.append("line").attr("class", "edge").attr("data-n", JSON.stringify(levels.map((l) => l + p[l]))).attr("x1", a[0]).attr("y1", a[1]).attr("x2", b[0]).attr("y2", b[1]).attr("stroke", C.muted).attr("stroke-width", 1 + 5 * p.share); } });
   nodes.forEach((ns, i) => ns.forEach((n) => {
     const [x, y] = pos[levels[i] + n];
     const g = svg.append("g").attr("tabindex", 0).attr("role", "button").attr("aria-label", `${labels[i]} ${n}`).style("cursor", "pointer");
     g.append("circle").attr("cx", x).attr("cy", y).attr("r", 11).attr("fill", "#fff").attr("stroke", C.burgundy).attr("stroke-width", 1.5);
-    g.append("text").attr("x", x).attr("y", y + 26).attr("text-anchor", "middle").attr("font-size", 10).text(n);
+    g.append("text").attr("x", x).attr("y", y + 26).attr("text-anchor", "middle").attr("font-size", 12).text(n);
     const pick = () => {
       svg.selectAll("line.edge").attr("stroke", function () { return JSON.parse(this.dataset.n).includes(levels[i] + n) ? C.burgundy : C.rose; });
       const exposed = Object.entries(D.dependency.skus).filter(([, v]) => v[S.mode].paths.some((p) => p[levels[i]] === n)).map(([k]) => D.catalog.skus[+k]);
@@ -276,11 +276,15 @@ function paradox() {
     ctl.dataset.ready = 1; ctl.querySelectorAll("select").forEach((s) => (s.onchange = paradox));
   }
   const v = (id) => $(id).value, metric = v("#px-metric");
-  const cells = P.cells.filter((c) => String(c.f) === v("#px-f") && String(c.d) === v("#px-d") && String(c.hmin) === v("#px-h") && String(c.e1) === v("#px-e1") && c.scenario === v("#px-s"));
+  // v1.0.2: the two-thirds cells come from the corrected rerun (rounding fixed); the original cells stay in paradox.json, unchanged.
+  const fix = D.diagnostics?.paradox, is23 = (c) => Math.abs(+c.f - 0.6667) < 1e-3;
+  const allCells = fix ? P.cells.filter((c) => !is23(c)).concat(fix.cells_corrected) : P.cells;
+  const allGains = fix ? (P.gains || []).filter((c) => !is23(c)).concat(fix.gains_corrected) : P.gains || [];
+  const cells = allCells.filter((c) => String(c.f) === v("#px-f") && String(c.d) === v("#px-d") && String(c.hmin) === v("#px-h") && String(c.e1) === v("#px-e1") && c.scenario === v("#px-s"));
   // v1.0.1 check: at arrival freshness equal to the import minimum, the simulator floors expiry to whole days,
   // so every import falls just under the two-thirds rule and is rejected. Those cells are an artefact, not a result.
   const impMin = D.config?.assumptions?.shelf_life?.import_min_fraction ?? 2 / 3;
-  const invalidF = Math.abs(+v("#px-f") - impMin) < 1e-3;
+  const atMin = Math.abs(+v("#px-f") - impMin) < 1e-3, invalidF = atMin && !fix;
   const w = width(el), h = 260, m = { l: 90, r: 20, t: 20, b: 40 };
   const x = d3.scaleBand().domain(g.e0).range([m.l, w - m.r]).padding(.05), y = d3.scaleBand().domain(g.sl).range([m.t, h - m.b]).padding(.05);
   const vals = cells.map((c) => c[metric]).filter((q) => q !== null && q !== undefined);
@@ -295,8 +299,8 @@ function paradox() {
     svg.append("text").attr("x", x(e0) + x.bandwidth() / 2).attr("y", y(sl) + y.bandwidth() / 2 + 4).attr("text-anchor", "middle").attr("font-size", 12)
       .text(val === null ? (c && invalidF ? "invalid" : "not run") : metric.includes("rate") || metric === "fill_rate" ? fmt.p1(val) : fmt.n0(val));
   }));
-  const gains = invalidF ? [] : (P.gains || []).filter((q) => String(q.f) === v("#px-f") && String(q.d) === v("#px-d") && String(q.hmin) === v("#px-h") && String(q.e1) === v("#px-e1"));
-  $("#paradox-gains").innerHTML = gains.length ? `<table><thead><tr><th>Shelf life</th><th>E0 floor</th><th class="num">Availability gain in outage (pp)</th><th class="num">Extra expiry in normal ops (AED, E0+E1+E2)</th><th class="num">Screening margin</th></tr></thead><tbody>${gains.map((q) => `<tr><td>${q.sl} d</td><td>${q.e0} d</td><td class="num">${fmt.n1(q.availability_gain_pp)}</td><td class="num">${fmt.n0(q.normal_ops_extra_expiry_aed_total)}</td><td class="num">${fmt.n0(q.screening_margin)}</td></tr>`).join("")}</tbody></table><p class="note">Single-presentation experiment. A positive screening margin is not proof of zero expiry risk under uncertainty.</p>` : `<p class="empty">${invalidF ? "Not shown: at this arrival freshness every import was rejected by a whole-day rounding step in the simulator, so these cells are not valid results. A corrected rerun is pending approval." : "No outage-vs-counterfactual comparison for this combination."}</p>`;
+  const gains = invalidF ? [] : allGains.filter((q) => String(q.f) === v("#px-f") && String(q.d) === v("#px-d") && String(q.hmin) === v("#px-h") && String(q.e1) === v("#px-e1"));
+  $("#paradox-gains").innerHTML = gains.length ? `<table><thead><tr><th>Shelf life</th><th>E0 floor</th><th class="num">Availability gain in outage (pp)</th><th class="num">Extra expiry in normal ops (AED, E0+E1+E2)</th><th class="num">Screening margin</th></tr></thead><tbody>${gains.map((q) => `<tr><td>${q.sl} d</td><td>${q.e0} d</td><td class="num">${fmt.n1(q.availability_gain_pp)}</td><td class="num">${fmt.n0(q.normal_ops_extra_expiry_aed_total)}</td><td class="num">${fmt.n0(q.screening_margin)}</td></tr>`).join("")}</tbody></table><p class="note">Single-presentation experiment. A positive screening margin is not proof of zero expiry risk under uncertainty.${atMin && fix ? " <b>Corrected rerun (v1.0.2)</b>: these cells were invalid in the original run and were rerun with the rounding fixed." : ""}</p>` : `<p class="empty">${invalidF ? "Not shown: at this arrival freshness every import was rejected by a whole-day rounding step in the simulator, so these cells are not valid results. A corrected rerun is pending approval." : "No outage-vs-counterfactual comparison for this combination."}</p>`;
 }
 
 // ---------------------------------------------------------------- Chapter III
@@ -316,8 +320,8 @@ function replay() {
     // Labels: staggered per event so they do not overlap; flipped left near the right edge; shortened on narrow screens.
     const ly = m.t + 12 + ei * 28, anchorAt = (px) => (px > w * 0.62 ? ["end", px - 3] : ["start", px + 3]);
     const [a1, x1] = anchorAt(x(e.onset)), [a2, x2] = anchorAt(x(e.planner_knows));
-    svg.append("text").attr("x", x1).attr("y", ly).attr("text-anchor", a1).attr("font-size", 10).text(narrow ? `${e.type} · day ${e.onset}` : `${e.type} disruption (onset day ${e.onset})`);
-    svg.append("text").attr("x", x2).attr("y", ly + 13).attr("text-anchor", a2).attr("font-size", 10).attr("fill", C.berry).text(narrow ? `notice · day ${e.planner_knows}` : `planner notice day ${e.planner_knows} (${e.notice_type})`);
+    svg.append("text").attr("x", x1).attr("y", ly).attr("text-anchor", a1).attr("font-size", 12).text(narrow ? `${e.type} · day ${e.onset}` : `${e.type} disruption (onset day ${e.onset})`);
+    svg.append("text").attr("x", x2).attr("y", ly + 13).attr("text-anchor", a2).attr("font-size", 12).attr("fill", C.berry).text(narrow ? `notice · day ${e.planner_knows}` : `planner notice day ${e.planner_knows} (${e.notice_type})`);
   });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(8));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
@@ -344,20 +348,20 @@ function countdown() {
   for (let i = 0; i < cav; i++) { const cx = 38 + (i % 8) * 35, cy = 36 + Math.floor(i / 8) * 37;
     svg.append("rect").attr("x", cx - 14).attr("y", cy - 9).attr("width", 28).attr("height", 18).attr("rx", 9).attr("fill", C.ivory).attr("stroke", C.muted).attr("stroke-width", .7);
     if (i < filled) svg.append("rect").attr("x", cx - 11).attr("y", cy - 6).attr("width", 22).attr("height", 12).attr("rx", 6).attr("fill", C.burgundy).attr("opacity", 0).transition().duration(reduced ? 0 : 300).delay(reduced ? 0 : i * 8).attr("opacity", 1); }
-  let cy0 = wrapText(svg, `Each cavity = ${perCav} inventory units (≈ one day of forecast demand). Not patient doses.`, 10, 228, narrow ? w - 20 : 310, 11);
-  wrapText(svg, `Usable now: ${fmt.n0(fc.usable)} units${fc.usable / perCav > cav ? " (more than shown)" : ""} · forecast demand ${fmt.n1(fc.mu)}/day`, 10, cy0 + 4, narrow ? w - 20 : 310, 11);
+  let cy0 = wrapText(svg, `Each cavity = ${perCav} inventory units (≈ one day of forecast demand). Not patient doses.`, 10, 228, narrow ? w - 20 : 310, 12);
+  wrapText(svg, `Usable now: ${fmt.n0(fc.usable)} units${fc.usable / perCav > cav ? " (more than shown)" : ""} · forecast demand ${fmt.n1(fc.mu)}/day`, 10, cy0 + 4, narrow ? w - 20 : 310, 12);
   const ps = Object.entries(fc.p_deplete); const bx = d3.scaleLinear([0, 1], [0, Math.max(120, narrow ? w - 80 : w - 470)]);
   ps.forEach(([d, p], i) => { const y0 = py + 30 + i * 40;
-    svg.append("text").attr("x", px).attr("y", y0).attr("font-size", 11).text(`P(depleted within ${d} days)`);
+    svg.append("text").attr("x", px).attr("y", y0).attr("font-size", 12).text(`P(depleted within ${d} days)`);
     svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(1)).attr("height", 10).attr("fill", C.rose);
     svg.append("rect").attr("x", px).attr("y", y0 + 6).attr("width", bx(p)).attr("height", 10).attr("fill", C.burgundy);
-    svg.append("text").attr("x", px + 6 + bx(1)).attr("y", y0 + 15).attr("font-size", 11).text(fmt.p1(p)); });
+    svg.append("text").attr("x", px + 6 + bx(1)).attr("y", y0 + 15).attr("font-size", 12).text(fmt.p1(p)); });
   const q = fc.depletion_day_quantiles, tw = (narrow ? w : w - 330) - 20;
-  let ty = wrapText(svg, q.p50 !== null ? `If depletion occurs: 10–90% range day +${q.p10} to +${q.p90} (median +${q.p50})` : "Too few depleting paths to state a range.", px, py + 200, tw, 11);
-  wrapText(svg, `Known arrivals in horizon: ${fc.arrivals.length ? fc.arrivals.slice(0, 4).map((a) => `+${a[0]}d: ${a[1]}`).join(", ") : "none"}`, px, ty + 4, tw, 11);
+  let ty = wrapText(svg, q.p50 !== null ? `If depletion occurs: 10–90% range day +${q.p10} to +${q.p90} (median +${q.p50})` : "Too few depleting paths to state a range.", px, py + 200, tw, 12);
+  wrapText(svg, `Known arrivals in horizon: ${fc.arrivals.length ? fc.arrivals.slice(0, 4).map((a) => `+${a[0]}d: ${a[1]}`).join(", ") : "none"}`, px, ty + 4, tw, 12);
   ty = narrow ? h - 48 : 272;
-  ty = wrapText(svg, fc.planner_knows_disruption ? "Planner knows of a disruption: arrivals delayed to the estimated recovery date." : "No disruption known to the planner on this day.", 10, ty, w - 20, 11, C.berry);
-  wrapText(svg, `Conditional forecast made on day ${k} with information available that day (300 simulated demand paths). Never a precise depletion date.`, 10, ty + 4, w - 20, 10, C.plum);
+  ty = wrapText(svg, fc.planner_knows_disruption ? "Planner knows of a disruption: arrivals delayed to the estimated recovery date." : "No disruption known to the planner on this day.", 10, ty, w - 20, 12, C.berry);
+  wrapText(svg, `Conditional forecast made on day ${k} with information available that day (300 simulated demand paths). Never a precise depletion date.`, 10, ty + 4, w - 20, 12, C.plum);
 }
 
 function matrix() {
@@ -382,11 +386,11 @@ function frontier() {
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Frontier of expiry write-off versus uncovered demand, bubble area = average inventory");
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format("~s")));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
-  svg.append("text").attr("x", w / 2).attr("y", h - 8).attr("text-anchor", "middle").attr("font-size", 11).text("Expiry write-off, network (AED) →");
-  svg.append("text").attr("transform", `translate(14,${h / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 11).text("Uncovered demand-day equivalents →");
+  svg.append("text").attr("x", w / 2).attr("y", h - 8).attr("text-anchor", "middle").attr("font-size", 12).text("Expiry write-off, network (AED) →");
+  svg.append("text").attr("transform", `translate(14,${h / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 12).text("Uncovered demand-day equivalents →");
   svg.selectAll("circle").data(sel).join("circle").attr("cx", (p) => x(p.expiry_aed)).attr("cy", (p) => y(p.uncovered_dde)).attr("r", (p) => r(p.avg_inventory_aed)).attr("fill", (p) => POL_COL[p.policy] || C.berry).attr("fill-opacity", .35).attr("stroke", (p) => POL_COL[p.policy] || C.berry).attr("stroke-width", (p) => (p.non_dominated ? 2.5 : .8))
     .on("mousemove", (e, p) => showTip(e, `${p.policy} ${p.non_dominated ? "(non-dominated)" : "(dominated)"}<br>Expiry ${fmt.aed(p.expiry_aed)}<br>Uncovered DDE ${fmt.n0(p.uncovered_dde)}<br>Avg inventory ${fmt.aed(p.avg_inventory_aed)}`)).on("mouseleave", hideTip);
-  svg.selectAll("text.l").data(sel).join("text").attr("x", (p) => x(p.expiry_aed) + r(p.avg_inventory_aed) + 3).attr("y", (p) => y(p.uncovered_dde) + 4).attr("font-size", 11).text((p) => p.policy);
+  svg.selectAll("text.l").data(sel).join("text").attr("x", (p) => x(p.expiry_aed) + r(p.avg_inventory_aed) + 3).attr("y", (p) => y(p.uncovered_dde) + 4).attr("font-size", 12).text((p) => p.policy);
   const p0 = pts.find((p) => p.policy === "P0"); const notes = [];
   if (p0?.non_dominated) notes.push("The competent baseline P0 is itself non-dominated: no policy beats it on all three measures at once.");
   pts.filter((p) => p.policy !== "P0" && !p.non_dominated).forEach((p) => notes.push(`${p.policy} is dominated in this scenario.`));
@@ -406,7 +410,7 @@ function paired() {
     svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 12).text(r.policy);
     if (r.lo !== null) svg.append("line").attr("x1", x(r.lo)).attr("x2", x(r.hi)).attr("y1", y).attr("y2", y).attr("stroke", C.muted).attr("stroke-width", 3);
     svg.append("circle").attr("cx", x(r.mean)).attr("cy", y).attr("r", 5).attr("fill", POL_COL[r.policy] || C.burgundy).on("mousemove", (e) => showTip(e, `${r.policy} − P0: ${d3.format(",.3~f")(r.mean)}<br>95% bootstrap CI ${r.lo === null ? "n/a" : d3.format(",.3~f")(r.lo) + " to " + d3.format(",.3~f")(r.hi)}<br>${r.n} paired replications`)).on("mouseleave", hideTip); });
-  svg.append("text").attr("x", w - m.r).attr("y", h - 4).attr("text-anchor", "end").attr("font-size", 10).text("difference vs P0 (policy − P0), same demand and events");
+  svg.append("text").attr("x", w - m.r).attr("y", h - 4).attr("text-anchor", "end").attr("font-size", 12).text("difference vs P0 (policy − P0), same demand and events");
 }
 
 function sites() {
@@ -422,7 +426,7 @@ function sites() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x0).tickFormat((d) => `H${d + 1}`));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".1%")));
   mean.forEach(({ p, v }) => v.forEach((val, hh) => { if (val === undefined) return; svg.append("rect").attr("x", x0(hh) + x1(p)).attr("width", x1.bandwidth()).attr("y", y(val)).attr("height", y(y.domain()[0]) - y(val)).attr("fill", POL_COL[p] || C.berry).on("mousemove", (e) => showTip(e, `H${hh + 1} ${p}: ${fmt.p2(val)}`)).on("mouseleave", hideTip); }));
-  svg.append("text").attr("x", m.l).attr("y", h - 6).attr("font-size", 10).text(`Axis starts at ${fmt.p1(y.domain()[0])} (truncated to show differences). Colours: ${pols.join(", ")}.`);
+  svg.append("text").attr("x", m.l).attr("y", h - 6).attr("font-size", 12).text(`Axis starts at ${fmt.p1(y.domain()[0])} (truncated to show differences). Colours: ${pols.join(", ")}.`);
 }
 
 function recovery() {
@@ -443,7 +447,7 @@ function poTimeline() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(6));
   svg.append("line").attr("x1", x(snap.t)).attr("x2", x(snap.t)).attr("y1", 0).attr("y2", h - 22).attr("stroke", C.plum).attr("stroke-dasharray", "2 2");
   pos.forEach((p, i) => { const y = 14 + i * 22;
-    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 10).text(`PO${p.po} ${p.kind} ${p.qty}`);
+    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 12).text(`PO${p.po} ${p.kind} ${p.qty}`);
     const hs = p.history.concat([[Math.max(snap.t, p.history[p.history.length - 1][0]), null]]);
     for (let j = 0; j < hs.length - 1; j++) { const st = hs[j][1];
       svg.append("line").attr("x1", x(hs[j][0])).attr("x2", Math.max(x(hs[j][0]) + 2, x(hs[j + 1][0]))).attr("y1", y).attr("y2", y).attr("stroke", col[st] || C.plum).attr("stroke-width", 6).attr("stroke-dasharray", st === "written_down" ? "4 2" : null)
@@ -461,7 +465,7 @@ function sensitivity() {
   const counts = d3.rollup(Sx.oat, (v) => v.length, (r) => r.p2_minus_p0_dde.toFixed(6));
   const base = +[...counts].sort((a, b) => b[1] - a[1])[0][0];
   const same = (v) => v === undefined || Math.abs(v - base) < 1e-6;
-  const WHY = { "network.share_of_abu_dhabi_market": "not applied in this run (known issue)", "transfers.fixed_cost_aed": "cost-only, cannot change shortages", "finance.spot_premium": "cost-only, cannot change shortages", "transfers.margin_days": "expiry transfers never triggered" };
+  const WHY = { "network.share_of_abu_dhabi_market": "inactive in the original run; see corrected rerun below", "transfers.fixed_cost_aed": "cost-only, cannot change shortages", "finance.spot_premium": "cost-only, cannot change shortages", "transfers.margin_days": "expiry transfers almost never triggered" };
   rows.forEach((r) => { if (same(r.lo) && same(r.hi)) r.note = "no change: " + (WHY[r.p] || "equals baseline"); });
   const w = width(el), h = 40 + rows.length * 28, m = { l: 230, r: 20 };
   const ext = d3.extent(rows.flatMap((r) => [r.lo, r.hi]).filter((v) => v !== undefined).concat([0]));
@@ -469,10 +473,12 @@ function sensitivity() {
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Sensitivity of the P2 minus P0 effect");
   svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h - 20).attr("stroke", C.plum);
   svg.append("line").attr("x1", x(base)).attr("x2", x(base)).attr("y1", 0).attr("y2", h - 20).attr("stroke", C.plum).attr("stroke-dasharray", "3 3");
-  rows.forEach((r, i) => { const y = 10 + i * 28; svg.append("text").attr("x", 0).attr("y", y + 12).attr("font-size", 11).text(r.p);
-    if (r.note) { svg.append("text").attr("x", m.l).attr("y", y + 12).attr("font-size", 11).attr("fill", C.muted).text(r.note); return; }
+  rows.forEach((r, i) => { const y = 10 + i * 28; svg.append("text").attr("x", 0).attr("y", y + 12).attr("font-size", 12).text(r.p);
+    if (r.note) { svg.append("text").attr("x", m.l).attr("y", y + 12).attr("font-size", 12).attr("fill", C.muted).text(r.note); return; }
     [["lo", C.muted], ["hi", C.burgundy]].forEach(([k, c]) => { if (r[k] === undefined) return; svg.append("rect").attr("x", Math.min(x(0), x(r[k]))).attr("y", y + (k === "lo" ? 0 : 9)).attr("width", Math.abs(x(r[k]) - x(0))).attr("height", 8).attr("fill", c); }); });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 20})`).call(d3.axisBottom(x).ticks(5));
+  const ms = D.diagnostics?.marketshare;
+  if (ms) d3.select(el).append("p").attr("class", "note").html(`<b>Corrected rerun (v1.0.2), market share:</b> ${ms.rows.map((r) => `${Math.round(r.value * 100)}% share: ${fmt.n0(r.p2_minus_p0_dde)}`).join("; ")}; default ${Math.round(ms.baseline_share * 100)}%: ${fmt.n0(ms.baseline_p2_minus_p0_dde)}. ${ms.reps} runs, ${ms.n_skus} medicines, catalogue rebuilt at each level.`);
   d3.select(el).append("p").attr("class", "note").text(`Effect of P2 vs P0 on uncovered demand-day equivalents in S1 (subset of presentations). Light = low setting, dark = high setting. One-at-a-time, 30 presentations, 3 replications. Dashed line = baseline run. Rows marked "no change" did not move the result and are labelled with the reason. ${Sx.lhs?.length ? "" : "The Latin-hypercube ranking was not run in this profile."}`);
 }
 
@@ -530,13 +536,13 @@ function decisionWindow(snap, fc, sku, cfg, dep) {
   const maxd = Math.max(60, (q.p90 ?? 60) + 10, ...opts.filter((o) => o.lead < 200).map((o) => o.lead + 5));
   const x = d3.scaleLinear().domain([0, maxd]).range([m.l, w - m.r]);
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Decision window: lead times versus projected depletion");
-  if (p10 !== null) { svg.append("rect").attr("x", x(p10)).attr("width", x(q.p90) - x(p10)).attr("y", 0).attr("height", h - 24).attr("fill", C.rose); svg.append("line").attr("x1", x(p50)).attr("x2", x(p50)).attr("y1", 0).attr("y2", h - 24).attr("stroke", C.burgundy); svg.append("text").attr("x", x(p50) + 3).attr("y", 10).attr("font-size", 10).attr("fill", C.berry).text("median projected depletion"); }
+  if (p10 !== null) { svg.append("rect").attr("x", x(p10)).attr("width", x(q.p90) - x(p10)).attr("y", 0).attr("height", h - 24).attr("fill", C.rose); svg.append("line").attr("x1", x(p50)).attr("x2", x(p50)).attr("y1", 0).attr("y2", h - 24).attr("stroke", C.burgundy); svg.append("text").attr("x", x(p50) + 3).attr("y", 10).attr("font-size", 12).attr("fill", C.berry).text("median projected depletion"); }
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(6).tickFormat((d) => `+${d} d`));
   opts.forEach((o, i) => { const y = 22 + i * 34, [st, cls] = status(o);
-    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 11).text(o.o);
+    svg.append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 12).text(o.o);
     svg.append("line").attr("x1", x(0)).attr("x2", x(Math.min(o.lead, maxd))).attr("y1", y).attr("y2", y).attr("stroke", C.plum).attr("stroke-width", 4).attr("opacity", o.un ? .25 : 1)
       .on("mousemove", (e) => showTip(e, `${o.o}: ~${fmt.n0(o.lead)} days<br>Status: ${st}${o.un ? "<br>" + o.unReason : o.cond ? "<br>" + o.cond : ""}`)).on("mouseleave", hideTip);
-    svg.append("text").attr("x", x(Math.min(o.lead, maxd)) + 6).attr("y", y + 4).attr("font-size", 10).attr("class", cls).attr("fill", "currentColor").text(st); });
+    svg.append("text").attr("x", x(Math.min(o.lead, maxd)) + 6).attr("y", y + 4).attr("font-size", 12).attr("class", cls).attr("fill", "currentColor").text(st); });
   d3.select(el).append("p").attr("class", "note").text(p10 === null ? `Depletion unlikely within the forecast horizon (P(30 d) = ${fmt.p1(fc.p_deplete["30"])}); options shown without timing pressure.` : `Shaded band = 10–90% range of projected depletion (if it occurs), from the forecast made on day ${snap.t}. Hover a bar for the reason.`);
 }
 
@@ -561,7 +567,7 @@ M = ⌊f·SL⌋ − τ_in − (C_E0 + C_E1 + C_E2)/d − 90   (screening only)</
     <div class="panel"><h3>Scenarios and policies</h3><div class="tablewrap"><table><thead><tr><th>ID</th><th>Scenario</th><th>Evidence anchor</th><th>Limitations</th></tr></thead><tbody>${Object.entries(D.config.scenarios).map(([k, s]) => `<tr><td>${k}</td><td>${esc(s.name)}</td><td>${esc(s.anchor)}</td><td>${esc(s.limitations)}</td></tr>`).join("")}</tbody></table>
     <table><thead><tr><th>Policy</th><th>Buffer</th><th>Redistribution</th><th>Sourcing</th><th>Allocation</th></tr></thead><tbody>${Object.entries(D.config.policies).map(([k, p]) => `<tr><td>${k} · ${esc(p.name)}</td><td>${p.buffer}</td><td>${p.redistribution}</td><td>${esc(p.sourcing)}</td><td>${esc(p.allocation)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">All policies share FEFO, expiry rejection, the import rule, receipt quarantine, shelf-life caps, MOQ/pack rules, the same forecast, the same notice timing and the same demand and disruption realisations.</p></div>
-    <div class="panel"><h3>Validation</h3><p>${v ? `Automated tests: <b>${v.passed}</b> passed, ${v.failures} failed, ${v.errors} errors, ${v.skipped} skipped of ${v.tests} collected (command: <code>${esc(v.command)}</code>, ${v.seconds}s).` : "Test results not exported in this run."} Prototype gate: ${esc(JSON.stringify(D.meta.run_info?.prototype || {}))}.</p></div>
+    <div class="panel"><h3>Validation</h3><p>${v ? `Automated tests: <b>${v.passed}</b> passed, ${v.failures} failed, ${v.errors} errors, ${v.skipped} skipped of ${v.tests} collected (command: <code>${esc(v.command)}</code>, ${v.seconds}s).` : "Test results not exported in this run."} Prototype gate: ${esc(Object.entries(D.meta.run_info?.prototype || {}).map(([k, v]) => `${k.replace(/_/g, " ")} ${typeof v === "object" ? JSON.stringify(v) : v}`).join(", "))}.</p></div>
     <div class="panel"><h3>Assumptions (inspectable)</h3><div class="tablewrap"><table><thead><tr><th>Group</th><th>Parameter</th><th>Value</th></tr></thead><tbody>${flat.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div></div>
     <div class="panel"><h3>Known limitations</h3><ul><li>All operational data are simulated; no claim about real UAE performance or about any real organisation.</li><li>Replay traces cover one representative presentation; aggregate results cover the whole catalogue.</li><li>Quality holds do not catch batches already in transit.</li><li>Shortage frequencies are not estimated; each run contains one scenario event plus background agent outages.</li><li>Regulatory interpretations marked unresolved (warehouse floor, hospital floor, near-expiry transfers) are scenario switches, not legal conclusions.</li></ul></div>
     <div class="panel"><h3>Reproduce</h3><div class="formula">bash setup_and_run.sh            # quick profile

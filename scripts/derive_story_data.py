@@ -21,6 +21,7 @@ EVAL_YEARS = 730 / 365
 by = {(r["scenario"], r["policy"], r["rep"]): r for r in rows}
 scns = sorted({r["scenario"] for r in rows})
 METRICS = ["uncovered_dde", "fill_rate", "worst_site_fill", "avg_inventory_aed", "expiry_aed", "premium_aed"]
+LEVEL_ONLY = ["avg_e0_inventory_aed"]  # v1.0.2: distributor (E0) stock value, level only
 STEPS = [("P1", "P0"), ("P2", "P1"), ("P3", "P2"), ("P4", "P2"), ("P4", "P3"), ("P3", "P1")]
 
 
@@ -46,7 +47,7 @@ for s in scns:
         rs = [r for (ss, pp, _), r in by.items() if ss == s and pp == p]
         if not rs:
             continue
-        lv = {m: mean([r[m] for r in rs]) for m in METRICS}
+        lv = {m: mean([r[m] for r in rs]) for m in METRICS + LEVEL_ONLY}
         lv["n"] = len(rs)
         lv["annual_carrying_cost_aed"] = lv["avg_inventory_aed"] * HOLD
         lv["expiry_per_year_aed"] = lv["expiry_aed"] / EVAL_YEARS
@@ -61,6 +62,20 @@ for s in scns:
             ci["clear"] = ci["lo"] is not None and (ci["lo"] > 0 or ci["hi"] < 0)
             st[m] = ci
         out["steps"][s][f"{a}-{b}"] = st
+
+# v1.0.2: each situation compared with normal operations under the same plan, paired by replication
+# (same seeds), for the disruption-comparison chart. Unmet demand only.
+out["vs_normal"] = {}
+for p in ["P0", "P1"]:
+    out["vs_normal"][p] = {}
+    for s in scns:
+        if s == "S0":
+            continue
+        diffs = [by[(s, p, k)]["uncovered_dde"] - by[("S0", p, k)]["uncovered_dde"] for (ss, pp, k) in by if ss == s and pp == p and ("S0", p, k) in by]
+        ci = paired_bootstrap(diffs)
+        ci["clear"] = ci["lo"] is not None and (ci["lo"] > 0 or ci["hi"] < 0)
+        out["vs_normal"][p][s] = ci
+    out["vs_normal"]["per_rep_" + p] = {s: [by[(s, p, k)]["uncovered_dde"] for k in sorted(k for (ss, pp, k) in by if ss == s and pp == p)] for s in scns}
 
 (ROOT / "frontend/public/data/story.json").write_text(json.dumps(out, indent=1))
 print("wrote story.json for", scns)

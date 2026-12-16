@@ -834,7 +834,10 @@ class Simulation:
                     imp = int(round(st["imp"][t] * mult))
                     arr = t + imp
                     frac = float(st["fr"][min(arr, self.T - 1)])
-                    exp = arr + int(math.floor(frac * SL))
+                    # v1.0.2: a fixed arrival fraction (paradox grid) is meant to arrive *at* the rule,
+                    # so it rounds up; random arrival fractions keep the original floor().
+                    rnd = math.ceil if self.reg.get("ceil_fixed_fraction") else math.floor
+                    exp = arr + int(rnd(frac * SL))
                     g["pipeline"].append((arr, Batch(self.new_bid(), s["sku"], exp - SL, exp, q, s["unit_cost_aed"], f["facility"])))
                     produced += q
         return ext_total, produced

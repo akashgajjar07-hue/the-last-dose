@@ -1,0 +1,28 @@
+{
+ "reps": 3,
+ "n_skus": 30,
+ "scenario": "S1",
+ "rows": [
+  {
+   "param": "network.share_of_abu_dhabi_market",
+   "level": "low",
+   "value": 0.1,
+   "hospital_demand_unchanged": true,
+   "p2_minus_p0_dde": -813.0823539744648,
+   "p2_minus_p0_expiry_aed": 55146.146666666675,
+   "p0_dde": 1810.037448078009
+  },
+  {
+   "param": "network.share_of_abu_dhabi_market",
+   "level": "high",
+   "value": 0.6,
+   "hospital_demand_unchanged": true,
+   "p2_minus_p0_dde": -831.0165543578455,
+   "p2_minus_p0_expiry_aed": 4771.3099999999995,
+   "p0_dde": 1801.9369066013894
+  }
+ ],
+ "fix": "Catalogue rebuilt at each market-share level so the setting reaches the model.",
+ "generated_at": "2026-12-16T11:48:49Z",
+ "script": "scripts/diagnostics_v102.py marketshare"
+}
