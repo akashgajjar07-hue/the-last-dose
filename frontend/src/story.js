@@ -314,9 +314,12 @@ function drawWaterfall() {
       [r.lo, r.hi].forEach((v) => svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", by + 4).attr("y2", by + bh - 4).attr("stroke", "#24333B").attr("stroke-width", 1.2));
     }
     const txt = r.kind === "level" ? unit(r.b) : `${signed(unit)(r.mean)}${r.clear ? "" : " · not clearly different from zero"}`;
-    const tx = narrow ? Math.min(W - 4, Math.max(x(Math.max(r.a, r.b, r.hi ?? 0)) + 6, 0)) : x(Math.max(r.a, r.b, r.hi ?? 0)) + 6;
+    const tx = narrow ? Math.min(W - 4, Math.max(x(Math.max(r.a, r.b, r.hi ?? 0)) + 10, 0)) : x(Math.max(r.a, r.b, r.hi ?? 0)) + 6;
     const anchorEnd = narrow && tx > W * 0.55;
-    svg.append("text").attr("x", anchorEnd ? W - 4 : tx).attr("y", narrow ? ly : by + bh - 5).attr("text-anchor", anchorEnd ? "end" : "start").attr("font-size", 12).attr("fill", r.kind === "step" && !r.clear ? "#52626A" : "#24333B").text(txt);
+    // On narrow screens keep a right-aligned label clear of the dashed connector coming down from the row above.
+    const cx = i > 0 ? x(rows[i - 1].b) : null, tw = txt.length * 7;
+    const endX = anchorEnd && cx !== null && cx > W - 4 - tw - 6 ? cx - 8 : W - 4;
+    svg.append("text").attr("x", anchorEnd ? endX : tx).attr("y", narrow ? ly : by + bh - 5).attr("text-anchor", anchorEnd ? "end" : "start").attr("font-size", 12).attr("fill", r.kind === "step" && !r.clear ? "#52626A" : "#24333B").attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).attr("stroke-linejoin", "round").text(txt);
   });
   $("#wf-title").textContent = P === "P0" ? "Add a step to see where the change comes from" : `Where the change comes from: ${metName.charAt(0).toLowerCase() + metName.slice(1)}`;
 }
