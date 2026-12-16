@@ -25,23 +25,36 @@
   <main id="main">
     <!-- A · Behind Every Dose -->
     <section class="hero" id="top" aria-labelledby="h-hero">
-      <div class="wrap">
-        <div>
-          <p class="kicker">The Intelligent Chain · Project 05 · Pharmaceutical supply chain</p>
+      <div class="hero-stage">
+        <picture class="hero-photo">
+          <source media="(max-width: 720px)" srcset="./img/hero-m-800.webp 800w, ./img/hero-m-1200.webp 1200w" sizes="100vw" />
+          <img src="./img/hero-1600.webp" srcset="./img/hero-1000.webp 1000w, ./img/hero-1600.webp 1600w, ./img/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high" alt="Six medicine forms on pale plinths: an infusion bag on a drip stand, injection vials, an ampoule, an oral solution bottle, a tablet blister pack and capsules. All labels are fictional." />
+        </picture>
+        <div class="wrap hero-copy">
+          <p class="kicker">The Intelligent Chain · Project 05 · Hospital medicine supply</p>
           <h1 id="h-hero">Behind every dose is a <em>supply chain.</em></h1>
-          <p class="lede">How can hospitals keep the right medicines available, in the right place, at the right time, <b>without tying up money in stock that may expire?</b> I built a two-year simulation of a fictional Abu Dhabi hospital network to test the usual answers.</p>
-          <div class="facts" id="hero-facts" aria-live="polite"></div>
+          <p class="lede">How do hospitals keep the right medicine in the right place at the right time, <b>without tying up money in stock that may expire?</b></p>
+          <p class="lede-2">A two-year, day-by-day simulation of a fictional Abu Dhabi hospital network.</p>
           <div class="ctas">
             <a class="btn" href="#lab">Try the planning laboratory</a>
-            <a class="btn ghost" href="#findings">Read the findings</a>
+            <a class="btn ghost" href="#journey">Follow a medicine</a>
           </div>
         </div>
-        <figure class="hero-art" id="hero-still" style="margin:0"></figure>
+        <p class="render-note"><span class="wrap">Computer-rendered illustration · fictional, unbranded labels</span></p>
       </div>
       <div class="wrap">
-        <section class="recruiter" aria-labelledby="h-60">
-          <h2 id="h-60">The project in 60 seconds<span>for recruiters and hiring managers</span></h2>
-          <dl id="summary60"></dl>
+        <div class="tradeoff" id="hero-facts" aria-live="polite"></div>
+        <section class="overview" aria-labelledby="h-60">
+          <header class="ov-head">
+            <h2 id="h-60">The project in 60 seconds</h2>
+            <p>For recruiters, hiring managers and anyone short of time.</p>
+          </header>
+          <div class="ov-stats" id="ov-stats"></div>
+          <dl class="ov-story" id="summary60"></dl>
+          <details class="ov-more">
+            <summary>More detail: what was built, and how</summary>
+            <div id="ov-more"></div>
+          </details>
         </section>
       </div>
     </section>
@@ -51,32 +64,39 @@
       <div class="wrap">
         <header>
           <p class="kicker">The medicine journey</p>
-          <h2 id="h-journey">A medicine travels a long way before it can be given.</h2>
-          <p class="intro">In the simulation every medicine moves in batches through five steps. Select a step to see what the model does there and what can stop a batch.</p>
+          <h2 id="h-journey">Follow one batch from the factory to the bedside.</h2>
+          <p class="intro">Its shelf life starts running out the day it is made. On the way it is checked, held, inspected and stored, and the network around it has to absorb disruptions.</p>
         </header>
+        <figure class="run" id="batch-run" aria-labelledby="run-cap">
+          <div class="run-top">
+            <span class="badge ill">Educational animation · not simulation output</span>
+            <div class="run-ctl">
+              <button type="button" class="btn small" id="run-play" aria-pressed="false">Play</button>
+              <button type="button" class="btn ghost small" id="run-prev" aria-label="Previous step">‹ Back</button>
+              <button type="button" class="btn ghost small" id="run-next" aria-label="Next step">Next ›</button>
+            </div>
+          </div>
+          <div class="run-stage" id="run-svg"></div>
+          <div class="run-read">
+            <p class="run-step" id="run-step" aria-live="polite"></p>
+            <div class="run-meter" id="run-meter"></div>
+          </div>
+          <figcaption id="run-cap" class="note">One fictional batch, shown step by step. Times and quantities follow the model's rules but are chosen to explain them. They are not taken from a recorded run.</figcaption>
+        </figure>
+
+        <h3 class="sub-h">Explore each step</h3>
         <div class="flow" id="flow" role="group" aria-label="Five steps of the medicine journey"><span class="rail" aria-hidden="true"></span></div>
         <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
 
         <div class="inspect-head">
           <div>
             <h3>On the shelf is not the same as available</h3>
-            <p class="note" style="margin:6px 0 0">Six batches, six reasons. Select one to inspect it.</p>
+            <p class="note" style="margin:6px 0 0">Six batches, six situations. Select one to see whether it can be used, and why.</p>
           </div>
           <span class="badge ill">Illustrative examples built from the model's rules</span>
         </div>
         <div class="batches" id="batches" role="group" aria-label="Batches to inspect"></div>
         <div class="inspect-detail" id="inspect-detail" aria-live="polite"></div>
-
-        <div class="from-sim">
-          <div class="inspect-head" style="margin-bottom:8px">
-            <div>
-              <h3>From the simulation: one medicine through a factory shutdown</h3>
-              <p class="note" style="margin:6px 0 0" id="sim-strip-sub"></p>
-            </div>
-            <span class="badge sim">Simulation output · one run</span>
-          </div>
-          <div id="sim-strip"></div>
-        </div>
       </div>
     </section>
 
@@ -85,8 +105,8 @@
       <div class="wrap">
         <header>
           <p class="kicker">The planning laboratory</p>
-          <h2 id="h-lab">How much extra inventory would you hold to protect medicine availability?</h2>
-          <p class="intro">Pick a situation, then build a plan one step at a time. Every number comes from the simulation: 150 medicines, six hospitals, 730 days, six runs for each plan. Combinations the research did not simulate are switched off rather than guessed.</p>
+          <h2 id="h-lab">Choose a plan. See what it buys, and what it costs.</h2>
+          <p class="intro">Every stocking plan has to answer three questions: how much demand it meets, how much money it ties up in stock, and what extra costs and risks it brings. Pick a situation, build a plan step by step, and compare it with the baseline. Combinations the research did not simulate are switched off rather than guessed.</p>
         </header>
         <div class="lab">
           <div class="controls-col">
@@ -98,7 +118,7 @@
           </div>
           <div class="outputs">
             <p class="verdict" id="lab-verdict" aria-live="polite"></p>
-            <div class="kpis" id="lab-kpis"></div>
+            <div class="lab-qs" id="lab-q"></div>
             <div class="waterfall">
               <header>
                 <h3 id="wf-title">Where the change comes from, step by step</h3>
@@ -110,7 +130,11 @@
               </header>
               <div id="waterfall"></div>
             </div>
-            <div class="lab-notes" id="lab-notes"></div>
+            <details class="lab-more">
+              <summary>All six measures, and how sure we can be</summary>
+              <div class="kpis" id="lab-kpis"></div>
+              <div class="lab-notes" id="lab-notes"></div>
+            </details>
           </div>
         </div>
       </div>
@@ -136,6 +160,7 @@
           <h2 id="h-ev">How the research was done, and where it stops.</h2>
           <p class="intro">For supply chain professionals and anyone who wants to check the work. <span id="runlabel"></span></p>
         </header>
+        <nav class="ev-jump" id="ev-jump" aria-label="Evidence room sections"></nav>
         <div class="evidence-grid" id="ev-grid"></div>
 
         <details class="drawer" id="ev-policies">
