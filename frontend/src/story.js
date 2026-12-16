@@ -215,7 +215,17 @@ function opt(container, items, current, onPick) {
   c.selectAll("button.opt").data(items).join("button").attr("type", "button").attr("class", "opt").attr("role", "radio")
     .attr("aria-checked", (d) => String(d.v === current)).attr("aria-disabled", (d) => String(!!d.off))
     .html((d) => `<span class="box" aria-hidden="true"></span><span><b>${esc(d.t)}</b><span>${esc(d.s)}</span>${d.off ? `<span class="ns">Not simulated: ${esc(d.off)}</span>` : ""}</span>`)
-    .on("click", (e, d) => { if (!d.off) onPick(d.v); });
+    .attr("tabindex", (d) => (d.v === current ? 0 : -1))
+    .on("click", (e, d) => { if (!d.off) onPick(d.v); })
+    .on("keydown", (e, d) => {
+      const k = e.key; if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(k)) return;
+      e.preventDefault();
+      const live = items.filter((i) => !i.off); if (!live.length) return;
+      const at = Math.max(0, live.findIndex((i) => i.v === d.v));
+      const next = live[(at + (k === "ArrowDown" || k === "ArrowRight" ? 1 : live.length - 1)) % live.length];
+      onPick(next.v);
+      const btn = c.selectAll("button.opt").filter((x) => x.v === next.v).node(); if (btn) btn.focus();
+    });
 }
 
 function updateLab() {
@@ -308,7 +318,7 @@ function drawWaterfall() {
     const anchorEnd = narrow && tx > W * 0.55;
     svg.append("text").attr("x", anchorEnd ? W - 4 : tx).attr("y", narrow ? ly : by + bh - 5).attr("text-anchor", anchorEnd ? "end" : "start").attr("font-size", 12).attr("fill", r.kind === "step" && !r.clear ? "#52626A" : "#24333B").text(txt);
   });
-  $("#wf-title").textContent = P === "P0" ? "Add a step to see where the change comes from" : `Where the change comes from: ${metName.toLowerCase()}`;
+  $("#wf-title").textContent = P === "P0" ? "Add a step to see where the change comes from" : `Where the change comes from: ${metName.charAt(0).toLowerCase() + metName.slice(1)}`;
 }
 
 // ---------------------------------------------------------------- D · findings

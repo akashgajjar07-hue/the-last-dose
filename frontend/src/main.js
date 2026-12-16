@@ -43,7 +43,7 @@ async function init() {
   const vals = await Promise.all(names.map((n) => load(n + ".json")));
   names.forEach((n, i) => (D[n] = vals[i]));
   if (!D.meta || !D.catalog) { document.body.insertAdjacentHTML("beforeend", `<p class="empty" style="padding:2rem">Simulation assets not found. Run <code>python run_project.py --profile quick</code> first.</p>`); return; }
-  $("#runlabel").textContent = `${D.meta.profile_label} · ${D.meta.n_hospitals} hospitals · ${D.meta.n_skus} presentations · ${D.meta.eval_days} evaluation days · generated ${D.meta.generated_at}`;
+  $("#runlabel").textContent = `Results: ${D.meta.profile_label.replace(" - ", ", ")}. ${D.meta.n_hospitals} hospitals, ${D.meta.n_skus} medicines, ${D.meta.eval_days} evaluated days. Run on ${new Date(D.meta.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.`;
   $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. Version ${D.meta.version}.`;
   renderStory(D);
   chapter1();
@@ -117,7 +117,8 @@ function setupControls() {
   const idx = D.traces_index || [];
   const scns = [...new Set(idx.map((d) => d.scenario))];
   const pols = [...new Set(idx.map((d) => d.policy))];
-  const scnName = (s) => `${s} · ${D.config?.scenarios?.[s]?.name || ""}`;
+  const SCN_PLAIN = { S0: "Normal operations", S1: "Factory shutdown", S2: "Quality hold", S3: "Shipping route disrupted", S4: "Demand surge", S5: "Short-dated deliveries", S6: "Recovery oversupply", S7: "Compound disruption" };
+  const scnName = (s) => `${s} · ${SCN_PLAIN[s] || D.config?.scenarios?.[s]?.name || ""}`;
   const polName = (p) => `${p} · ${D.config?.policies?.[p]?.name || ""}`;
   $("#sel-scn").innerHTML = scns.map((s) => `<option value="${s}">${esc(scnName(s))}</option>`).join("");
   $("#sel-pol").innerHTML = pols.map((p) => `<option value="${p}">${esc(polName(p))}</option>`).join("");
@@ -176,7 +177,7 @@ function usableGap() {
     L.batches.forEach((b) => { if (b.hold !== "released") quar += b.qty; else { exposed += Math.min(b.qty, b.hard_exposure); usable += b.qty - Math.min(b.qty, b.hard_exposure); } });
     return { site: L.site, name: D.catalog.sites[L.site]?.name, usable, exposed, quar, total: usable + exposed + quar };
   });
-  const w = width(el), narrow = w < 560, bh = 22, h = rows.length * (bh + 10) + (narrow ? 84 : 50), m = { l: narrow ? 104 : 140, r: narrow ? 74 : 20 };
+  const w = width(el), narrow = w < 560, bh = 22, h = rows.length * (bh + 10) + (narrow ? 84 : 50), m = { l: narrow ? 104 : 140, r: narrow ? 92 : 120 };
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).range([m.l, w - m.r]);
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Physical versus usable inventory by site");
   const pd = svg.append("defs").append("pattern").attr("id", "ug-exp").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
