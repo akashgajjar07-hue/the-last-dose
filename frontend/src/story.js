@@ -176,7 +176,7 @@ async function simStrip() {
     svg.append("rect").attr("x", x(ev.onset)).attr("width", x(ev.end) - x(ev.onset)).attr("y", m.t).attr("height", top2 + h2 - m.t).attr("fill", "url(#evhatch)");
     svg.append("text").attr("x", x(ev.onset) + 4).attr("y", m.t + 12).attr("font-size", 11).attr("fill", "#7A2546").text(narrow ? "factory stopped" : `factory stopped, days ${ev.onset}–${ev.end}`);
   }
-  if (ev && !narrow) svg.append("text").attr("x", x(ev.planner_knows) + 8).attr("y", top2 + 16).attr("font-size", 11).attr("fill", "#52626A").text("emergency order arrives after the planner is told");
+  if (ev && !narrow) svg.append("text").attr("x", x(ev.end) + 8).attr("y", top2 + 22).attr("font-size", 11).attr("fill", "#52626A").text("← spike: emergency order placed once the planner is told");
   // panel 1: distributor stock
   const y1 = d3.scaleLinear().domain([0, d3.max(a.e0_stock) * 1.05]).range([m.t + h1, m.t + 18]);
   svg.append("path").attr("d", d3.area().x((d, i) => x(a.days[i])).y0(y1(0)).y1((d) => y1(d))(a.e0_stock)).attr("fill", "#DCE6E9");
