@@ -31,6 +31,11 @@ Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--ac
 | `frontend/` | Vite + D3 site (story, planning laboratory, evidence room); `npm test` checks the data contract |
 | `docs/` | Engineering decisions, limitations, walkthrough, interview prep |
 
+## Version 1.0.3 (wording, claim registry, decision brief)
+No reruns; results unchanged. See `docs/release_v1.0.3.md` for every change, the animation audit and the checklist against the final brief.
+- `docs/verification_register.md` is now the claim registry: 37 claims, each with the exact text published on the site, model version, experiment, metric definition and limitation (`python scripts/verify_claims.py`).
+- `node scripts/check_published_claims.mjs page.txt` checks that every published claim string appears on the rendered page.
+
 ## Version 1.0.2 (site and checks)
 The simulation results are unchanged from 1.0.0. Version 1.0.2 adds checks and corrections, all recorded:
 - `docs/research_corrections_v1.0.2.md`: what was re-checked and what changed in the wording.

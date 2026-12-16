@@ -6158,7 +6158,12 @@
    "policy": "P1 vs P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "cut unmet demand by about 49%",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Relative cut; 6 runs; model assumptions"
   },
   {
    "id": "C02",
@@ -6172,7 +6177,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "8,645 \u2192 4,450 demand-day equivalents",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Fictional network"
   },
   {
    "id": "C03",
@@ -6186,7 +6196,12 @@
    "policy": "P1",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "8,645 \u2192 4,450 demand-day equivalents",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Fictional network"
   },
   {
    "id": "C04",
@@ -6200,7 +6215,12 @@
    "policy": "P1 vs P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "fill rate: share of demand met on the day",
+   "limitation": "Change not shown as text; levels shown in tables"
   },
   {
    "id": "C05",
@@ -6214,7 +6234,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "time-average over 730 days",
-   "assumptions": "warehouse + six hospitals; excludes distributors"
+   "assumptions": "warehouse + six hospitals; excludes distributors",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "from AED 8.2M to AED 15.1M",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "time-average stock value, warehouse + six hospitals, excludes distributors",
+   "limitation": "A level, not a yearly cost"
   },
   {
    "id": "C06",
@@ -6228,7 +6253,12 @@
    "policy": "P1",
    "replications": 6,
    "period": "time-average over 730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "from AED 8.2M to AED 15.1M",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "time-average stock value",
+   "limitation": "A level, not a yearly cost"
   },
   {
    "id": "C07",
@@ -6242,7 +6272,12 @@
    "policy": "P1 vs P0",
    "replications": 6,
    "period": "per year",
-   "assumptions": "10% a year cost of capital, ASSUMED"
+   "assumptions": "10% a year cost of capital, ASSUMED",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "\u2248 AED 684K a year",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "assumed 10% a year x extra average stock value",
+   "limitation": "Opportunity cost at an assumed rate, not cash"
   },
   {
    "id": "C08",
@@ -6256,7 +6291,12 @@
    "policy": "P1",
    "replications": 6,
    "period": "730 days total",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "expiry write-off AED over 730 days",
+   "limitation": "Shown on the site per year, as a range (C32-C33)"
   },
   {
    "id": "C09",
@@ -6270,7 +6310,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "time-average",
-   "assumptions": "180-day distributor floor, a model rule based on DoH Circular 58/2026"
+   "assumptions": "180-day distributor floor, a model rule based on DoH Circular 58/2026",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "AED 235.4M",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "time-average distributor stock value",
+   "limitation": "Distributor floor assumed met in full; compliance not measured"
   },
   {
    "id": "C10",
@@ -6284,7 +6329,12 @@
    "policy": "P1 vs P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "roughly halves unmet demand in 6 of 8 situations",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": ""
   },
   {
    "id": "C11",
@@ -6298,7 +6348,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "98.30% \u2192 99.25%",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "fill rate",
+   "limitation": ""
   },
   {
    "id": "C12",
@@ -6312,7 +6367,12 @@
    "policy": "P1",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "99.25%",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "fill rate",
+   "limitation": ""
   },
   {
    "id": "C13",
@@ -6326,7 +6386,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": "interval includes zero: no clear change"
+   "assumptions": "interval includes zero: no clear change",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Interval includes zero; shown as 'barely changed'"
   },
   {
    "id": "C14",
@@ -6340,7 +6405,12 @@
    "policy": "P0",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "+5,698 \u00b7 clear rise",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": ""
   },
   {
    "id": "C15",
@@ -6354,7 +6424,12 @@
    "policy": "P2 vs P1",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "\u221246 [\u221252, \u221240]",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": ""
   },
   {
    "id": "C16",
@@ -6368,7 +6443,12 @@
    "policy": "P3 vs P2",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "\u22121,031 [\u22121,369, \u2212796]",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Depends on the assumed outage rate (C25-C27)"
   },
   {
    "id": "C17",
@@ -6382,7 +6462,12 @@
    "policy": "P4 vs P0",
    "replications": 6,
    "period": "730 days total",
-   "assumptions": "8% price premium, ASSUMED"
+   "assumptions": "8% price premium, ASSUMED",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "about AED 5.2M over two years in price premiums",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "purchase price premium AED over 730 days",
+   "limitation": "8% premium assumed"
   },
   {
    "id": "C18",
@@ -6396,7 +6481,12 @@
    "policy": "P4 vs P3",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "better only in quality hold",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": ""
   },
   {
    "id": "C19",
@@ -6410,7 +6500,12 @@
    "policy": "P3 vs P2",
    "replications": 6,
    "period": "730 days total",
-   "assumptions": "mechanism not identified"
+   "assumptions": "mechanism not identified",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "its expiry was AED 36K lower over two years",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "expiry AED over 730 days",
+   "limitation": "Mechanism not identified"
   },
   {
    "id": "C20",
@@ -6424,7 +6519,12 @@
    "policy": "12 cells",
    "replications": 3,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "40 medicines, 3 runs",
+   "experiment": "Exploratory factorial: 12 cells, 40 medicines, 3 runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Exploratory, not comparable at main scope"
   },
   {
    "id": "C21",
@@ -6438,7 +6538,12 @@
    "policy": "12 cells",
    "replications": 3,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "40 medicines, 3 runs",
+   "experiment": "Exploratory factorial: 12 cells, 40 medicines, 3 runs",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Exploratory"
   },
   {
    "id": "C22",
@@ -6452,7 +6557,12 @@
    "policy": "P0 variants",
    "replications": 6,
    "period": "730 days",
-   "assumptions": "40 medicines"
+   "assumptions": "40 medicines",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "",
+   "experiment": "Recovery variants, S6, 40 medicines, 6 runs",
+   "metric_definition": "peak stock position / target",
+   "limitation": "Evidence room only"
   },
   {
    "id": "C23",
@@ -6466,7 +6576,12 @@
    "policy": "P3 vs P1",
    "replications": 6,
    "period": "730 days",
-   "assumptions": ""
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "the figures are 1,077 and 67",
+   "experiment": "v1.0.2 outage check: S0, P1-P3, 150 medicines, 6 paired runs, outages on/off",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Sharing and second distributor combined; not attributable to the second distributor alone"
   },
   {
    "id": "C24",
@@ -6480,7 +6595,259 @@
    "policy": "P3 vs P1",
    "replications": 6,
    "period": "730 days",
-   "assumptions": "outage rate set to 0 for this check only"
+   "assumptions": "outage rate set to 0 for this check only",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "the figures are 1,077 and 67",
+   "experiment": "v1.0.2 outage check: S0, P1-P3, 150 medicines, 6 paired runs, outages on/off",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Outage rate set to 0 for this check only"
+  },
+  {
+   "id": "C25",
+   "claim": "Second distributor alone, on top of extra stock and sharing (P3 - P2), with assumed outages, normal operations (DDE)",
+   "value_unrounded": -1031.469111295122,
+   "shown_on_site": -1031,
+   "tolerance": 1,
+   "ok": true,
+   "source": "results/diagnostics/outages.json",
+   "scenario": "S0",
+   "policy": "P3 vs P2",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "cut unmet demand by a further 1,031 demand-day equivalents (95% interval 796 to 1,369)",
+   "experiment": "v1.0.2 outage check: S0, P1-P3, 150 medicines, 6 paired runs, outages on/off",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": "Outage rate (about one a year) is assumed, not estimated"
+  },
+  {
+   "id": "C26",
+   "claim": "Same, with distributor outages switched off (DDE)",
+   "value_unrounded": -31.15811463118204,
+   "shown_on_site": -31,
+   "tolerance": 1,
+   "ok": true,
+   "source": "results/diagnostics/outages.json",
+   "scenario": "S0",
+   "policy": "P3 vs P2",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "outage rate set to 0 for this check only",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "the further cut was 31 (23 to 39)",
+   "experiment": "v1.0.2 outage check: S0, P1-P3, 150 medicines, 6 paired runs, outages on/off",
+   "metric_definition": "demand-day equivalents: unmet units / mean daily demand of that medicine at that hospital; not patients, treatments or units",
+   "limitation": ""
+  },
+  {
+   "id": "C27",
+   "claim": "How much smaller the second distributor's added benefit is with outages off (share)",
+   "value_unrounded": 0.9697924888976466,
+   "shown_on_site": 0.97,
+   "tolerance": 0.005,
+   "ok": true,
+   "source": "results/diagnostics/outages.json",
+   "scenario": "S0",
+   "policy": "P3 vs P2",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "its added benefit was about 97% smaller",
+   "experiment": "v1.0.2 outage check: S0, P1-P3, 150 medicines, 6 paired runs, outages on/off",
+   "metric_definition": "1 - (C26 / C25)",
+   "limitation": "Normal operations only"
+  },
+  {
+   "id": "C28",
+   "claim": "Sharing on top of extra stock: smallest relative cut, clear situations",
+   "value_unrounded": 0.0062082410915112775,
+   "shown_on_site": 0.006,
+   "tolerance": 0.0005,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "7 clear of 8",
+   "policy": "P2 vs P1",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "another 0.6% to 1.2% of what remained",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "relative cut in DDE vs P1",
+   "limitation": "7 of 8 situations clear"
+  },
+  {
+   "id": "C29",
+   "claim": "Sharing on top of extra stock: largest relative cut, clear situations",
+   "value_unrounded": 0.0118519883728484,
+   "shown_on_site": 0.012,
+   "tolerance": 0.0005,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "7 clear of 8",
+   "policy": "P2 vs P1",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "another 0.6% to 1.2% of what remained",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "relative cut in DDE vs P1",
+   "limitation": ""
+  },
+  {
+   "id": "C30",
+   "claim": "Second distributor on top of sharing: range of relative cut, clear situations (low)",
+   "value_unrounded": 0.09315641056686338,
+   "shown_on_site": 0.09,
+   "tolerance": 0.005,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "7 clear of 8",
+   "policy": "P3 vs P2",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "depends on assumed outage rate (C25-C27)",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "cut it by another 9% to 23% in 7 situations",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "relative cut in DDE vs P2",
+   "limitation": "Depends on assumed outage rate"
+  },
+  {
+   "id": "C31",
+   "claim": "Same (high)",
+   "value_unrounded": 0.23423423394736234,
+   "shown_on_site": 0.23,
+   "tolerance": 0.005,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "7 clear of 8",
+   "policy": "P3 vs P2",
+   "replications": 6,
+   "period": "730 days",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "cut it by another 9% to 23% in 7 situations",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "relative cut in DDE vs P2",
+   "limitation": ""
+  },
+  {
+   "id": "C32",
+   "claim": "Extra expiry write-off from extra stock, per year, lowest situation (AED)",
+   "value_unrounded": 50072.24083333333,
+   "shown_on_site": 50000.0,
+   "tolerance": 500.0,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "all 8",
+   "policy": "P1 vs P0",
+   "replications": 6,
+   "period": "730 days halved",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "AED 50K to AED 77K a year",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "(P1 - P0 expiry over 730 days) / 2",
+   "limitation": "Range over the 8 situations"
+  },
+  {
+   "id": "C33",
+   "claim": "Same, highest situation (AED a year)",
+   "value_unrounded": 77304.23500000002,
+   "shown_on_site": 77000.0,
+   "tolerance": 500.0,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "all 8",
+   "policy": "P1 vs P0",
+   "replications": 6,
+   "period": "730 days halved",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "AED 50K to AED 77K a year",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "(P1 - P0 expiry over 730 days) / 2",
+   "limitation": ""
+  },
+  {
+   "id": "C34",
+   "claim": "Distributor stock as a multiple of warehouse + hospital stock, baseline, normal operations",
+   "value_unrounded": 28.63667460211673,
+   "shown_on_site": 29,
+   "tolerance": 0.5,
+   "ok": true,
+   "source": "results/summaries/main_rows.json (portfolio profile v1.0.0, 150 medicines, 6 hospitals, 6 paired runs, 180 warm-up + 730 evaluated days)",
+   "scenario": "S0",
+   "policy": "P0",
+   "replications": 6,
+   "period": "time-average",
+   "assumptions": "distributor floor assumed met in full",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "about 29 times the warehouse and hospitals' own stock",
+   "experiment": "Main experiment: 5 plans x 8 situations, 150 medicines, 6 paired runs",
+   "metric_definition": "avg distributor stock value / avg warehouse + hospital stock value",
+   "limitation": "Distributor floor assumed met in full"
+  },
+  {
+   "id": "C35",
+   "claim": "Medicines in planning priority 1 (synthetic)",
+   "value_unrounded": 27,
+   "shown_on_site": 27,
+   "tolerance": 0,
+   "ok": true,
+   "source": "frontend/public/data/catalog.json",
+   "scenario": "-",
+   "policy": "P1 cover rule",
+   "replications": 0,
+   "period": "-",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "60 extra days for 27 medicines, 30 for 67, none for 56",
+   "experiment": "Catalogue (synthetic)",
+   "metric_definition": "count of medicines by planning priority",
+   "limitation": "Synthetic priority list, not clinical"
+  },
+  {
+   "id": "C36",
+   "claim": "Medicines in planning priority 2 (synthetic)",
+   "value_unrounded": 67,
+   "shown_on_site": 67,
+   "tolerance": 0,
+   "ok": true,
+   "source": "frontend/public/data/catalog.json",
+   "scenario": "-",
+   "policy": "P1 cover rule",
+   "replications": 0,
+   "period": "-",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "60 extra days for 27 medicines, 30 for 67, none for 56",
+   "experiment": "Catalogue (synthetic)",
+   "metric_definition": "count",
+   "limitation": ""
+  },
+  {
+   "id": "C37",
+   "claim": "Medicines in planning priority 3 (synthetic)",
+   "value_unrounded": 56,
+   "shown_on_site": 56,
+   "tolerance": 0,
+   "ok": true,
+   "source": "frontend/public/data/catalog.json",
+   "scenario": "-",
+   "policy": "P1 cover rule",
+   "replications": 0,
+   "period": "-",
+   "assumptions": "",
+   "model_version": "lastdose model v1.0.0 (results unchanged in v1.0.2 and v1.0.3)",
+   "published": "60 extra days for 27 medicines, 30 for 67, none for 56",
+   "experiment": "Catalogue (synthetic)",
+   "metric_definition": "count",
+   "limitation": ""
   }
  ],
  "recovery_null": {

@@ -40,7 +40,7 @@ export function renderStory(data) {
   if (!story) { $("#hero-facts").innerHTML = `<p class="note">Story data not found. Run scripts/derive_story_data.py.</p>`; return; }
   L = story.levels; STP = story.steps;
   document.documentElement.classList.add("js");
-  hero(); summary60(); journey(); runInit(); batches(); shelfExperience(); lab(); findings(); evidenceRoom(); conclusion(); navSpy();
+  hero(); summary60(); setTimeout(heroReplay, 0); journey(); runInit(); batches(); shelfExperience(); lab(); findings(); evidenceRoom(); conclusion(); navSpy();
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { batchRun(); drawWaterfall(); findingsViz(); shelfExperience(); if (MX.el) chartMatrix(MX.el); }, 200); });
 }
 
@@ -52,7 +52,7 @@ function hero() {
   const dCarry = p1.annual_carrying_cost_aed - p0.annual_carrying_cost_aed;
   const m = D.meta, w = (v) => `${(100 * v / p1.avg_inventory_aed).toFixed(1)}%`;
   const hk = $("#hero-key");
-  if (hk) hk.innerHTML = `<span class="hk-l">Main finding</span>Up to 60 extra days of warehouse stock cut unmet demand by about <b>${pct(cut)}</b>, but raised the money held in stock from <b>${aedM(p0.avg_inventory_aed)}</b> to <b>${aedM(p1.avg_inventory_aed)}</b>. Most disruptions were absorbed upstream, by six months of distributor stock the model assumes is always there.`;
+  if (hk) hk.innerHTML = `<span class="hk-l">Main finding</span>Up to 60 extra days of warehouse stock cut unmet demand by about <b>${pct(cut)}</b>, but raised the money held in stock from <b>${aedM(p0.avg_inventory_aed)}</b> to <b>${aedM(p1.avg_inventory_aed)}</b>. Disruptions that stopped new supply left total unmet demand largely unchanged, because the model assumes distributors always hold six months of stock.`;
   $("#hero-facts").innerHTML = `
     <div class="to-head"><span class="badge sim">Simulation result</span><p><b>The trade-off, in normal operations.</b> Baseline plan compared with up to 60 extra days of stock at the central warehouse. Means of ${m.replications} runs of ${m.eval_days} days.</p></div>
     <div class="to-grid">
@@ -60,8 +60,33 @@ function hero() {
       <div class="to-cell"><span class="to-q"><i aria-hidden="true">2</i>Money held in stock</span><span class="v">${aedM(p0.avg_inventory_aed)} <small>→</small> ${d3.format(",.1f")(p1.avg_inventory_aed / 1e6)}M</span>
         <span class="to-bars" aria-hidden="true"><span style="width:${w(p0.avg_inventory_aed)}"></span><span style="width:100%"></span></span>
         <span class="t">Average value of stock on hand. <b>A level, not a yearly bill.</b></span></div>
-      <div class="to-cell"><span class="to-q"><i aria-hidden="true">3</i>Yearly cost of holding the extra</span><span class="v">≈ ${aedShort(dCarry)} <small>a year</small></span><span class="t">10% of the extra ${aedM(dInv)} held. The 10% cost of capital is an assumption.</span></div>
+      <div class="to-cell"><span class="to-q"><i aria-hidden="true">3</i>Yearly cost of holding the extra</span><span class="v">≈ ${aedShort(dCarry)} <small>a year</small></span><span class="t">At an assumed 10% a year on the extra ${aedM(dInv)} held. An opportunity cost of tied-up money, not cash spent.</span></div>
     </div>`;
+}
+
+// Hero preview of the recorded factory-shutdown run. Real trace data, loaded after first paint.
+async function heroReplay() {
+  const el = $("#hr-chart"), card = $("#hero-replay"); if (!el || !card) return;
+  const t = await fetch("./data/traces/S1_P0.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!t) { card.hidden = true; return; }
+  const ev = (t.events || []).find((e) => e.type === "facility"), W = 168, H = 56;
+  const down = t.days.map((d, i) => t.w_avail[i] + d3.sum(t.h_avail[i]));
+  const x = d3.scaleLinear().domain(d3.extent(t.days)).range([2, W - 2]);
+  const y1 = d3.scaleLinear().domain([0, d3.max(t.e0_stock)]).range([H - 30, 4]);
+  const y2 = d3.scaleLinear().domain([0, d3.max(down)]).range([H - 2, 30]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
+  if (ev) svg.append("rect").attr("x", x(ev.onset)).attr("width", x(ev.end) - x(ev.onset)).attr("y", 0).attr("height", H).attr("fill", "url(#hr-hatch)").attr("stroke", "#7A2546").attr("stroke-width", 0.8);
+  svg.append("defs").html(`<pattern id="hr-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F6E9EE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#7A2546" stroke-width="1.2" opacity=".55"/></pattern>`);
+  const l1 = svg.append("path").attr("d", d3.line().x((d, i) => x(t.days[i])).y((d) => y1(d))(t.e0_stock)).attr("fill", "none").attr("stroke", "#5B6B73").attr("stroke-width", 1.6);
+  const l2 = svg.append("path").attr("d", d3.line().x((d, i) => x(t.days[i])).y((d) => y2(d))(down)).attr("fill", "none").attr("stroke", "#167D83").attr("stroke-width", 1.6);
+  const sd = t.days.filter((d, i) => t.issued[i] < t.demand[i]), inS = ev ? sd.filter((d) => d >= ev.onset && d < ev.end).length : 0;
+  $("#hr-s").textContent = `Factory stopped for ${ev ? ev.duration : ""} days (hatched). The distributor's stock fell, then recovered. Hospitals ran short on ${sd.length} of ${t.days.length} days under the baseline plan, ${inS ? `${inS} of them` : "none of them"} during the shutdown.`;
+  if (!reduced()) [l1, l2].forEach((p, k) => { const L0 = p.node().getTotalLength(); p.attr("stroke-dasharray", L0).attr("stroke-dashoffset", L0).transition().delay(300 + k * 250).duration(1600).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0); });
+  card.addEventListener("click", (e) => {
+    const tgt = $("#replay-x"); if (!tgt) return; e.preventDefault();
+    tgt.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    setTimeout(() => { const b = $("#rp-play"); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); }, reduced() ? 50 : 700);
+  });
 }
 
 function summary60() {
@@ -71,7 +96,7 @@ function summary60() {
   const share = -STP.S0["P2-P1"].uncovered_dde.mean / p1.uncovered_dde;
   const items = [
     ["The problem", "Running out of a medicine is costly. So is holding too much: every extra box ties up money and can expire. How much stock is enough, and where should it sit?"],
-    ["The discovery", `Six months of stock held upstream by distributors absorbed most disruptions in the model. On top of that, extra warehouse stock roughly halved unmet demand in most situations, but raised the stock held from ${aedM(p0.avg_inventory_aed)} to ${aedM(p1.avg_inventory_aed)}. Sharing between hospitals added about ${pct(share)} more, and a second distributor's benefit rests mostly on an assumed outage rate.`],
+    ["The discovery", `In the model, six months of distributor stock kept total unmet demand largely unchanged when new supply stopped. On top of that, extra warehouse stock roughly halved unmet demand in most situations, but raised the stock held from ${aedM(p0.avg_inventory_aed)} to ${aedM(p1.avg_inventory_aed)}. Sharing between hospitals cut it by about another ${pct(share)}, and the second distributor's added benefit rests almost entirely on an assumed outage rate.`],
     ["What it demonstrates", `<span class="caps"><span>Inventory policy</span><span>Batch-level simulation</span><span>Shelf-life and expiry rules</span><span>Scenario testing</span><span>Paired statistical comparison</span><span>Python · SQL · D3</span></span>`],
   ];
   $("#summary60").innerHTML = items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.startsWith("<") ? v : esc(v)}</dd></div>`).join("");
@@ -138,7 +163,7 @@ const RUN_STEPS = [
   { at: 3, day: 80, tag: "On a hospital shelf", use: "Yes, first expiry, first out", f: "off", pile: 2,
     say: "A hospital orders and receives it the next day. Hospitals issue the batch that expires first, so older stock is used before this one." },
   { at: 3, day: 140, tag: "Factory restarted", use: "Yes, first expiry, first out", f: "on", pile: 5,
-    say: "The factory restarts and the distributor rebuilds its stock. In this example the stoppage never reached the hospital, because stock upstream absorbed it." },
+    say: "The factory restarts and the distributor rebuilds its stock. In this illustration the hospital did not run short, because stock upstream covered the gap." },
   { at: 4, day: 150, tag: "Used for patients", use: "Used, with time to spare", f: "on", pile: 6,
     say: "The batch is used with about 19 months of shelf life to spare. Left too long in the wrong place, it would have expired and been written off." },
 ];
@@ -335,6 +360,10 @@ async function replayExperience(el) {
   if (ev) {
     svg.append("rect").attr("x", x(ev.onset)).attr("width", x(ev.end) - x(ev.onset)).attr("y", m.t).attr("height", top2 + h2 - m.t).attr("fill", "url(#rphatch)");
     svg.append("text").attr("x", x(ev.onset) + 4).attr("y", m.t + 12).attr("font-size", 12).attr("fill", "#7A2546").attr("font-weight", 600).text(narrow ? "factory stopped" : `factory stopped, days ${ev.onset} to ${ev.end}`);
+    if (ev.planner_knows != null) {
+      svg.append("line").attr("x1", x(ev.planner_knows)).attr("x2", x(ev.planner_knows)).attr("y1", top2).attr("y2", top2 + h2).attr("stroke", "#24333B").attr("stroke-dasharray", "3 3");
+      svg.append("text").attr("x", x(ev.planner_knows) + 4).attr("y", top2 + 12).attr("font-size", 12).attr("fill", "#24333B").text(narrow ? `day ${ev.planner_knows}: emergency order` : `day ${ev.planner_knows}: planner learns, emergency order placed`);
+    }
   }
   const y1 = d3.scaleLinear().domain([0, maxE0 * 1.05]).range([m.t + h1, m.t + 16]);
   svg.append("path").attr("d", d3.area().x((d, i) => x(a.days[i])).y0(y1(0)).y1((d) => y1(d))(a.e0_stock)).attr("fill", "#DCE6E9");
@@ -366,7 +395,7 @@ async function replayExperience(el) {
     sub.text((d, k) => [inShut ? "STOPPED" : "making batches", `${n0(a.e0_stock[i])} units`, `${n0(a.w_avail[i])} usable${a.w_quar[i] ? ` + ${n0(a.w_quar[i])} held` : ""}`, shortA ? "short today" : `${n0(hosp(a, i))} usable`][k]);
     flowSeg.attr("stroke", (k) => (k === 0 && inShut ? "#7A2546" : "#167D83")).attr("stroke-dasharray", (k) => (k === 0 && inShut ? "2 5" : null));
     net.attr("aria-label", `Day ${RP.day}, baseline plan: factory ${inShut ? "stopped" : "running"}; distributor ${n0(a.e0_stock[i])} units; warehouse ${n0(a.w_avail[i])} usable; hospitals ${n0(hosp(a, i))} usable.`);
-    $("#rp-read").innerHTML = `<b>Day ${RP.day}</b>${inShut ? ` · <span class="shut">factory stopped</span>` : ""} · days short so far: baseline <b>${ua.filter((d) => d <= RP.day).length}</b>, extra stock <b>${ub.filter((d) => d <= RP.day).length}</b>${inShut ? " · the distributor's stored stock keeps supplying" : ""}`;
+    $("#rp-read").innerHTML = `<b>Day ${RP.day}</b>${inShut ? ` · <span class="shut">factory stopped</span>` : ""} · days short so far: baseline <b>${ua.filter((d) => d <= RP.day).length}</b>, extra stock <b>${ub.filter((d) => d <= RP.day).length}</b>${inShut ? " · the distributor's stored stock keeps supplying" : ""}${ev && RP.day >= ev.planner_knows && RP.day < ev.planner_knows + 10 ? " · the planner has learned of the shutdown and ordered up to 60 days of demand" : ""}`;
   };
   const stop = () => { RP.playing = false; clearInterval(RP.timer); RP.timer = null; const p = $("#rp-play"); if (p) { p.textContent = "Play"; p.setAttribute("aria-pressed", "false"); } };
   const play = () => {
@@ -560,6 +589,7 @@ function updateLab() {
     <section class="q"><h3><span class="qn">2</span>How much money must we invest in inventory?</h3>
       <p class="qv">${aedM(cur.avg_inventory_aed)}</p><p class="qs">average value of stock on hand, warehouse and hospitals</p>
       ${pair(base.avg_inventory_aed, cur.avg_inventory_aed, (v) => `AED ${d3.format(",.2f")(v / 1e6)}M`, "Average stock value")}
+      ${P === "P0" ? "" : `<p class="qv-sub">Extra working capital tied up: <b>${aedM(cur.avg_inventory_aed - base.avg_inventory_aed)}</b></p>`}
       <p class="qn-note">A level that is held all the time, like money in a savings account. It is not spent each year.</p></section>
     <section class="q"><h3><span class="qn">3</span>What additional costs and risks does that decision create?</h3>
       <table class="yr"><caption class="sr">Yearly costs, baseline and this plan</caption><thead><tr><th scope="col">Per year</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">This plan</th></tr></thead><tbody>
@@ -586,10 +616,10 @@ function updateLab() {
   }).join("");
   const notes = [
     `<p><b>Unmet demand</b> is counted in demand-day equivalents: one day of average demand for one medicine at one hospital that could not be met. It is not a count of patients or missed treatments.</p>`,
-    `<p><b>Stock value is not a yearly cost.</b> The cost of carrying stock is estimated here at an assumed 10% of its value a year. Expiry and buying costs are simulated over two years and shown per year.</p>`,
+    `<p><b>Stock value is not a yearly cost.</b> The cost of carrying stock is estimated here at an assumed 10% of its value a year, an opportunity cost rather than cash spent. Expiry and buying costs are simulated over two years and shown per year.</p>`,
   ];
   if (["P0", "P1", "P2", "P3"].includes(P) && L[LAB.scn].P0.premium_per_year_aed > 0) notes.push(`<p><b>Emergency buying is the same for P0 to P3</b> by design: when a disruption is announced, every plan places the same emergency order. Only the independent manufacturer adds a price premium.</p>`);
-  if (P === "P3") notes.push(`<p><b>Read with care:</b> almost all of the second distributor's benefit comes from the assumed distributor outages (about one a year). In a six-run check of normal operations with those outages switched off, the gain from sharing plus a second distributor fell from about ${n0(-(D.diagnostics?.outages?.results?.with_outages?.P3_minus_P1?.mean ?? 0))} to ${n0(-(D.diagnostics?.outages?.results?.outages_off?.P3_minus_P1?.mean ?? 0))} demand-day equivalents (finding 05). Both distributors buy from the same factories, so it does not help when a factory stops.</p>`);
+  if (P === "P3") notes.push(`<p><b>Read with care:</b> the second distributor's added benefit depends almost entirely on the assumed distributor outages (about one a year). In a six-run check of normal operations, its further cut on top of sharing fell from about ${n0(-(D.diagnostics?.outages?.results?.with_outages?.P3_minus_P2?.mean ?? 0))} to ${n0(-(D.diagnostics?.outages?.results?.outages_off?.P3_minus_P2?.mean ?? 0))} demand-day equivalents when those outages were switched off (finding 05). Both distributors buy from the same factories, so it does not help when a factory stops.</p>`);
   if (P === "P4") notes.push(`<p><b>The independent manufacturer</b> costs an 8% price premium on its share and needs 120 days to qualify. It is only available for 60% of medicines in this model.</p>`);
   notes.push(`<p><b>How sure:</b> six paired runs per plan and situation, with the same demand and events for every plan. Bars below show 95% intervals (bootstrap, approximate with six runs).</p>`);
   $("#lab-notes").innerHTML = notes.join("");
@@ -725,17 +755,17 @@ function findings() {
   const up = dis.filter((s) => vn[s]?.clear && vn[s].mean > 0), flat = dis.filter((s) => vn[s] && !vn[s].clear), down = dis.filter((s) => vn[s]?.clear && vn[s].mean < 0);
   const nm = (arr) => arr.map((s) => lc(SCN[s])).join(", ").replace(/, ([^,]*)$/, " and $1");
   const e0v = L.S0.P0.avg_e0_inventory_aed;
-  const out = DG.outages?.results, ow = out?.with_outages?.P3_minus_P1, oo = out?.outages_off?.P3_minus_P1;
+  const out = DG.outages?.results, ow = out?.with_outages?.P3_minus_P2, oo = out?.outages_off?.P3_minus_P2, cw = out?.with_outages?.P3_minus_P1, co = out?.outages_off?.P3_minus_P1;
   const outageLine = ow && oo
-    ? `Re-tested with six paired runs: with the assumed outages, sharing plus a second distributor cut unmet demand by <b>${n0(-ow.mean)}</b> demand-day equivalents (95% interval ${n0(-ow.hi)} to ${n0(-ow.lo)}). With outages switched off, the cut was <b>${n0(-oo.mean)}</b> (${n0(-oo.hi)} to ${n0(-oo.lo)}).`
+    ? `Measured as its own step, on top of extra stock and sharing, in six paired runs of normal operations: with the assumed outages, the second distributor cut unmet demand by a further <b>${n0(-ow.mean)}</b> demand-day equivalents (95% interval ${n0(-ow.hi)} to ${n0(-ow.lo)}). With outages switched off, the further cut was <b>${n0(-oo.mean)}</b> (${n0(-oo.hi)} to ${n0(-oo.lo)}).${cw && co ? ` For sharing and the second distributor together, the figures are ${n0(-cw.mean)} and ${n0(-co.mean)}.` : ""}`
     : "The replicated outage check could not be loaded.";
   const outShare = ow && oo ? 1 - oo.mean / ow.mean : null;
   const F = [
-    { id: "f1", lay: "stack", tag: "Resilience", h: "Most disruptions never reached the hospitals, because six months of stock sat upstream.",
+    { id: "f1", lay: "stack", tag: "Resilience", h: "Disruptions that stopped new supply barely changed total unmet demand, because the model holds six months of stock upstream.",
       e: "A factory that stops for three to six months should cause widespread shortages.",
       f: `Under the baseline plan, unmet demand rose clearly in ${nm(up)} compared with normal operations. In ${nm(flat)} there was no clear change. In the model, local distributors always hold about six months of Abu Dhabi demand, worth about <b>${aedM(e0v)}</b>, against ${aedM(p0.avg_inventory_aed)} at the warehouse and hospitals.${down.length ? ` Unexpectedly, the ${nm(down)} came out slightly <b>lower</b> than normal operations (see finding 07).` : ""}`,
-      w: "The disruptions that hurt are the ones that block or age stock already in the system, not the ones that stop new supply. A planner should know how much stock sits upstream, who owns it, and whether it is really there.",
-      l: "The six-month distributor stock is a model rule based on a DoH requirement, applied as if every distributor always complies. Real compliance was not measured. Where distributors hold less, hospitals are more exposed than this model shows.",
+      w: "In the model, the disruptions that hurt are the ones that block or age stock already in the system, not the ones that stop new supply. This is a result about total unmet demand across 150 medicines, under the model's assumptions; individual medicines can still run short. A planner should know how much stock sits upstream, who owns it, and whether it is really there.",
+      l: "Three different things: the requirement (DoH Abu Dhabi Circular 58/2026, 1 April 2026: agents, suppliers and distributors keep at least six months of stock, based on average Abu Dhabi demand, and report monthly); the model's assumption that every distributor always complies in full (180 days); and real compliance, which was not measured. Where distributors hold less, hospitals are more exposed than this model shows.",
       c: conf("Model rule drives this result", "warn") + " " + conf(`${D.meta.replications} paired runs`, "sim") },
     { id: "f2", lay: "stack", tag: "Trade-off", h: `Extra warehouse stock roughly halves unmet demand in ${big.length} of ${S.length} situations.`,
       e: "More stock means fewer shortages, whatever goes wrong.",
@@ -746,26 +776,26 @@ function findings() {
     { id: "f3", lay: "stack", tag: "Price of protection", h: "That protection nearly doubles the money held in stock.",
       e: "If the extra stock is used eventually, protection should cost little.",
       f: `In normal operations the average value of stock on hand rose from <b>${aedM(p0.avg_inventory_aed)}</b> to <b>${aedM(p1.avg_inventory_aed)}</b>. Carrying the extra ${aedM(p1.avg_inventory_aed - p0.avg_inventory_aed)} costs about <b>${aedShort(p1.annual_carrying_cost_aed - p0.annual_carrying_cost_aed)} a year</b> at an assumed 10%. Expiry write-offs rose by ${aedShort(d3.min(expY))} to ${aedShort(d3.max(expY))} a year, depending on the situation.`,
-      w: `The ${aedM(p1.avg_inventory_aed - p0.avg_inventory_aed)} is money tied up, not spent every year. The yearly cost is the carrying cost plus extra expiry, which a finance team would weigh against the shortages avoided.`,
+      w: `The ${aedM(p1.avg_inventory_aed - p0.avg_inventory_aed)} is extra working capital tied up while the stock is held, not money spent every year. The carrying cost is an opportunity cost on that money, at an assumed rate. Expiry write-offs are a real loss of stock value. A finance team would weigh both against the shortages avoided.`,
       l: "The 10% yearly cost of capital is an assumption. The model puts no money value on a shortage, so it cannot say whether the trade is worth making.",
       c: conf("Clear in all situations", "sim") + " " + conf("10% rate is an assumption", "assume") },
     { id: "f4", lay: "stack", tag: "What actually worked", h: "Credit each step with its own change, and most of the gain belongs to the extra stock.",
       e: "Every added measure should add a similar share of protection.",
-      f: `On top of extra stock, hospital sharing cut unmet demand by only another <b>${rng1(shareC.map((d) => d.r))}</b> (clear in ${shareC.length} of ${S.length} situations). A second distributor cut it by another <b>${rng(dualC.map((d) => d.r))}</b> in ${dualC.length} situations. The independent manufacturer is a different branch from the same starting point, not a further step.`,
+      f: `On top of extra stock, hospital sharing cut unmet demand by only another <b>${rng1(shareC.map((d) => d.r))}</b> of what remained (a relative cut, clear in ${shareC.length} of ${S.length} situations). A second distributor cut it by another <b>${rng(dualC.map((d) => d.r))}</b> in ${dualC.length} situations. The independent manufacturer is a different branch from the same starting point, not a further step.`,
       w: "A plan can look strong when its last step is credited with everything before it. Measuring each step against the plan just before it shows which decisions actually earn their cost.",
       l: "Sharing and the two sourcing options were only simulated on top of extra stock in the main experiment. Other orders were tested only in a smaller exploratory experiment (40 medicines, 3 runs).",
       c: conf("Paired, 95% intervals", "sim") },
-    { id: "f5", lay: "stack", tag: "Supplier dependency", h: "A second distributor's benefit comes almost entirely from covering distributor outages, an assumed rate.",
+    { id: "f5", lay: "stack", tag: "Supplier dependency", h: "A second distributor's added benefit depends almost entirely on an assumed rate of distributor outages.",
       e: "Two distributors mean two supply routes, so they should protect against most disruptions.",
       f: `Both distributors buy from the same factories, so a second one does not help when a factory stops. ${outageLine}`,
-      w: `${outShare !== null ? `About ${pct(outShare)} of that gain comes from covering distributor outages, ` : "Most of that gain comes from covering distributor outages, "}which the model assumes happen about once a year. That rate is not estimated from data. Real outage history should be checked before paying for a second distributor.`,
-      l: "Normal operations only, 150 medicines, six paired runs. The outage rate and length are assumptions. An earlier one-run check (947 with outages, 74 without) is reproduced exactly as the first of these six runs.",
+      w: `${outShare !== null ? `With outages switched off, its added benefit was about ${pct(outShare)} smaller. ` : "With outages switched off, most of its added benefit disappeared. "}So in this model it protects mainly against a distributor failing, which is assumed to happen about once a year. That rate is not estimated from data. Real outage history should be checked before paying for a second distributor.`,
+      l: "Normal operations only, 150 medicines, six paired runs. The outage rate and length are assumptions. An earlier one-run check of sharing and the second distributor together (947 with outages, 74 without) is reproduced exactly as the first of these six runs.",
       c: conf("Depends on an assumption", "warn") + " " + conf("Replicated: 6 paired runs", "sim") },
     { id: "f6", lay: "split", tag: "Conditional", h: "An independent manufacturer protects against one specific risk, and costs more.",
       e: "A different manufacturer should be the best protection, because it does not share the main factory's problems.",
       f: `It added about <b>${aedM(prem)} over two years</b> in price premiums in normal operations. Compared with a second distributor it did ${p4worse.length ? "worse" : "no better"} on unmet demand in ${p4worse.length} situations and better only in ${p4better.map((s) => lc(SCN[s])).join(", ") || "none"}, where every batch from the main factory is blocked.`,
-      w: "It is insurance against a quality problem that blocks a factory's batches. A second distributor buying from the same factory cannot cover that risk.",
-      l: "Better availability in a quality hold does not show that it pays for itself, because the model does not value shortages in money. It is available for 60% of medicines in this model.",
+      w: "Two kinds of diversification cover different risks. A second distributor covers a distributor failing; an independent manufacturer covers a factory's batches being blocked. A second distributor buying from the same factory cannot cover that second risk.",
+      l: "It does not guarantee availability: it is available for only 60% of medicines in this model and still left unmet demand in every situation. Better availability in a quality hold does not show that it pays for itself, because the model does not value shortages in money.",
       c: conf("Clear across runs", "sim") + " " + conf("8% premium is an assumption", "assume") },
   ];
   const part = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
@@ -1021,7 +1051,7 @@ function chartResilience(el) {
   const bars = [["Local distributors (six months, every plan)", e0, "dist"], ["Warehouse and hospitals, baseline", h0, "base"], ["Warehouse and hospitals, extra stock", h1, "plan"]];
   host.append("div").attr("class", "sits").html(`<h5>Where the stock sits <span>average value held, normal operations · a level, not a yearly cost</span></h5>` +
     bars.map(([t, v, c]) => `<div class="fr"><span class="fl">${t}</span><span class="fb ${c}" style="width:${Math.max(1.2, 100 * v / e0).toFixed(1)}%"></span><span class="fv">${aedM(v)}</span></div>`).join("") +
-    `<p class="fn">The distributors' stock is about ${Math.round(e0 / h0)} times the hospitals' own. It belongs to the distributors and is not counted in the hospitals' stock value elsewhere on this page.</p>`);
+    `<p class="fn">The distributors' stock is about ${Math.round(e0 / h0)} times the stock held by the warehouse and hospitals under the baseline plan. It belongs to the distributors and is not counted in the stock value shown elsewhere on this page.</p>`);
 }
 
 // 9.2 / experience 6 · what actually worked: a step-by-step bridge with intervals; the independent maker is a separate branch from P2
@@ -1090,10 +1120,10 @@ function chartSteps(el) {
 function chartOutages(el) {
   if (!el) return;
   const o = D.diagnostics?.outages?.results; if (!o) { el.innerHTML = `<p class="note">Replicated outage test not found.</p>`; return; }
-  const rows = [["With assumed distributor outages", o.with_outages.P3_minus_P1], ["Outages switched off", o.outages_off.P3_minus_P1]];
+  const rows = [["With assumed distributor outages", o.with_outages.P3_minus_P2], ["Outages switched off", o.outages_off.P3_minus_P2]];
   const W = Math.max(280, el.clientWidth || 420), lw = W < 520 ? 0 : 240, rh = W < 480 ? 46 : 34, H = rows.length * rh + 34;
   const mx = d3.max(rows, ([, r]) => -r.lo) * 1.1, x = d3.scaleLinear().domain([0, mx]).range([lw + 4, W - 90]).nice();
-  const host = d3.select(el).html(vizHead("The outage test, repeated six times", "Normal operations. Cut in unmet demand from sharing plus a second distributor, compared with extra stock alone, in demand-day equivalents over two years.", `<span class="badge sim">6 paired runs · 95% intervals</span>`));
+  const host = d3.select(el).html(vizHead("The outage test, repeated six times", "Normal operations. Further cut in unmet demand from the second distributor alone, on top of extra stock and sharing, in demand-day equivalents over two years.", `<span class="badge sim">6 paired runs · 95% intervals</span>`));
   const svg = host.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", rows.map(([k, r]) => `${k}: ${n0(-r.mean)} fewer (95% interval ${n0(-r.hi)} to ${n0(-r.lo)})`).join("; "));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.format(",")));
   rows.forEach(([k, r], i) => {
@@ -1131,11 +1161,12 @@ function evidenceRoom() {
   const cells = [
     ["Research question", `<p>How can hospitals keep the right medicines available, in the right place, at the right time, without tying up unnecessary capital or letting stock expire?</p>`],
     ["Data sources", `<p>Every item on this page is one of five kinds: <b>real</b> (published rules and shortage evidence, linked), <b>fictional</b> (the network, medicines and suppliers), <b>assumption</b> (rates such as outages and the 10% cost of capital), <b>simulated</b> (all results) or <b>illustrative</b> (the batch examples and animations). No real organisation supplied data.</p><p>The six-month distributor stock is based on a DoH requirement. The model applies it as 180 days, met in full by every distributor; real compliance was not measured.</p>`],
+    ["Rule, assumption and reality", `<p><b>The rule.</b> <a href="https://www.doh.gov.ae/-/media/Feature/Resources/Circulars/2026/58--2026.ashx" target="_blank" rel="noopener">DoH Abu Dhabi Circular 58/2026</a> (1 April 2026) requires authorised pharmaceutical agents, suppliers and distributors to keep at least six months of stock of registered products, based on average Abu Dhabi demand, and to report monthly. Import permits require at least two-thirds of a product's shelf life left (<a href="https://mohap.gov.ae/en/services/issue-of-permit-to-import-medicines-from-a-local-agent" target="_blank" rel="noopener">MoHAP permit service</a>).</p><p><b>The assumption.</b> The model sets 180 days at every distributor and assumes it is always met in full. <b>Reality</b> is not measured here: no compliance data was available. <b>The result</b> is simulated under that assumption.</p>`],
     ["Method", `<p>Daily, batch-level simulation with first-expiry-first-out issuing and order-up-to replenishment. ${m.replications} paired runs per plan and situation, ${m.warmup_days} warm-up days then ${m.eval_days} evaluated days, common random numbers across plans.</p>`],
     ["Key assumptions", `<ul><li>Distributors hold ${a.upstream.e0_floor_days} days of stock in every plan</li><li>Distributor outages about ${a.upstream.background_agent_outage_rate_per_year} a year</li><li>Cost of capital ${Math.round(a.finance.holding_rate_per_year * 100)}% a year</li><li>Emergency price premium ${Math.round(a.finance.spot_premium * 100)}%</li></ul>`],
     ["Limitations", `<ul><li>Portfolio profile: ${m.replications} paired runs, not the full research design</li><li>No clinical, procurement or regulatory validation</li><li>Distributors' six-month stock assumed always met in full</li><li>Shortages are not valued in money</li><li>Batch replay recorded for one medicine only</li></ul>`],
-    ["Version history", `<ul><li><b>v1.0.0</b> (Nov 2026): portfolio run, 150 medicines, 6 runs</li><li><b>v1.0.1</b>: label and display fixes; invalid analyses withheld</li><li><b>v1.0.2</b> (Dec 2026): narrow corrected reruns of the paradox cells and the market-share setting; outage check repeated with 6 paired runs. The main experiment was not rerun and its results are unchanged.</li></ul>`],
-    ["Downloads", `<ul><li><a href="./data/story.json" download>Headline figures</a> (story.json)</li><li><a href="./data/main.json" download>Main results</a> (main.json)</li><li><a href="./data/diagnostics.json" download>v1.0.2 diagnostics and claims check</a></li><li><a href="./data/factorial.json" download>Exploratory combinations</a></li></ul>`],
+    ["Version history", `<ul><li><b>v1.0.0</b> (Nov 2026): portfolio run, 150 medicines, 6 runs</li><li><b>v1.0.1</b>: label and display fixes; invalid analyses withheld</li><li><b>v1.0.2</b> (Dec 2026): narrow corrected reruns of the paradox cells and the market-share setting; outage check repeated with 6 paired runs. The main experiment was not rerun and its results are unchanged.</li><li><b>v1.0.3</b> (Dec 2026): no reruns. The second distributor's benefit is now reported on its own (on top of extra stock and sharing), not combined with sharing; regulatory wording separates the rule from the model's assumption; finance wording separates money tied up from yearly costs; a decision brief replaces the recommendations.</li></ul>`],
+    ["Downloads", `<ul><li><a href="./data/story.json" download>Headline figures</a> (story.json)</li><li><a href="./data/main.json" download>Main results</a> (main.json)</li><li><a href="./data/diagnostics.json" download>Diagnostics and claim registry</a></li><li><a href="./data/factorial.json" download>Exploratory combinations</a></li></ul>`],
     ["Reproducibility", `<p>Python 3, automated tests, fixed seeds. <code>python run_project.py --profile portfolio</code> rebuilds the main results; <code>scripts/derive_story_data.py</code> the headline figures; <code>scripts/diagnostics_v102.py</code> the v1.0.2 checks; <code>scripts/verify_claims.py</code> checks ${D.diagnostics?.claims?.length ?? "every"} headline numbers against the saved results.${D.diagnostics?.repro ? ` Two main runs were rerun from scratch in v1.0.2 and matched the saved results exactly.` : ""}</p>`],
     ["Who did what", `<ul><li><b>Akash Gajjar</b> chose the question, the Abu Dhabi setting, the plans and the situations, directed the research and design, and reviewed each version.</li><li><b>AI assistants</b> (Claude by Anthropic and ChatGPT by OpenAI) did much of the coding, testing, analysis and site building under his direction, and checked the figures against the simulation outputs.</li><li><b>Not done:</b> no review by a pharmacist, hospital supply chain team or regulator, and no real hospital data.</li></ul>`],
     ["Methods used", `<ul><li>Inventory and replenishment policy</li><li>Discrete-time simulation with repeated, paired runs</li><li>Python, SQL (DuckDB), D3</li><li>Paired bootstrap intervals for uncertainty</li></ul>`],
@@ -1167,16 +1198,23 @@ function conclusion() {
   const el = $("#concl-body"); if (!el) return;
   const p0 = L.S0.P0, p1 = L.S0.P1, o = D.diagnostics?.outages?.results;
   const cut = 1 - p1.uncovered_dde / p0.uncovered_dde, carry = p1.annual_carrying_cost_aed - p0.annual_carrying_cost_aed;
-  const outShare = o ? 1 - o.outages_off.P3_minus_P1.mean / o.with_outages.P3_minus_P1.mean : null;
+  const outShare = o ? 1 - o.outages_off.P3_minus_P2.mean / o.with_outages.P3_minus_P2.mean : null;
+  const e0v = p0.avg_e0_inventory_aed, dInv = p1.avg_inventory_aed - p0.avg_inventory_aed;
+  const tiers = d3.rollup(D.catalog?.skus || [], (v) => v.length, (d) => d.planning_priority);
+  const expUp = d3.extent(Object.keys(L), (s) => (L[s].P1.expiry_aed - L[s].P0.expiry_aed) / 2);
   const recs = [
-    ["Find out how much stock sits upstream, and whether it is really there.", "In this model, distributors' six months of stock absorbed most disruptions. That protection is a rule of the model, assumed to be met in full. If real distributors hold less, hospitals are more exposed than shown here.", "f1"],
-    ["Treat extra warehouse stock as an explicit investment for the most exposed medicines.", `It cut unmet demand by about ${pct(cut)} in normal operations, for about ${aedM(p1.avg_inventory_aed - p0.avg_inventory_aed)} more stock held and roughly ${aedShort(carry)} a year to carry it at an assumed 10%.`, "f3"],
-    ["Do not expect much from hospital sharing on top of that.", "Once the warehouse holds extra stock, sharing adds only a few percent, and transfers to avoid expiry almost never happened under the model's rules.", "f4"],
-    ["Check real outage history before paying for a second distributor.", `${outShare !== null ? `About ${pct(outShare)} of its gain came from covering distributor outages` : "Most of its gain came from covering distributor outages"} that the model assumes happen about once a year.`, "f5"],
-    ["Use an independent manufacturer as insurance against quality holds, not as a general fix.", "It was the only option that kept supply flowing when a factory's batches were blocked, at an assumed 8% price premium.", "f6"],
+    ["Actual upstream stock", "How much stock do our distributors really hold for each medicine, and is it in date?", `The model assumes six months, worth about ${aedM(e0v)}, which is about ${Math.round(e0v / p0.avg_inventory_aed)} times the warehouse and hospitals' own stock. Disruptions that stopped new supply barely changed total unmet demand because of it.`, "f1"],
+    ["Distributor compliance and reliability", "Do distributors meet the six-month requirement in practice, and how often do they fail to deliver?", `The requirement exists (DoH Circular 58/2026); compliance was not measured. The model assumes full compliance and about one distributor outage a year.`, "f5"],
+    ["Manufacturer dependencies", "Which medicines depend on one factory, even when bought from two distributors?", "In the model, a second distributor buying from the same factories did not help when a factory stopped. Only an independent manufacturer covered blocked batches, for 60% of medicines.", "f6"],
+    ["Working capital", "How much extra money can be tied up in stock, and at what cost of capital?", `Extra warehouse stock tied up about ${aedM(dInv)} more, and its carrying cost was about ${aedShort(carry)} a year at an assumed 10%, an opportunity cost rather than cash spent.`, "f3"],
+    ["Medicine criticality", "Which medicines must never run short, and which can wait for the next delivery?", `The model used a synthetic priority list: 60 extra days for ${tiers.get(1) ?? 27} medicines, 30 for ${tiers.get(2) ?? 67}, none for ${tiers.get(3) ?? 56}. A hospital would set this from its own clinical priorities.`, "f2"],
+    ["Shelf life and expiry", "Which medicines arrive with little life left, and how much would expire if we held more?", `Extra stock raised expiry write-offs by about ${aedShort(expUp[0])} to ${aedShort(expUp[1])} a year in the model. Short shelf-life medicines held long upstream can arrive close to expiry.`, "f7"],
+    ["Real disruption history", "How often have our medicines actually been held, delayed, recalled or short-dated?", `In the model, quality holds and short-dated deliveries hurt most, and extra stock cut unmet demand by about ${pct(cut)} in normal operations. Those effects depend on assumed disruption rates.`, "f2"],
   ];
   el.innerHTML = `<p class="concl-lead">For this fictional network, <b>most of the protection came from stock: the six months that the model assumes distributors hold, and up to 60 extra days at the central warehouse for the most exposed medicines</b>. Each added safeguard after that earned less than it appeared to, and the money it ties up should be decided openly.</p>
-    <ol class="recs">${recs.map(([h, t, f]) => `<li><h3>${esc(h)}</h3><p>${esc(t)} <a href="#${f}">See finding ${f.slice(1).padStart(2, "0")}</a></p></li>`).join("")}</ol>
+    <h3 class="brief-h">Decision brief: what to investigate before considering these plans</h3>
+    <p class="brief-note">Questions raised by a simulation of a fictional network. They are not pharmaceutical, clinical or procurement recommendations.</p>
+    <ol class="recs brief">${recs.map(([h, q, t, f]) => `<li><h3>${esc(h)}</h3><p class="q">${esc(q)}</p><p>${esc(t)} <a href="#${f}">See finding ${f.slice(1).padStart(2, "0")}</a></p></li>`).join("")}</ol>
     <div class="concl-grid">
       <div><h3>What this project does not show</h3><ul><li>Whether any plan is worth its cost: shortages are not valued in money.</li><li>How real Abu Dhabi hospitals or distributors perform: the network and its data are fictional.</li><li>Clinical consequences: unmet demand is not a count of patients or missed treatments.</li></ul></div>
       <div><h3>What I would do next</h3><ul><li>Replace the assumed outage rate with real distributor outage history.</li><li>Put a money value on shortages, so the trade-off can be priced.</li><li>Test the short shelf-life paradox with real medicines and real distributor stock rotation.</li></ul></div>

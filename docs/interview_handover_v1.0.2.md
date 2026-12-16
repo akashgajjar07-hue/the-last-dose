@@ -9,13 +9,13 @@ For Akash Gajjar. Use with `interview_preparation.md` (the 34 technical question
 1. **Resilience comes from upstream stock.** Distributors' six months is worth about AED 235M against AED 8.2M at the warehouse and hospitals. It is a model rule based on a DoH requirement, assumed to be met in full.
 2. **Extra warehouse stock cuts unmet demand by about 49%** (relative cut, not percentage points) in normal operations; much less in a quality hold (34%) and short-dated deliveries (3%), because there the stock itself is blocked or arrives old.
 3. **The price:** AED 6.8M more stock held (a level), about AED 684K a year to carry at an assumed 10% (a yearly cost). Two different kinds of money.
-4. **Credit each step with its own change.** Sharing between hospitals added almost nothing on top of extra stock (46 demand-day equivalents). A second distributor added more (1,031), but about 94% of its gain came from covering distributor outages whose rate is an assumption.
+4. **Credit each step with its own change.** Sharing between hospitals added almost nothing on top of extra stock (46 demand-day equivalents). A second distributor added more (1,031 on top of sharing), but with outages switched off that fell to 31, about 97% smaller: its benefit rests on distributor outages whose rate is an assumption. (v1.0.3: earlier versions quoted 94%, which was sharing and the second distributor together.)
 5. **Independent manufacturer** is insurance against a quality hold, not a general fix: it beat a second distributor clearly in one of eight situations, at an assumed 8% premium.
 
 ## What I corrected, and why it matters (good interview material)
 - Found that a rounding step made every import fail at exactly the two-thirds arrival rule, so 288 grid cells were invalid rather than real failures. Fixed it behind a flag, reran only those cells, and reported the corrected result.
 - Found that the market-share setting never reached the model, so its sensitivity was empty. Rebuilt and reran just that setting: the effect is small.
-- Replaced a one-run claim (947 vs 74) with a six-run paired test. The one run reproduced exactly; the replicated answer is 1,077 vs 67.
+- Replaced a one-run claim (947 vs 74) with a six-run paired test. The one run reproduced exactly; the replicated answer is 1,077 vs 67 for sharing plus the second distributor together, and 1,031 vs 31 for the second distributor on its own (corrected attribution in v1.0.3).
 - Kept the results that did not go my way: recovery oversupply did not happen; compound disruption came out slightly better than normal; the lower expiry under a second distributor has no identified cause, and I say so.
 
 ## Likely questions, short answers

@@ -661,3 +661,24 @@ table.yr th[scope="row"] span { display: block; font-weight: 400; color: var(--i
 @media (max-width: 900px) { .mx-hint { display: block; margin: 6px 0; } .mx th[scope="row"] { min-width: 120px; } }
 sub, sup { font-size: 12px; }
 code { overflow-wrap: anywhere; }
+
+/* v1.0.3 decision brief */
+.brief-h { font: 700 22px/1.25 var(--display); margin: 34px 0 6px; color: var(--ink); }
+.brief-note { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
+.recs.brief { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.recs.brief li::before { grid-row: span 3; }
+.recs.brief .q { color: var(--ink); font-weight: 600; margin: 0 0 6px; }
+@media (max-width: 900px) { .recs.brief { grid-template-columns: minmax(0, 1fr); } }
+
+/* v1.0.3 hero replay preview: recorded data, links to the full replay */
+.hero-replay { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 18px; padding: 10px 14px 10px 10px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 10px; text-decoration: none; color: var(--ink); max-width: 500px; }
+.hero-replay:hover, .hero-replay:focus-visible { border-color: var(--teal); background: #fff; }
+.hero-replay:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.hr-chart svg { display: block; }
+.hr-text { display: grid; gap: 2px; }
+.hr-k { font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--teal-ink); }
+.hr-h { font: 700 15px/1.3 var(--display); }
+.hr-h::after { content: " →"; color: var(--teal-ink); }
+.hr-s { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+@media (max-width: 480px) { .hero-replay { grid-template-columns: minmax(0, 1fr); } .hr-chart svg { width: 100%; height: auto; } }
+.qv-sub { margin: 6px 0 0; font-size: 14px; color: var(--ink); }
