@@ -16,7 +16,7 @@ The v1.0.0 results are unchanged. No data was regenerated. The baseline is commi
    - S1: P4 − P3 uncovered DDE +622 (+339 to +904).
    - These hold in S0, S1, S2, S3 and S7. Expiry differences between buffered policies and all of S5 are not resolved at 6 replications. A full research-profile run is not needed for the headline. It would only tighten the secondary effects.
 4. **openFDA snapshot.** It was never attempted. The build environment cannot reach api.fda.gov. Running `--acquire` on a machine with internet access fills it. It is not a model input.
-5. **Cost reporting.** `operating_cost_aed` excludes holding cost. The buffer's opportunity cost is reported separately as `holding_cost_aed`: about AED 1.4M a year extra in S1 at the assumed 10% rate. Charts that rank by operating cost understate the buffer's cost.
+5. **Cost reporting.** `operating_cost_aed` excludes holding cost. The buffer's opportunity cost is reported separately as `holding_cost_aed`: `holding_cost_aed` is the total over the 730 evaluated days, not a yearly figure (`avg_inventory × 10% × 730 / 365`). In S1, P1 minus P0 is AED 1,371,372 over the 730 days, about AED 0.69M a year at the assumed 10% rate. (An earlier note here said AED 1.4M a year; that was wrong.) Charts that rank by operating cost understate the buffer's cost.
 
 ## Site fixes on this branch
 
@@ -26,3 +26,15 @@ The v1.0.0 results are unchanged. No data was regenerated. The baseline is commi
   - the masthead is not sticky below 640 px, so it stops covering chapter titles;
   - countdown text wraps and stacks instead of being cut off;
   - replay event labels are staggered and kept inside the chart.
+
+## Focused checks (v1.0.1, second pass)
+
+6. **Upstream stock versus the buffer policy.** Every policy, P0 included, assumes the authorised agents (E0) keep a 180-day floor of the national market (`upstream.e0_floor_days`, the six-month rule). The P1 "buffer" is extra cover at the central warehouse on top of that: 60 days for priority-1 medicines, 30 for priority-2, none for priority-3, scaled by independence class (1.0 / 0.5 / 0.0). So P1 adds at most 60 days, and only for critical single-source medicines. It is not a six-month buffer.
+
+7. **Second distributor versus independent upstream source.** P3 (`dual_agent`) splits orders 50/50 between two local authorised agents that sell the same product from the same factories. It protects against an agent or distributor outage, not a factory failure. P4 (`independent`) adds a source with a different manufacturer, API and route, available for 60% of SKUs, taking 30% of volume at an 8% premium after 120 days' qualification. P4 is the only policy that hedges a factory event, and it is best in S2.
+
+8. **Identical sensitivity rows.** Of the eight one-at-a-time rows that equal the baseline exactly: transfer fixed cost and spot premium are cost-only and cannot change shortages; transfer margin days cannot matter because expiry transfers never fire; the E0 floor "high" value (180) is the baseline value. `network.share_of_abu_dhabi_market` is a real defect: market demand is computed when the catalogue is built, and the sensitivity run reuses the built catalogue, so the override never reaches the model. Fixing it needs the catalogue rebuilt per setting and that sensitivity row rerun. The Latin-hypercube ranking (`lhs`) was not run in this profile. The chart now labels these rows instead of drawing them as findings.
+
+9. **Paradox grid zeros.** All 120 cells at arrival freshness 0.6667 with E0 floor 0 or 90 days show fill rate 0.0. This is an artefact: the simulator sets expiry with `floor(fraction × shelf life)`, which lands just under the two-thirds import rule (0.6666667), so every import is rejected. The 0.6667 row of the grid (a third of it) is invalid, including its availability gains. The page now shows those cells as "invalid" rather than zero. A one-line fix plus a rerun of the paradox grid would correct it; that has not been done. In the main experiments the arrival fraction is drawn from 0.6667 to 0.90, so only the rare draw at the very bottom of the range is affected.
+
+10. **Unexecuted cells.** `factorial.json` nulls are recovery metrics in scenarios without a disruption (not applicable) and the factorial is not drawn on the page. Elsewhere the page prints a dash for missing values.

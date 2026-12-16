@@ -282,6 +282,10 @@ function paradox() {
   }
   const v = (id) => $(id).value, metric = v("#px-metric");
   const cells = P.cells.filter((c) => String(c.f) === v("#px-f") && String(c.d) === v("#px-d") && String(c.hmin) === v("#px-h") && String(c.e1) === v("#px-e1") && c.scenario === v("#px-s"));
+  // v1.0.1 check: at arrival freshness equal to the import minimum, the simulator floors expiry to whole days,
+  // so every import falls just under the two-thirds rule and is rejected. Those cells are an artefact, not a result.
+  const impMin = D.config?.assumptions?.shelf_life?.import_min_fraction ?? 2 / 3;
+  const invalidF = Math.abs(+v("#px-f") - impMin) < 1e-3;
   const w = width(el), h = 260, m = { l: 90, r: 20, t: 20, b: 40 };
   const x = d3.scaleBand().domain(g.e0).range([m.l, w - m.r]).padding(.05), y = d3.scaleBand().domain(g.sl).range([m.t, h - m.b]).padding(.05);
   const vals = cells.map((c) => c[metric]).filter((q) => q !== null && q !== undefined);
@@ -291,13 +295,13 @@ function paradox() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickFormat((d) => `E0 floor ${d} d${d === 180 ? "" : " (counterfactual)"}`));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickFormat((d) => `SL ${d} d`));
   g.e0.forEach((e0) => g.sl.forEach((sl) => {
-    const c = cells.find((q) => q.e0 === e0 && q.sl === sl); const val = c ? c[metric] : null;
+    const c = cells.find((q) => q.e0 === e0 && q.sl === sl); const val = c && !invalidF ? c[metric] : null;
     svg.append("rect").attr("x", x(e0)).attr("y", y(sl)).attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("fill", val === null ? "#eee" : div ? (val < 0 ? C.muted : C.rose) : col(val)).attr("stroke", "#fff");
     svg.append("text").attr("x", x(e0) + x.bandwidth() / 2).attr("y", y(sl) + y.bandwidth() / 2 + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-family", "IBM Plex Mono")
-      .text(val === null ? "not run" : metric.includes("rate") || metric === "fill_rate" ? fmt.p1(val) : fmt.n0(val));
+      .text(val === null ? (c && invalidF ? "invalid" : "not run") : metric.includes("rate") || metric === "fill_rate" ? fmt.p1(val) : fmt.n0(val));
   }));
-  const gains = (P.gains || []).filter((q) => String(q.f) === v("#px-f") && String(q.d) === v("#px-d") && String(q.hmin) === v("#px-h") && String(q.e1) === v("#px-e1"));
-  $("#paradox-gains").innerHTML = gains.length ? `<table><thead><tr><th>Shelf life</th><th>E0 floor</th><th class="num">Availability gain in outage (pp)</th><th class="num">Extra expiry in normal ops (AED, E0+E1+E2)</th><th class="num">Screening margin</th></tr></thead><tbody>${gains.map((q) => `<tr><td>${q.sl} d</td><td>${q.e0} d</td><td class="num">${fmt.n1(q.availability_gain_pp)}</td><td class="num">${fmt.n0(q.normal_ops_extra_expiry_aed_total)}</td><td class="num">${fmt.n0(q.screening_margin)}</td></tr>`).join("")}</tbody></table><p class="note">Single-presentation experiment. A positive screening margin is not proof of zero expiry risk under uncertainty.</p>` : `<p class="empty">No outage-vs-counterfactual comparison for this combination.</p>`;
+  const gains = invalidF ? [] : (P.gains || []).filter((q) => String(q.f) === v("#px-f") && String(q.d) === v("#px-d") && String(q.hmin) === v("#px-h") && String(q.e1) === v("#px-e1"));
+  $("#paradox-gains").innerHTML = gains.length ? `<table><thead><tr><th>Shelf life</th><th>E0 floor</th><th class="num">Availability gain in outage (pp)</th><th class="num">Extra expiry in normal ops (AED, E0+E1+E2)</th><th class="num">Screening margin</th></tr></thead><tbody>${gains.map((q) => `<tr><td>${q.sl} d</td><td>${q.e0} d</td><td class="num">${fmt.n1(q.availability_gain_pp)}</td><td class="num">${fmt.n0(q.normal_ops_extra_expiry_aed_total)}</td><td class="num">${fmt.n0(q.screening_margin)}</td></tr>`).join("")}</tbody></table><p class="note">Single-presentation experiment. A positive screening margin is not proof of zero expiry risk under uncertainty.</p>` : `<p class="empty">${invalidF ? "Not shown: at this arrival freshness every import was rejected by a whole-day rounding step in the simulator, so these cells are not valid results. A corrected rerun is pending approval." : "No outage-vs-counterfactual comparison for this combination."}</p>`;
 }
 
 // ---------------------------------------------------------------- Chapter III
@@ -458,15 +462,23 @@ function sensitivity() {
   if (!Sx) return empty(el, "Sensitivity analysis not run in this profile (portfolio/research profiles only).");
   const params = [...new Set(Sx.oat.map((r) => r.param))];
   const rows = params.map((p) => { const lo = Sx.oat.find((r) => r.param === p && r.level === "low"), hi = Sx.oat.find((r) => r.param === p && r.level === "high"); return { p, lo: lo?.p2_minus_p0_dde, hi: hi?.p2_minus_p0_dde }; });
+  // Baseline = the most frequent value (several settings leave the run unchanged). Rows that equal it are explained, not drawn as if they were findings.
+  const counts = d3.rollup(Sx.oat, (v) => v.length, (r) => r.p2_minus_p0_dde.toFixed(6));
+  const base = +[...counts].sort((a, b) => b[1] - a[1])[0][0];
+  const same = (v) => v === undefined || Math.abs(v - base) < 1e-6;
+  const WHY = { "network.share_of_abu_dhabi_market": "not applied in this run (known issue)", "transfers.fixed_cost_aed": "cost-only, cannot change shortages", "finance.spot_premium": "cost-only, cannot change shortages", "transfers.margin_days": "expiry transfers never triggered" };
+  rows.forEach((r) => { if (same(r.lo) && same(r.hi)) r.note = "no change: " + (WHY[r.p] || "equals baseline"); });
   const w = width(el), h = 40 + rows.length * 28, m = { l: 230, r: 20 };
   const ext = d3.extent(rows.flatMap((r) => [r.lo, r.hi]).filter((v) => v !== undefined).concat([0]));
   const x = d3.scaleLinear().domain(ext).nice().range([m.l, w - m.r]);
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Sensitivity of the P2 minus P0 effect");
   svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h - 20).attr("stroke", C.plum);
+  svg.append("line").attr("x1", x(base)).attr("x2", x(base)).attr("y1", 0).attr("y2", h - 20).attr("stroke", C.plum).attr("stroke-dasharray", "3 3");
   rows.forEach((r, i) => { const y = 10 + i * 28; svg.append("text").attr("x", 0).attr("y", y + 12).attr("font-size", 11).text(r.p);
+    if (r.note) { svg.append("text").attr("x", m.l).attr("y", y + 12).attr("font-size", 11).attr("fill", C.muted).text(r.note); return; }
     [["lo", C.muted], ["hi", C.burgundy]].forEach(([k, c]) => { if (r[k] === undefined) return; svg.append("rect").attr("x", Math.min(x(0), x(r[k]))).attr("y", y + (k === "lo" ? 0 : 9)).attr("width", Math.abs(x(r[k]) - x(0))).attr("height", 8).attr("fill", c); }); });
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 20})`).call(d3.axisBottom(x).ticks(5));
-  d3.select(el).append("p").attr("class", "note").text("Effect of P2 vs P0 on uncovered demand-day equivalents in S1 (subset of presentations). Light = low setting, dark = high setting. One-at-a-time; see methodology for the Latin-hypercube ranking in the research profile.");
+  d3.select(el).append("p").attr("class", "note").text(`Effect of P2 vs P0 on uncovered demand-day equivalents in S1 (subset of presentations). Light = low setting, dark = high setting. One-at-a-time, 30 presentations, 3 replications. Dashed line = baseline run. Rows marked "no change" did not move the result and are labelled with the reason. ${Sx.lhs?.length ? "" : "The Latin-hypercube ranking was not run in this profile."}`);
 }
 
 function negatives() {
