@@ -44,7 +44,7 @@ async function init() {
   names.forEach((n, i) => (D[n] = vals[i]));
   if (!D.meta || !D.catalog) { document.body.insertAdjacentHTML("beforeend", `<p class="empty" style="padding:2rem">Simulation assets not found. Run <code>python run_project.py --profile quick</code> first.</p>`); return; }
   $("#runlabel").textContent = `Results: ${D.meta.profile_label.replace(" - ", ", ")}. ${D.meta.n_hospitals} hospitals, ${D.meta.n_skus} medicines, ${D.meta.eval_days} evaluated days. Run on ${new Date(D.meta.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.`;
-  $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. Simulation results version ${D.meta.version}${D.diagnostics?.version ? `; site and checks version ${D.diagnostics.version}` : ""}.`;
+  $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. ${D.diagnostics?.version ? `Release v${D.diagnostics.version} (site, wording and checks). ` : ""}Main simulation results: run version ${D.meta.version}, with the labelled v1.0.2 corrected reruns.`;
   renderStory(D);
   chapter1();
   setupControls();

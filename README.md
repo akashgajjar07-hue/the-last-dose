@@ -31,8 +31,11 @@ Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--ac
 | `frontend/` | Vite + D3 site (story, planning laboratory, evidence room); `npm test` checks the data contract |
 | `docs/` | Engineering decisions, limitations, walkthrough, interview prep |
 
+## Who did what
+Akash Gajjar set the question, the Abu Dhabi setting, the plans and the situations, directed the research and design, and reviewed every version. AI assistants (Claude by Anthropic and ChatGPT by OpenAI) did much of the coding, testing, analysis and site building under his direction. No pharmacist, hospital supply chain team or regulator has reviewed it, and no real hospital data was used.
+
 ## Version 1.0.3 (wording, claim registry, decision brief)
-No reruns; results unchanged. See `docs/release_v1.0.3.md` for every change, the animation audit and the checklist against the final brief.
+No reruns; results unchanged. The footer now shows the release version (v1.0.3) next to the simulation run version (1.0.0, with the labelled v1.0.2 reruns). See `docs/release_v1.0.3.md` for every change, the animation audit and the checklist against the final brief.
 - `docs/verification_register.md` is now the claim registry: 37 claims, each with the exact text published on the site, model version, experiment, metric definition and limitation (`python scripts/verify_claims.py`).
 - `node scripts/check_published_claims.mjs page.txt` checks that every published claim string appears on the rendered page.
 

@@ -83,5 +83,6 @@ Signature interactions (§22): the batch journey with shelf-life countdown, the 
 ## 6. Known limitations of this release
 - Imagery is code-rendered, not photography.
 - No real-device or Safari testing unless stated in the release report.
-- "Who did what" wording awaits Akash's confirmation.
+- "Who did what" wording published as reviewed by Akash and ATLAS (publication authorised 17 Dec 2026).
+- Final release check (17 Dec): the footer showed "site and checks version 1.0.2" while the Evidence Room showed v1.0.3; the footer now shows the release version and the simulation run version separately. README and DATA_LICENSES now state the AI assistance, image and font licences.
 - The model still assumes full distributor compliance and an assumed outage rate; shortages are not valued in money.

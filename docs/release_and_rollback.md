@@ -1,23 +1,22 @@
-# Release and rollback, v1.0.2
+# Release and rollback, v1.0.3
 
-Nothing in this procedure has been run. Publication waits for Akash's approval, and the push is done by Akash from his own Mac as `akashgajjar07-hue`. No step rewrites history or force-pushes.
+Akash authorised publication on 17 Dec 2026 once the release checks pass. The push is done from his own Mac as `akashgajjar07-hue`. No step rewrites history or force-pushes.
 
 ## What is being released
-- Branch `research-fixes`, release candidate commit noted in the handover (tag suggestion: `v1.0.2`).
+- Branch `research-fixes`, release commit tagged `v1.0.3` (the earlier candidate `rc-v1.0.3` stays as a rollback point).
 - `main` on GitHub is at `861a31a` (the live v1.0.0 site). `main` is an ancestor of `research-fixes`, so the release is a fast-forward: no merge commit, no conflicts.
 - GitHub Pages deploys automatically from `main` via `.github/workflows/deploy-pages.yml` (it runs `npm ci && npm test && npm run build`, so a failing data-contract test stops the deploy).
 
 ## Before releasing
-1. Akash and ATLAS review the private preview and approve.
-2. Confirm the "Who did what" wording in the conclusion.
-3. Optional: open the preview on an iPhone and in Safari on a Mac (not testable in the build environment).
+1. Done: Akash and ATLAS reviewed the preview (8.8/10, conditional approval) and Akash authorised publication.
+2. Recommended after release: open the live site on an iPhone and in Safari on a Mac (not testable in the build environment).
 
 ## Release (on Akash's Mac)
 ```bash
 # 1. Get the bundle from the project files folder:
 #    the-intelligent-chain/bundles/the-last-dose-research-fixes.bundle
 cd ~/path/to/the-last-dose            # existing clone of akashgajjar07-hue/the-last-dose
-git fetch ~/Downloads/the-last-dose-research-fixes.bundle research-fixes:research-fixes
+git fetch ~/Downloads/the-last-dose-research-fixes.bundle research-fixes:research-fixes 'refs/tags/*:refs/tags/*'
 git log --oneline -3 research-fixes   # check the release candidate commit is on top
 
 # 2. Keep a pointer to the current live version for rollback
@@ -28,8 +27,7 @@ git push origin v1.0.0-live
 git push origin research-fixes
 git checkout main && git pull --ff-only origin main
 git merge --ff-only research-fixes
-git tag v1.0.2
-git push origin main v1.0.2
+git push origin main --tags     # pushes main plus the v1.0.3 and rc tags from the bundle
 ```
 Then watch the "deploy-pages" run in the repository's Actions tab, and open https://akashgajjar07-hue.github.io/the-last-dose/ once it finishes (hard refresh).
 
@@ -42,7 +40,7 @@ Then watch the "deploy-pages" run in the repository's Actions tab, and open http
 If anything is wrong on the live site:
 ```bash
 git checkout main && git pull --ff-only origin main
-git revert --no-edit v1.0.0-live..v1.0.2   # creates new commits that undo the release
+git revert --no-edit v1.0.0-live..v1.0.3   # creates new commits that undo the release
 git push origin main                        # Pages redeploys the v1.0.0 content
 ```
 Faster alternative that changes no branch: in the repository's Actions tab, re-run the last successful "deploy-pages" run from before the release.

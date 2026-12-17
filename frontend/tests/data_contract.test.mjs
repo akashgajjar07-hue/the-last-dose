@@ -18,7 +18,7 @@ if (!fail) {
 }
 if (!fail) {
   const dg = J("diagnostics.json"), st = J("story.json"), fx = J("factorial.json");
-  req(dg.version === "1.0.2", "diagnostics version is not 1.0.2");
+  req(dg.version === "1.0.3", "diagnostics version is not 1.0.3");
   for (const k of ["repro", "outages", "paradox", "marketshare", "claims", "recovery_null", "checks"]) req(dg[k], `diagnostics.${k} missing`);
   req(Array.isArray(dg.claims) && dg.claims.length >= 24 && dg.claims.every((c) => c.ok), "a published claim does not match its source");
   const w = dg.outages?.results?.with_outages?.P3_minus_P1, o = dg.outages?.results?.outages_off?.P3_minus_P1;

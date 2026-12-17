@@ -1,5 +1,5 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "status": {
   "outage_check": "replicated (6 runs, paired); the earlier one-run 947 to 74 check is reproduced exactly as run 1 of 6",
   "paradox_two_thirds": "original cells invalid (rounding defect); corrected rerun of those cells only",
