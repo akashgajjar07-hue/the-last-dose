@@ -44,7 +44,7 @@ async function init() {
   names.forEach((n, i) => (D[n] = vals[i]));
   if (!D.meta || !D.catalog) { document.body.insertAdjacentHTML("beforeend", `<p class="empty" style="padding:2rem">Simulation assets not found. Run <code>python run_project.py --profile quick</code> first.</p>`); return; }
   $("#runlabel").textContent = `Results: ${D.meta.profile_label.replace(" - ", ", ")}. ${D.meta.n_hospitals} hospitals, ${D.meta.n_skus} medicines, ${D.meta.eval_days} evaluated days. Run on ${new Date(D.meta.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.`;
-  $("#foot-text").textContent = `${D.meta.disclosure} ${D.meta.professional_validation} Code: MIT. Simulated outputs: CC BY 4.0. ${D.diagnostics?.version ? `Release v${D.diagnostics.version} (site, wording and checks). ` : ""}Main simulation results: run version ${D.meta.version}, with the labelled v1.0.2 corrected reruns.`;
+  $("#foot-text").textContent = `${D.meta.disclosure} ${String(D.meta.professional_validation || "").replace(/^Not obtained\.\s*/, "")} Code: MIT. Simulated outputs: CC BY 4.0. ${D.diagnostics?.version ? `Release v${D.diagnostics.version} (site, wording and checks). ` : ""}Main simulation results: run version ${D.meta.version}, with the labelled v1.0.2 corrected reruns.`;
   renderStory(D);
   chapter1();
   setupControls();
@@ -52,6 +52,41 @@ async function init() {
   // Charts size themselves to their container, so the Evidence Room drawers redraw when opened.
   document.querySelectorAll("details.drawer").forEach((d) => d.addEventListener("toggle", () => { if (d.open && d.querySelector("#us-chart, #replay")) { chapter1(); refresh(false); } }));
   window.addEventListener("resize", debounce(() => refresh(false), 250));
+  // Wide tables: label and make focusable whenever the page redraws them.
+  new MutationObserver(debounce(labelScrollers, 200)).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", debounce(labelScrollers, 300));
+  labelScrollers();
+  landOnHash();
+}
+
+// A direct link such as /#journey: the browser jumps before the charts above it are drawn,
+// so the section ends up far below the header. Jump again once the page has its full height,
+// unless the reader has already started scrolling.
+function landOnHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || !document.getElementById(id)) return;
+  let moved = false;
+  const off = () => { moved = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) => window.addEventListener(e, off, { once: true, passive: true }));
+  const go = () => { const t = document.getElementById(id); if (t && !moved) t.scrollIntoView({ block: "start", behavior: "instant" }); };
+  requestAnimationFrame(go);
+  [400, 1200, 2500].forEach((ms) => setTimeout(go, ms));
+}
+
+// A table wider than its box scrolls sideways. Keyboard users need to reach it and screen
+// readers need a name for it, so each such box becomes a focusable, labelled region.
+function labelScrollers() {
+  document.querySelectorAll(".tablewrap").forEach((el) => {
+    const scrolls = el.scrollWidth > el.clientWidth + 1;
+    if (scrolls && !el.dataset.sx) {
+      const cap = el.querySelector("caption")?.textContent?.trim();
+      const head = el.closest(".panel, .diag, section, details")?.querySelector("h3, h4, summary")?.textContent?.trim();
+      el.dataset.sx = "1"; el.tabIndex = 0; el.setAttribute("role", "region");
+      el.setAttribute("aria-label", `${cap || head || "Table"}, scrolls sideways`);
+    } else if (!scrolls && el.dataset.sx) {
+      delete el.dataset.sx; el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label");
+    }
+  });
 }
 function debounce(f, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; }
 
@@ -71,7 +106,7 @@ function chapter1() {
   svg.selectAll("text.v").data(ev.us_shortages.points).join("text").attr("x", (d) => x(d.period) + x.bandwidth() / 2).attr("y", (d) => y(d.value) - 4).attr("text-anchor", "middle").attr("font-size", 12).text((d) => d.value);
   $("#us-note").innerHTML = `${esc(ev.us_shortages.note)} <a href="${ev.us_shortages.source}" target="_blank" rel="noopener">Source</a>`;
   // cases
-  const cases = d3.select("#cases").selectAll("button").data(ev.cases).join("button").attr("class", "case").attr("role", "listitem").attr("aria-pressed", "false")
+  const cases = d3.select("#cases").selectAll("button").data(ev.cases).join("button").attr("class", "case").attr("type", "button").attr("aria-pressed", "false")
     .html((d) => `<b>${esc(d.title)}</b>${esc(d.when)}`).on("click", function (e, d) {
       cases.attr("aria-pressed", "false"); d3.select(this).attr("aria-pressed", "true");
       $("#case-detail").innerHTML = `<p>${esc(d.what)}</p><p><b>Mechanism in model:</b> ${esc(d.mechanism)}</p><p><span class="tag real">${d.label}</span> <a href="${d.source}" target="_blank" rel="noopener">Source</a></p>`;
@@ -203,7 +238,7 @@ function expiryClock() {
   const x = d3.scaleLinear().domain([t, Math.max(t + 120, d3.max(batches, (b) => b.exp))]).range([m.l, w - m.r]);
   const y = d3.scaleBand().domain(sites).range([m.t, h - m.b]).padding(.3);
   const r = d3.scaleSqrt().domain([0, d3.max(batches, (b) => b.qty)]).range([3, 16]);
-  const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Batches by expiry date and site");
+  const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "group").attr("aria-label", "Batches by expiry date and site");
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(8).tickFormat((d) => `day ${d}`));
   svg.append("line").attr("x1", x(t + 90)).attr("x2", x(t + 90)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
   svg.append("text").attr("x", x(t + 90) + 4).attr("y", m.t + 8).attr("font-size", 12).attr("fill", C.berry).text("near-expiry threshold (90 days)");
@@ -244,7 +279,7 @@ function atlas() {
   const w = width(el), h = 300, colX = (i) => 70 + i * ((w - 140) / (levels.length - 1));
   const nodes = levels.map((l) => [...new Set(dep.paths.map((p) => p[l]))]);
   const pos = {}; nodes.forEach((ns, i) => ns.forEach((n, j) => (pos[levels[i] + n] = [colX(i), 60 + (j + 1) * ((h - 80) / (ns.length + 1))])));
-  const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Supply dependency graph");
+  const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "group").attr("aria-label", "Supply dependency graph");
   labels.forEach((l, i) => svg.append("text").attr("x", colX(i)).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).text(l));
   dep.paths.forEach((p) => { for (let i = 0; i < levels.length - 1; i++) { const a = pos[levels[i] + p[levels[i]]], b = pos[levels[i + 1] + p[levels[i + 1]]]; svg.append("line").attr("class", "edge").attr("data-n", JSON.stringify(levels.map((l) => l + p[l]))).attr("x1", a[0]).attr("y1", a[1]).attr("x2", b[0]).attr("y2", b[1]).attr("stroke", C.muted).attr("stroke-width", 1 + 5 * p.share); } });
   nodes.forEach((ns, i) => ns.forEach((n) => {

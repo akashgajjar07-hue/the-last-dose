@@ -85,7 +85,7 @@ async function heroReplay() {
   card.addEventListener("click", (e) => {
     const tgt = $("#replay-x"); if (!tgt) return; e.preventDefault();
     tgt.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
-    setTimeout(() => { const b = $("#rp-play"); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); }, reduced() ? 50 : 700);
+    setTimeout(() => { const b = $("#rp-play"); if (b && !RP.playing) b.click(); }, reduced() ? 50 : 700);
   });
 }
 
@@ -173,9 +173,10 @@ const ST_NAME = { factory: "Manufacturer", agent: "Local distributor", warehouse
 function batchRun() {
   const el = $("#run-svg"); if (!el) return;
   const W = Math.max(300, el.clientWidth || 900), vert = W < 640;
-  const H = vert ? 600 : 268;
-  const pos = STATIONS.map((k, i) => vert ? { x: 46, y: 46 + i * 120 } : { x: 70 + i * (W - 140) / 4, y: 128 });
-  const tok = (i) => (vert ? { x: Math.min(W - 120, 250), y: pos[i].y } : { x: pos[i].x, y: 44 });
+  const H = vert ? 750 : 268;
+  const pos = STATIONS.map((k, i) => vert ? { x: 46, y: 46 + i * 150 } : { x: 70 + i * (W - 140) / 4, y: 128 });
+  // on narrow screens the batch sits under its station's name, so it never covers a label
+  const tok = (i) => (vert ? { x: 116, y: pos[i].y + 72 } : { x: pos[i].x, y: 44 });
   RUN.geo = { pos, tok, vert, W, H };
   const svg = d3.select(el).html("").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-labelledby", "run-step");
   const defs = svg.append("defs");
@@ -188,13 +189,13 @@ function batchRun() {
   // stations
   const g = svg.selectAll("g.stn").data(STATIONS).join("g").attr("class", "stn").attr("transform", (d, i) => `translate(${pos[i].x},${pos[i].y})`);
   g.append("circle").attr("r", 30).attr("fill", "#fff").attr("stroke", "#AFBCC2");
-  g.append("svg").attr("x", -17).attr("y", -17).attr("width", 34).attr("height", 34).attr("viewBox", "0 0 34 34").html((d) => ICON[d].replace(/^<svg[^>]*>|<\/svg>$/g, ""));
+  g.append("svg").attr("x", -17).attr("y", -17).attr("width", 34).attr("height", 34).attr("viewBox", "0 0 34 34").attr("fill", "none").attr("stroke", "#24333B").attr("stroke-width", 1.6).attr("stroke-linejoin", "round").html((d) => ICON[d].replace(/^<svg[^>]*>|<\/svg>$/g, ""));
   const nameAt = vert ? { x: 44, y: -2, a: "start" } : { x: 0, y: 52, a: "middle" };
   g.append("text").attr("x", nameAt.x).attr("y", nameAt.y).attr("text-anchor", nameAt.a).attr("font-size", 14).attr("font-weight", 600).attr("fill", "#24333B").text((d) => ST_NAME[d]);
   // factory state and distributor stock pile
-  const fs = svg.append("g").attr("class", "fstate").attr("transform", vert ? `translate(${pos[0].x + 44},${pos[0].y + 10})` : `translate(${pos[0].x - 44},${pos[0].y + 66})`);
-  fs.append("rect").attr("width", 88).attr("height", 22).attr("rx", 4);
-  fs.append("text").attr("x", 44).attr("y", 15).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).attr("letter-spacing", ".05em");
+  const fs = svg.append("g").attr("class", "fstate").attr("transform", vert ? `translate(${pos[0].x + 44},${pos[0].y + 10})` : `translate(${pos[0].x - 58},${pos[0].y + 66})`);
+  fs.append("rect").attr("width", 116).attr("height", 22).attr("rx", 4);
+  fs.append("text").attr("x", 58).attr("y", 15).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).attr("letter-spacing", ".05em");
   const pile = svg.append("g").attr("class", "pile").attr("transform", vert ? `translate(${pos[1].x + 44},${pos[1].y + 10})` : `translate(${pos[1].x - 45},${pos[1].y + 66})`);
   pile.selectAll("rect").data(d3.range(6)).join("rect").attr("x", (d) => d * 15).attr("width", 12).attr("height", 14).attr("rx", 2);
   pile.append("text").attr("class", "pile-t").attr("x", 0).attr("y", 30).attr("font-size", 12).attr("fill", "#52626A");
@@ -245,7 +246,7 @@ function runShow(i, instant) {
 
 function runPlay(on) {
   clearInterval(RUN.timer); RUN.timer = null;
-  d3.select("#run-play").attr("aria-pressed", String(on)).text(on ? "Pause" : RUN.i === RUN_STEPS.length - 1 ? "Replay" : "Play");
+  d3.select("#run-play").text(on ? "Pause" : RUN.i === RUN_STEPS.length - 1 ? "Replay" : "Play");
   if (!on) return;
   if (RUN.i === RUN_STEPS.length - 1) runShow(0);
   RUN.timer = setInterval(() => {
@@ -329,7 +330,7 @@ async function replayExperience(el) {
   const ua = short(a), ub = short(b);
   const hosp = (t, i) => d3.sum(t.h_avail[i]);
   el.innerHTML = vizHead("Experience · the factory stops", `One recorded run of medicine ${esc(sku?.code || "")} through a ${ev?.duration ?? ""}-day factory shutdown. Baseline plan compared with extra warehouse stock.`, `<span class="badge sim">Data-driven playback · one run</span>`) +
-    `<div class="rp-ctl"><button type="button" class="btn small" id="rp-play" aria-pressed="false">Play</button><button type="button" class="btn small ghost" id="rp-restart">Restart</button>
+    `<div class="rp-ctl"><button type="button" class="btn small" id="rp-play">Play</button><button type="button" class="btn small ghost" id="rp-restart">Restart</button>
       <label class="rp-scrub"><span>Day</span><input type="range" id="rp-day" min="${d0}" max="${d1}" step="1" value="${RP.day}" aria-describedby="rp-read"></label></div>
      <div id="rp-net" class="rp-net"></div><p id="rp-read" class="replay-read" aria-live="polite"></p><div id="rp-chart"></div>
      <p class="note">Units are boxes of this one medicine. Short marks under the chart are days on which some demand at a hospital could not be met.</p>`;
@@ -397,16 +398,16 @@ async function replayExperience(el) {
     net.attr("aria-label", `Day ${RP.day}, baseline plan: factory ${inShut ? "stopped" : "running"}; distributor ${n0(a.e0_stock[i])} units; warehouse ${n0(a.w_avail[i])} usable; hospitals ${n0(hosp(a, i))} usable.`);
     $("#rp-read").innerHTML = `<b>Day ${RP.day}</b>${inShut ? ` · <span class="shut">factory stopped</span>` : ""} · days short so far: baseline <b>${ua.filter((d) => d <= RP.day).length}</b>, extra stock <b>${ub.filter((d) => d <= RP.day).length}</b>${inShut ? " · the distributor's stored stock keeps supplying" : ""}${ev && RP.day >= ev.planner_knows && RP.day < ev.planner_knows + 10 ? " · the planner has learned of the shutdown and ordered up to 60 days of demand" : ""}`;
   };
-  const stop = () => { RP.playing = false; clearInterval(RP.timer); RP.timer = null; const p = $("#rp-play"); if (p) { p.textContent = "Play"; p.setAttribute("aria-pressed", "false"); } };
+  const stop = () => { RP.playing = false; clearInterval(RP.timer); RP.timer = null; const p = $("#rp-play"); if (p) p.textContent = RP.day >= d1 ? "Replay" : "Play"; };
   const play = () => {
     if (RP.day >= d1) RP.day = d0;
-    RP.playing = true; $("#rp-play").textContent = "Pause"; $("#rp-play").setAttribute("aria-pressed", "true");
+    RP.playing = true; $("#rp-play").textContent = "Pause";
     const step = reduced() ? 30 : 3;
     RP.timer = setInterval(() => { if (!RP.visible) return; set(RP.day + step); if (RP.day >= d1) stop(); }, reduced() ? 400 : 40);
   };
   d3.select("#rp-play").on("click", () => (RP.playing ? stop() : play()));
   d3.select("#rp-restart").on("click", () => { stop(); set(d0); play(); });
-  d3.select("#rp-day").on("input", function () { stop(); set(+this.value); });
+  d3.select("#rp-day").on("input", function () { stop(); set(+this.value); stop(); });
   if ("IntersectionObserver" in window) new IntersectionObserver((e) => { RP.visible = e[0].isIntersecting; }).observe(el);
   stop(); set(RP.day);
 }
@@ -423,7 +424,7 @@ async function shelfExperience() {
   if (SH.k === null) SH.k = snaps[Math.min(8, snaps.length - 1)];
   const sku = D.catalog.skus.find((s) => s.sku === D.meta.trace_sku), ne = D.config.assumptions.shelf_life.near_expiry_days;
   el.innerHTML = `<div class="vh"><div><h4>Inside the central warehouse</h4><p>Medicine ${esc(sku?.code || "")}, normal operations, baseline plan. One recorded run, shown every 15 days.</p></div><span class="badge sim">Data-driven playback · one run</span></div>
-    <div class="rp-ctl"><button type="button" class="btn small" id="sh-play" aria-pressed="false">Play</button>
+    <div class="rp-ctl"><button type="button" class="btn small" id="sh-play">Play</button>
       <label class="rp-scrub"><span>Day</span><input type="range" id="sh-day" min="0" max="${snaps.length - 1}" step="1" value="${snaps.indexOf(SH.k)}" aria-describedby="sh-read"></label></div>
     <p id="sh-read" class="replay-read" aria-live="polite"></p>
     <div class="shelf-grid"><div id="sh-batches"></div><div id="sh-gap"></div></div><div id="sh-hist"></div>`;
@@ -471,13 +472,14 @@ async function shelfExperience() {
     $("#sh-read").innerHTML = `<b>Day ${SH.k}</b> · ${bs.length} batches, ${n0(tot)} units on the shelf, of which <b>${n0(hq)}</b> are waiting for inspection. First expiry, first out: ${next ? `the batch with <b>${next.remaining} days</b> left goes next.` : "nothing released yet."}`;
     $("#sh-day").value = snaps.indexOf(SH.k);
   };
-  const stop = () => { clearInterval(SH.timer); SH.timer = null; const p = $("#sh-play"); if (p) { p.textContent = "Play"; p.setAttribute("aria-pressed", "false"); } };
+  const stop = () => { clearInterval(SH.timer); SH.timer = null; const p = $("#sh-play"); if (p) p.textContent = SH.k === snaps[snaps.length - 1] ? "Replay" : "Play"; };
   d3.select("#sh-play").on("click", () => {
     if (SH.timer) return stop();
-    $("#sh-play").textContent = "Pause"; $("#sh-play").setAttribute("aria-pressed", "true");
+    if (SH.k === snaps[snaps.length - 1]) { SH.k = snaps[0]; draw(); }
+    $("#sh-play").textContent = "Pause";
     SH.timer = setInterval(() => { const i = snaps.indexOf(SH.k) + 1; if (i >= snaps.length) { stop(); return; } SH.k = snaps[i]; draw(); }, reduced() ? 1200 : 700);
   });
-  d3.select("#sh-day").on("input", function () { stop(); SH.k = snaps[+this.value]; draw(); });
+  d3.select("#sh-day").on("input", function () { stop(); SH.k = snaps[+this.value]; draw(); stop(); });
   draw();
   // 9.6 · shelf life left at issue, all medicines
   const hist = D.diagnostics?.issue_shelf_hist; const hEl = $("#sh-hist");
@@ -554,9 +556,10 @@ function updateLab() {
   const WHY = {
     P1: "More stock waits at the central warehouse, so when supply slows or demand jumps there is more to draw on.",
     P2: "Hospitals can also move stock to where it is needed. On top of the extra stock, this adds little, because the warehouse already rebalances supply.",
-    P3: "A second distributor covers the times the first one has an outage. Both buy from the same factories, so it does not help when a factory stops.",
+    P3: "A second distributor covers the times the first one has an outage. Both buy from the same factories, so it cannot replace the supply of a factory that stops.",
     P4: "Part of the supply comes from a different manufacturer. That keeps flowing when the main factory has a problem, at an 8% price premium.",
   };
+  const SHUT_P3 = Object.fromEntries(["S1", "S6"].filter((k) => STP[k]?.["P3-P2"]).map((k) => [k, `Here it still cuts unmet demand by a further ${n0(-STP[k]["P3-P2"].uncovered_dde.mean)} demand-day equivalents on top of sharing, about the same as in normal operations (${n0(-STP.S0["P3-P2"].uncovered_dde.mean)}). The stopped factory supplies both distributors, so this cut points to the ordinary distributor outages that also happen during the shutdown run.`]));
   const SCN_WHY = {
     S2: "In a quality hold, the held factory's stock is blocked wherever it sits, including the extra stock built from it.",
     S5: "With short-dated deliveries, extra stock arrives already old, so it cannot be held long before it expires.",
@@ -565,7 +568,7 @@ function updateLab() {
   $("#lab-verdict").innerHTML = `<span class="v-scn"><b>${esc(SCN[LAB.scn])}.</b> ${esc(SCN_LINE[LAB.scn])}</span>` + (P === "P0"
     ? `<span class="v-main">This is the baseline plan. Add a step on the left to see what it changes.</span>`
     : `<span class="v-main">Compared with the baseline, this plan ${change} and holds <b>${aedM(cur.avg_inventory_aed - base.avg_inventory_aed)}</b> more stock on average.</span>
-       <span class="v-why"><b>Why:</b> ${esc(WHY[P])}${SCN_WHY[LAB.scn] && P !== "P4" ? ` ${esc(SCN_WHY[LAB.scn])}` : ""}</span>`);
+       <span class="v-why"><b>Why:</b> ${esc(WHY[P])}${SCN_WHY[LAB.scn] && P !== "P4" ? ` ${esc(SCN_WHY[LAB.scn])}` : ""}${P === "P3" && SHUT_P3[LAB.scn] ? ` ${esc(SHUT_P3[LAB.scn])}` : ""}</span>`);
   const pair = (bv, pv, f, cap) => {
     const mx = Math.max(bv, pv) || 1, w = (v) => `${Math.max(1.5, 100 * v / mx).toFixed(1)}%`, k = LAB.bi = (LAB.bi || 0) + 1;
     return `<div class="pair" role="img" aria-label="${esc(cap)}: baseline ${esc(f(bv))}, ${P === "P0" ? "same plan" : `this plan ${esc(f(pv))}`}">
@@ -709,6 +712,14 @@ function updateFactorial() {
     <section class="q"><h3><span class="qn">3</span>Expiry</h3><p class="qv">${aedShort(cur.expiry_aed / 2)} <small>a year</small></p><p class="qs">written off at the warehouse and hospitals</p><p class="qn-note">Starting combination: ${aedShort(base.expiry_aed / 2)} a year.</p></section>`;
 }
 
+// Text colour for a coloured cell: white or ink, whichever contrasts more (null if neither reaches 4.5:1).
+function inkOn(bg) {
+  const c = d3.rgb(bg), lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const L = 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b), Li = 0.0315;
+  const cw = 1.05 / (L + 0.05), ci = (L + 0.05) / (Li + 0.05);
+  // neither reaches 4.5:1 on mid-tones: the caller then puts the number on a light label
+  return Math.max(cw, ci) < 4.5 ? null : cw >= ci ? "#fff" : "#24333B";
+}
 // 9.9 · plan by situation matrix. An untested cell is hatched and says so; it never reads as zero.
 const MX = { mode: "main" };
 function chartMatrix(el) {
@@ -729,7 +740,8 @@ function chartMatrix(el) {
     const v = val(q, s);
     if (!v) return `<td class="mx-nt"><span>not tested here</span></td>`;
     const t = Math.abs(v.v) < 0.005 ? "±0%" : `${v.v > 0 ? "+" : "−"}${Math.round(Math.abs(v.v) * 100)}%`;
-    return `<td class="num" style="background:${col(v.v)};color:${Math.abs(v.v) > 0.45 ? "#fff" : "#24333B"}">${t}</td>`;
+    const ink = inkOn(col(v.v));
+    return `<td class="num" style="background:${col(v.v)};color:${ink || "#24333B"}">${ink ? t : `<span class="mx-v">${t}</span>`}</td>`;
   }).join("")}</tr>`).join("")}</tbody></table>`);
   host.append("p").attr("class", "note").text("Negative = less unmet demand than the starting plan. Each cell's sign and number carry the meaning; the shading only repeats it.");
 }
@@ -760,6 +772,10 @@ function findings() {
     ? `Measured as its own step, on top of extra stock and sharing, in six paired runs of normal operations: with the assumed outages, the second distributor cut unmet demand by a further <b>${n0(-ow.mean)}</b> demand-day equivalents (95% interval ${n0(-ow.hi)} to ${n0(-ow.lo)}). With outages switched off, the further cut was <b>${n0(-oo.mean)}</b> (${n0(-oo.hi)} to ${n0(-oo.lo)}).${cw && co ? ` For sharing and the second distributor together, the figures are ${n0(-cw.mean)} and ${n0(-co.mean)}.` : ""}`
     : "The replicated outage check could not be loaded.";
   const outShare = ow && oo ? 1 - oo.mean / ow.mean : null;
+  const d1s = STP.S1?.["P3-P2"]?.uncovered_dde, d0s = STP.S0?.["P3-P2"]?.uncovered_dde;
+  const shutLine = d1s && d0s
+    ? `In the factory shutdown situation it still cut unmet demand by a further <b>${n0(-d1s.mean)}</b>, about the same as the ${n0(-d0s.mean)} in normal operations (main experiment). That is consistent with it covering the ordinary distributor outages that also happen during those two years, not the shutdown: both distributors buy from the stopped factory, and the size of the cut barely changes. The outage test itself was run in normal operations only.`
+    : "";
   const F = [
     { id: "f1", lay: "stack", tag: "Resilience", h: "Disruptions that stopped new supply barely changed total unmet demand, because the model holds six months of stock upstream.",
       e: "A factory that stops for three to six months should cause widespread shortages.",
@@ -787,7 +803,7 @@ function findings() {
       c: conf("Paired, 95% intervals", "sim") },
     { id: "f5", lay: "stack", tag: "Supplier dependency", h: "A second distributor's added benefit depends almost entirely on an assumed rate of distributor outages.",
       e: "Two distributors mean two supply routes, so they should protect against most disruptions.",
-      f: `Both distributors buy from the same factories, so a second one does not help when a factory stops. ${outageLine}`,
+      f: `Both distributors buy from the same factories, so a second one cannot replace the supply of a factory that stops. ${outageLine} ${shutLine}`,
       w: `${outShare !== null ? `With outages switched off, its added benefit was about ${pct(outShare)} smaller. ` : "With outages switched off, most of its added benefit disappeared. "}So in this model it protects mainly against a distributor failing, which is assumed to happen about once a year. That rate is not estimated from data. Real outage history should be checked before paying for a second distributor.`,
       l: "Normal operations only, 150 medicines, six paired runs. The outage rate and length are assumptions. An earlier one-run check of sharing and the second distributor together (947 with outages, 74 without) is reproduced exactly as the first of these six runs.",
       c: conf("Depends on an assumption", "warn") + " " + conf("Replicated: 6 paired runs", "sim") },
@@ -1165,7 +1181,7 @@ function evidenceRoom() {
     ["Method", `<p>Daily, batch-level simulation with first-expiry-first-out issuing and order-up-to replenishment. ${m.replications} paired runs per plan and situation, ${m.warmup_days} warm-up days then ${m.eval_days} evaluated days, common random numbers across plans.</p>`],
     ["Key assumptions", `<ul><li>Distributors hold ${a.upstream.e0_floor_days} days of stock in every plan</li><li>Distributor outages about ${a.upstream.background_agent_outage_rate_per_year} a year</li><li>Cost of capital ${Math.round(a.finance.holding_rate_per_year * 100)}% a year</li><li>Emergency price premium ${Math.round(a.finance.spot_premium * 100)}%</li></ul>`],
     ["Limitations", `<ul><li>Portfolio profile: ${m.replications} paired runs, not the full research design</li><li>No clinical, procurement or regulatory validation</li><li>Distributors' six-month stock assumed always met in full</li><li>Shortages are not valued in money</li><li>Batch replay recorded for one medicine only</li></ul>`],
-    ["Version history", `<ul><li><b>v1.0.0</b> (Nov 2026): portfolio run, 150 medicines, 6 runs</li><li><b>v1.0.1</b>: label and display fixes; invalid analyses withheld</li><li><b>v1.0.2</b> (Dec 2026): narrow corrected reruns of the paradox cells and the market-share setting; outage check repeated with 6 paired runs. The main experiment was not rerun and its results are unchanged.</li><li><b>v1.0.3</b> (Dec 2026): no reruns. The second distributor's benefit is now reported on its own (on top of extra stock and sharing), not combined with sharing; regulatory wording separates the rule from the model's assumption; finance wording separates money tied up from yearly costs; a decision brief replaces the recommendations.</li></ul>`],
+    ["Version history", `<ul><li><b>v1.0.0</b> (Nov 2026): portfolio run, 150 medicines, 6 runs</li><li><b>v1.0.1</b>: label and display fixes; invalid analyses withheld</li><li><b>v1.0.2</b> (Dec 2026): narrow corrected reruns of the paradox cells and the market-share setting; outage check repeated with 6 paired runs. The main experiment was not rerun and its results are unchanged.</li><li><b>v1.0.3</b> (Dec 2026): no reruns. The second distributor's benefit is now reported on its own (on top of extra stock and sharing), not combined with sharing; regulatory wording separates the rule from the model's assumption; finance wording separates money tied up from yearly costs; a decision brief replaces the recommendations.</li><li><b>v1.0.4</b> (Dec 2026): no reruns, results unchanged. Presentation and accessibility fixes after the published review: direct section links, journey icons and labels, hero readability, replay buttons, table keyboard access and contrast; the factory-shutdown wording now explains that the second distributor's cut there comes from ordinary distributor outages.</li></ul>`],
     ["Downloads", `<ul><li><a href="./data/story.json" download>Headline figures</a> (story.json)</li><li><a href="./data/main.json" download>Main results</a> (main.json)</li><li><a href="./data/diagnostics.json" download>Diagnostics and claim registry</a></li><li><a href="./data/factorial.json" download>Exploratory combinations</a></li></ul>`],
     ["Reproducibility", `<p>Python 3, automated tests, fixed seeds. <code>python run_project.py --profile portfolio</code> rebuilds the main results; <code>scripts/derive_story_data.py</code> the headline figures; <code>scripts/diagnostics_v102.py</code> the v1.0.2 checks; <code>scripts/verify_claims.py</code> checks ${D.diagnostics?.claims?.length ?? "every"} headline numbers against the saved results.${D.diagnostics?.repro ? ` Two main runs were rerun from scratch in v1.0.2 and matched the saved results exactly.` : ""}</p>`],
     ["Who did what", `<ul><li><b>Akash Gajjar</b> chose the question, the Abu Dhabi setting, the plans and the situations, directed the research and design, and reviewed each version.</li><li><b>AI assistants</b> (Claude by Anthropic and ChatGPT by OpenAI) did much of the coding, testing, analysis and site building under his direction, and checked the figures against the simulation outputs.</li><li><b>Not done:</b> no review by a pharmacist, hospital supply chain team or regulator, and no real hospital data.</li></ul>`],
@@ -1205,7 +1221,7 @@ function conclusion() {
   const recs = [
     ["Actual upstream stock", "How much stock do our distributors really hold for each medicine, and is it in date?", `The model assumes six months, worth about ${aedM(e0v)}, which is about ${Math.round(e0v / p0.avg_inventory_aed)} times the warehouse and hospitals' own stock. Disruptions that stopped new supply barely changed total unmet demand because of it.`, "f1"],
     ["Distributor compliance and reliability", "Do distributors meet the six-month requirement in practice, and how often do they fail to deliver?", `The requirement exists (DoH Circular 58/2026); compliance was not measured. The model assumes full compliance and about one distributor outage a year.`, "f5"],
-    ["Manufacturer dependencies", "Which medicines depend on one factory, even when bought from two distributors?", "In the model, a second distributor buying from the same factories did not help when a factory stopped. Only an independent manufacturer covered blocked batches, for 60% of medicines.", "f6"],
+    ["Manufacturer dependencies", "Which medicines depend on one factory, even when bought from two distributors?", "In the model, a second distributor buying from the same factories could not replace a stopped factory's supply; its benefit came from covering ordinary distributor outages. Only an independent manufacturer covered blocked batches, for 60% of medicines.", "f6"],
     ["Working capital", "How much extra money can be tied up in stock, and at what cost of capital?", `Extra warehouse stock tied up about ${aedM(dInv)} more, and its carrying cost was about ${aedShort(carry)} a year at an assumed 10%, an opportunity cost rather than cash spent.`, "f3"],
     ["Medicine criticality", "Which medicines must never run short, and which can wait for the next delivery?", `The model used a synthetic priority list: 60 extra days for ${tiers.get(1) ?? 27} medicines, 30 for ${tiers.get(2) ?? 67}, none for ${tiers.get(3) ?? 56}. A hospital would set this from its own clinical priorities.`, "f2"],
     ["Shelf life and expiry", "Which medicines arrive with little life left, and how much would expire if we held more?", `Extra stock raised expiry write-offs by about ${aedShort(expUp[0])} to ${aedShort(expUp[1])} a year in the model. Short shelf-life medicines held long upstream can arrive close to expiry.`, "f7"],

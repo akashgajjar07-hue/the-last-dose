@@ -9,17 +9,28 @@ A batch-level, daily simulation of a fictional Abu Dhabi hospital network with t
 
 It tests five policies (P0–P4) against eight disruption scenarios (S0–S7). It also runs a Resilience Paradox grid and a recovery-oversupply experiment. The results are published as an interactive website in six parts: Behind every dose, Medicine journey, Planning laboratory, What we discovered, Evidence room and Conclusion.
 
-## Run it
+## Reproduce
+**Check the published results without rerunning anything (a few minutes).** Python 3.11+ and Node.js 20+.
 ```bash
-bash setup_and_run.sh                      # venv + deps + quick profile (~2 min)
-source .venv/bin/activate
-python run_project.py --profile portfolio  # full results (~30–40 min on 8 cores, ~1h45 on 2)
-python run_project.py --serve              # open http://localhost:8000
-gh auth login                              # once, in your own terminal
-bash deploy.sh                             # push to YOUR GitHub + enable Pages
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q                       # 75 tests
+python scripts/verify_claims.py           # recomputes the 37 published claims from the saved results
+cd frontend && npm ci && npm test && npm run build
+npx vite preview                          # open http://localhost:4173/
 ```
-Profiles: `quick` (smoke test), `portfolio` (website results) and `research` (adaptive replications plus a Latin-hypercube design; takes hours).
-Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--acquire` (tries an openFDA snapshot).
+
+**Rerun the simulation.** Any profile run rewrites `frontend/public/data` with its own results, so the site then shows that run, not the published one. `git checkout -- frontend/public/data results` restores the published data.
+```bash
+python run_project.py --profile quick      # smoke test, 24 medicines (minutes)
+python run_project.py --profile portfolio  # the published setup, 150 medicines × 6 runs (~30–40 min on 8 cores, ~1h45 on 2)
+python scripts/derive_story_data.py        # story and laboratory figures from the saved runs
+python scripts/diagnostics_v102.py outages # the targeted v1.0.2 reruns: repro, outages, paradox23, marketshare
+python scripts/build_diagnostics_data.py   # copies the diagnostics into the site
+python scripts/verify_claims.py            # fails if a published number no longer matches
+python run_project.py --serve              # open http://localhost:8000
+```
+`bash setup_and_run.sh` does the install plus a quick run in one step. Profiles: `quick`, `portfolio` and `research` (adaptive replications plus a Latin-hypercube design; takes hours). Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--acquire` (tries an openFDA snapshot). Publishing: see `docs/release_and_rollback.md`.
 
 ## Layout
 | Path | What |
@@ -33,6 +44,9 @@ Flags: `--skip-tests`, `--skip-frontend`, `--skip-experiments`, `--clean`, `--ac
 
 ## Who did what
 Akash Gajjar set the question, the Abu Dhabi setting, the plans and the situations, directed the research and design, and reviewed every version. AI assistants (Claude by Anthropic and ChatGPT by OpenAI) did much of the coding, testing, analysis and site building under his direction. No pharmacist, hospital supply chain team or regulator has reviewed it, and no real hospital data was used.
+
+## Version 1.0.4 (maintenance)
+No reruns; results unchanged. Fixes after the published review: direct links to a section land at that section; the medicine journey's icons, status label and phone layout; hero text readable at tablet widths; play and replay buttons; wide tables reachable by keyboard and labelled; colour contrast in the plan matrix; the footer's duplicated validation note; the factory-shutdown wording for the second distributor; citation version and these reproduction steps. See `docs/release_v1.0.4.md`.
 
 ## Version 1.0.3 (wording, claim registry, decision brief)
 No reruns; results unchanged. The footer now shows the release version (v1.0.3) next to the simulation run version (1.0.0, with the labelled v1.0.2 reruns). See `docs/release_v1.0.3.md` for every change, the animation audit and the checklist against the final brief.

@@ -17,7 +17,7 @@ def load(p):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-out = {"version": "1.0.3", "status": {}}
+out = {"version": "1.0.4", "status": {}}
 rep = load(DG / "repro.json")
 if rep:
     rows = rep["rows"]

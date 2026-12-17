@@ -10,9 +10,9 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="disclosure" role="note" id="disclosure"><div class="wrap">
+  <aside class="disclosure" aria-label="Disclosure" id="disclosure"><div class="wrap">
     <b>Educational simulation.</b> <span>The hospital network, its medicines and every operational figure are fictional and simulated. Not clinical, procurement or regulatory advice, and not professionally validated.</span>
-  </div></div>
+  </div></aside>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="4" fill="#fff" stroke="#24333B" stroke-width="2"/><rect x="9" y="4" width="14" height="5" fill="#167D83"/><rect x="9" y="15" width="14" height="8" fill="#167D83" opacity=".35"/></svg>The Last Dose <small>Intelligent Chain · 05</small></a>
@@ -76,7 +76,7 @@
           <div class="run-top">
             <span class="badge ill">Educational animation · not simulation output</span>
             <div class="run-ctl">
-              <button type="button" class="btn small" id="run-play" aria-pressed="false">Play</button>
+              <button type="button" class="btn small" id="run-play">Play</button>
               <button type="button" class="btn ghost small" id="run-prev" aria-label="Previous step">‹ Back</button>
               <button type="button" class="btn ghost small" id="run-next" aria-label="Next step">Next ›</button>
             </div>
@@ -186,7 +186,7 @@
           <div class="drawer-body">
             <div class="grid2">
               <figure class="panel" style="margin:0 0 16px"><figcaption>Active US drug shortages, selected observations <span class="tag real">REAL</span></figcaption><div id="us-chart"></div><p class="note" id="us-note"></p></figure>
-              <div class="panel"><h3>Case library <span class="tag real">REAL</span></h3><div id="cases" class="cases" role="list"></div><div id="case-detail" class="detail" aria-live="polite"></div></div>
+              <div class="panel"><h3>Case library <span class="tag real">REAL</span></h3><div id="cases" class="cases" role="group" aria-label="Case library"></div><div id="case-detail" class="detail" aria-live="polite"></div></div>
             </div>
             <div class="panel"><h3>Three levels, three owners</h3><div id="echelons"></div></div>
             <div class="panel"><h3>UAE and Abu Dhabi rules encoded in the model</h3><div id="regtable" class="tablewrap"></div></div>

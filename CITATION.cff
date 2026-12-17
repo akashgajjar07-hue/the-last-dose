@@ -1,6 +1,9 @@
 cff-version: 1.2.0
 title: "The Last Dose: an educational three-echelon pharmaceutical supply chain simulation"
-version: 1.0.0
+version: 1.0.4
+date-released: 2026-12-17
+repository-code: "https://github.com/akashgajjar07-hue/the-last-dose"
+url: "https://akashgajjar07-hue.github.io/the-last-dose/"
 authors:
   - family-names: Gajjar
     given-names: Akash

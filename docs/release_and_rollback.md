@@ -1,49 +1,37 @@
-# Release and rollback, v1.0.3
+# Release and rollback, v1.0.4
 
-Akash authorised publication on 17 Dec 2026 once the release checks pass. The push is done from his own Mac as `akashgajjar07-hue`. No step rewrites history or force-pushes.
+v1.0.4 is a maintenance release on top of the published v1.0.3 (`92f8989`, tag `v1.0.3`, which stays as the rollback point). No reruns; results unchanged. The push is done from Akash's own Mac as `akashgajjar07-hue`. No step rewrites history or force-pushes.
 
 ## What is being released
-- Branch `research-fixes`, release commit tagged `v1.0.3` (the earlier candidate `rc-v1.0.3` stays as a rollback point).
-- `main` on GitHub is at `861a31a` (the live v1.0.0 site). `main` is an ancestor of `research-fixes`, so the release is a fast-forward: no merge commit, no conflicts.
-- GitHub Pages deploys automatically from `main` via `.github/workflows/deploy-pages.yml` (it runs `npm ci && npm test && npm run build`, so a failing data-contract test stops the deploy).
-
-## Before releasing
-1. Done: Akash and ATLAS reviewed the preview (8.8/10, conditional approval) and Akash authorised publication.
-2. Recommended after release: open the live site on an iPhone and in Safari on a Mac (not testable in the build environment).
+- Branch `maint-v1.0.4`, release commit tagged `v1.0.4`. Its parent is `92f8989`, so `main` fast-forwards: no merge commit, no conflicts.
+- GitHub Pages deploys automatically from `main` via `.github/workflows/deploy-pages.yml` (`npm ci && npm test && npm run build`; a failing data-contract test stops the deploy).
 
 ## Release (on Akash's Mac)
 ```bash
-# 1. Get the bundle from the project files folder:
-#    the-intelligent-chain/bundles/the-last-dose-research-fixes.bundle
-cd ~/path/to/the-last-dose            # existing clone of akashgajjar07-hue/the-last-dose
-git fetch ~/Downloads/the-last-dose-research-fixes.bundle research-fixes:research-fixes 'refs/tags/*:refs/tags/*'
-git log --oneline -3 research-fixes   # check the release candidate commit is on top
-
-# 2. Keep a pointer to the current live version for rollback
-git tag v1.0.0-live origin/main
-git push origin v1.0.0-live
-
-# 3. Push the branch for review, then fast-forward main
-git push origin research-fixes
+# Bundle: the-intelligent-chain/bundles/the-last-dose-v1.0.4.bundle (check its sha256 first)
+shasum -a 256 ~/Downloads/the-last-dose-v1.0.4.bundle
+cd ~/path/to/the-last-dose                      # existing clone of akashgajjar07-hue/the-last-dose
 git checkout main && git pull --ff-only origin main
-git merge --ff-only research-fixes
-git push origin main --tags     # pushes main plus the v1.0.3 and rc tags from the bundle
+git rev-parse --short HEAD                      # expect 92f8989 (v1.0.3)
+git fetch ~/Downloads/the-last-dose-v1.0.4.bundle maint-v1.0.4:maint-v1.0.4 refs/tags/v1.0.4:refs/tags/v1.0.4
+git merge --ff-only maint-v1.0.4
+git push origin main
+git push origin v1.0.4
 ```
-Then watch the "deploy-pages" run in the repository's Actions tab, and open https://akashgajjar07-hue.github.io/the-last-dose/ once it finishes (hard refresh).
+Then watch the "deploy-pages" run in the repository's Actions tab, and open https://akashgajjar07-hue.github.io/the-last-dose/ once it finishes (hard refresh). The footer should read "Release v1.0.4".
 
 ## Checks after release
-- First screen shows the "Main finding" box; findings 01 to 07 and the conclusion are present.
-- Planning laboratory switches between "Main experiment" and "Exploratory: every combination".
-- No console errors; data files load (`/data/diagnostics.json` returns 200).
+- https://akashgajjar07-hue.github.io/the-last-dose/#journey opens at the Medicine journey heading, not further down.
+- The journey icons show as line drawings; the footer has no stray "Not obtained.".
+- No console errors; `data/diagnostics.json` returns 200 with `"version": "1.0.4"`.
 
 ## Rollback (no history rewrite)
-If anything is wrong on the live site:
 ```bash
 git checkout main && git pull --ff-only origin main
-git revert --no-edit v1.0.0-live..v1.0.3   # creates new commits that undo the release
-git push origin main                        # Pages redeploys the v1.0.0 content
+git revert --no-edit v1.0.3..v1.0.4   # new commits that undo v1.0.4
+git push origin main                  # Pages redeploys the v1.0.3 content
 ```
-Faster alternative that changes no branch: in the repository's Actions tab, re-run the last successful "deploy-pages" run from before the release.
+Faster alternative that changes no branch: re-run the last successful "deploy-pages" run from before the release in the Actions tab.
 
 ## Not to do
 - No `git push --force`, no `git reset --hard` on a shared branch, no deleting branches or tags.
